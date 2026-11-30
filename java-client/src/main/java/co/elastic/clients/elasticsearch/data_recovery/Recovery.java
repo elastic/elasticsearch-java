@@ -20,6 +20,7 @@
 package co.elastic.clients.elasticsearch.data_recovery;
 
 import co.elastic.clients.elasticsearch.data_recovery.start_recovery.RecoveryMode;
+import co.elastic.clients.elasticsearch.data_recovery.start_recovery.RenameStrategy;
 import co.elastic.clients.json.JsonData;
 import co.elastic.clients.json.JsonpDeserializable;
 import co.elastic.clients.json.JsonpDeserializer;
@@ -73,6 +74,9 @@ public class Recovery implements JsonpSerializable {
 
 	private final RecoveryMode destinationMode;
 
+	@Nullable
+	private final RenameStrategy renameStrategy;
+
 	private final List<ResolvedRecoverySource> sources;
 
 	private final Map<String, JsonData> metadata;
@@ -96,6 +100,7 @@ public class Recovery implements JsonpSerializable {
 		this.status = ApiTypeHelper.requireNonNull(builder.status, this, "status");
 		this.recoveryPoint = ApiTypeHelper.requireNonNull(builder.recoveryPoint, this, "recoveryPoint");
 		this.destinationMode = ApiTypeHelper.requireNonNull(builder.destinationMode, this, "destinationMode");
+		this.renameStrategy = builder.renameStrategy;
 		this.sources = ApiTypeHelper.unmodifiableRequired(builder.sources, this, "sources");
 		this.metadata = ApiTypeHelper.unmodifiableRequired(builder.metadata, this, "metadata");
 		this.startedAt = ApiTypeHelper.requireNonNull(builder.startedAt, this, "startedAt");
@@ -145,6 +150,16 @@ public class Recovery implements JsonpSerializable {
 	 */
 	public final RecoveryMode destinationMode() {
 		return this.destinationMode;
+	}
+
+	/**
+	 * The naming strategy supplied when the recovery was started, if recorded.
+	 * <p>
+	 * API name: {@code rename_strategy}
+	 */
+	@Nullable
+	public final RenameStrategy renameStrategy() {
+		return this.renameStrategy;
 	}
 
 	/**
@@ -237,6 +252,11 @@ public class Recovery implements JsonpSerializable {
 
 		generator.writeKey("destination_mode");
 		this.destinationMode.serialize(generator, mapper);
+		if (this.renameStrategy != null) {
+			generator.writeKey("rename_strategy");
+			this.renameStrategy.serialize(generator, mapper);
+
+		}
 		if (ApiTypeHelper.isDefined(this.sources)) {
 			generator.writeKey("sources");
 			generator.writeStartArray();
@@ -323,6 +343,9 @@ public class Recovery implements JsonpSerializable {
 
 		private RecoveryMode destinationMode;
 
+		@Nullable
+		private RenameStrategy renameStrategy;
+
 		private List<ResolvedRecoverySource> sources;
 
 		private Map<String, JsonData> metadata;
@@ -386,6 +409,25 @@ public class Recovery implements JsonpSerializable {
 		public final BuilderT destinationMode(RecoveryMode value) {
 			this.destinationMode = value;
 			return self();
+		}
+
+		/**
+		 * The naming strategy supplied when the recovery was started, if recorded.
+		 * <p>
+		 * API name: {@code rename_strategy}
+		 */
+		public final BuilderT renameStrategy(@Nullable RenameStrategy value) {
+			this.renameStrategy = value;
+			return self();
+		}
+
+		/**
+		 * The naming strategy supplied when the recovery was started, if recorded.
+		 * <p>
+		 * API name: {@code rename_strategy}
+		 */
+		public final BuilderT renameStrategy(Function<RenameStrategy.Builder, ObjectBuilder<RenameStrategy>> fn) {
+			return this.renameStrategy(fn.apply(new RenameStrategy.Builder()).build());
 		}
 
 		/**
@@ -550,6 +592,7 @@ public class Recovery implements JsonpSerializable {
 			this.status = instance.status;
 			this.recoveryPoint = instance.recoveryPoint;
 			this.destinationMode = instance.destinationMode;
+			this.renameStrategy = instance.renameStrategy;
 			this.sources = instance.sources;
 			this.metadata = instance.metadata;
 			this.startedAt = instance.startedAt;
@@ -579,6 +622,7 @@ public class Recovery implements JsonpSerializable {
 		op.add(AbstractBuilder::status, RecoveryRunStatus._DESERIALIZER, "status");
 		op.add(AbstractBuilder::recoveryPoint, Point._DESERIALIZER, "recovery_point");
 		op.add(AbstractBuilder::destinationMode, RecoveryMode._DESERIALIZER, "destination_mode");
+		op.add(AbstractBuilder::renameStrategy, RenameStrategy._DESERIALIZER, "rename_strategy");
 		op.add(AbstractBuilder::sources, JsonpDeserializer.arrayDeserializer(ResolvedRecoverySource._DESERIALIZER),
 				"sources");
 		op.add(AbstractBuilder::metadata, JsonpDeserializer.stringMapDeserializer(JsonData._DESERIALIZER), "metadata");

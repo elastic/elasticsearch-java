@@ -62,11 +62,15 @@ import javax.annotation.Nullable;
 public class LifecycleExplainUnmanaged implements LifecycleExplainVariant, JsonpSerializable {
 	private final String index;
 
+	@Nullable
+	private final String unmanagedReason;
+
 	// ---------------------------------------------------------------------------------------------
 
 	private LifecycleExplainUnmanaged(Builder builder) {
 
 		this.index = ApiTypeHelper.requireNonNull(builder.index, this, "index");
+		this.unmanagedReason = builder.unmanagedReason;
 
 	}
 
@@ -90,6 +94,16 @@ public class LifecycleExplainUnmanaged implements LifecycleExplainVariant, Jsonp
 	}
 
 	/**
+	 * The reason why the index is not managed by index lifecycle management.
+	 * <p>
+	 * API name: {@code unmanaged_reason}
+	 */
+	@Nullable
+	public final String unmanagedReason() {
+		return this.unmanagedReason;
+	}
+
+	/**
 	 * Serialize this object to JSON.
 	 */
 	public void serialize(JsonGenerator generator, JsonpMapper mapper) {
@@ -104,6 +118,12 @@ public class LifecycleExplainUnmanaged implements LifecycleExplainVariant, Jsonp
 
 		generator.writeKey("index");
 		generator.write(this.index);
+
+		if (this.unmanagedReason != null) {
+			generator.writeKey("unmanaged_reason");
+			generator.write(this.unmanagedReason);
+
+		}
 
 	}
 
@@ -123,10 +143,14 @@ public class LifecycleExplainUnmanaged implements LifecycleExplainVariant, Jsonp
 				ObjectBuilder<LifecycleExplainUnmanaged> {
 		private String index;
 
+		@Nullable
+		private String unmanagedReason;
+
 		public Builder() {
 		}
 		private Builder(LifecycleExplainUnmanaged instance) {
 			this.index = instance.index;
+			this.unmanagedReason = instance.unmanagedReason;
 
 		}
 		/**
@@ -134,6 +158,16 @@ public class LifecycleExplainUnmanaged implements LifecycleExplainVariant, Jsonp
 		 */
 		public final Builder index(String value) {
 			this.index = value;
+			return this;
+		}
+
+		/**
+		 * The reason why the index is not managed by index lifecycle management.
+		 * <p>
+		 * API name: {@code unmanaged_reason}
+		 */
+		public final Builder unmanagedReason(@Nullable String value) {
+			this.unmanagedReason = value;
 			return this;
 		}
 
@@ -173,6 +207,7 @@ public class LifecycleExplainUnmanaged implements LifecycleExplainVariant, Jsonp
 			ObjectDeserializer<LifecycleExplainUnmanaged.Builder> op) {
 
 		op.add(Builder::index, JsonpDeserializer.stringDeserializer(), "index");
+		op.add(Builder::unmanagedReason, JsonpDeserializer.stringDeserializer(), "unmanaged_reason");
 
 		op.ignore("managed");
 	}

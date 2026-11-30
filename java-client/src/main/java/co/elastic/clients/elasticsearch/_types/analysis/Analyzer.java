@@ -142,6 +142,8 @@ public class Analyzer implements OpenTaggedUnion<Analyzer.Kind, Object>, JsonpSe
 
 		Persian("persian"),
 
+		Polish("polish"),
+
 		Portuguese("portuguese"),
 
 		Romanian("romanian"),
@@ -151,6 +153,8 @@ public class Analyzer implements OpenTaggedUnion<Analyzer.Kind, Object>, JsonpSe
 		Serbian("serbian"),
 
 		Simple("simple"),
+
+		Smartcn("smartcn"),
 
 		Snowball("snowball"),
 
@@ -826,6 +830,23 @@ public class Analyzer implements OpenTaggedUnion<Analyzer.Kind, Object>, JsonpSe
 	}
 
 	/**
+	 * Is this variant instance of kind {@code polish}?
+	 */
+	public boolean isPolish() {
+		return _kind == Kind.Polish;
+	}
+
+	/**
+	 * Get the {@code polish} variant value.
+	 *
+	 * @throws IllegalStateException
+	 *             if the current variant is not of the {@code polish} kind.
+	 */
+	public PolishAnalyzer polish() {
+		return TaggedUnionUtils.get(this, Kind.Polish);
+	}
+
+	/**
 	 * Is this variant instance of kind {@code portuguese}?
 	 */
 	public boolean isPortuguese() {
@@ -908,6 +929,23 @@ public class Analyzer implements OpenTaggedUnion<Analyzer.Kind, Object>, JsonpSe
 	 */
 	public SimpleAnalyzer simple() {
 		return TaggedUnionUtils.get(this, Kind.Simple);
+	}
+
+	/**
+	 * Is this variant instance of kind {@code smartcn}?
+	 */
+	public boolean isSmartcn() {
+		return _kind == Kind.Smartcn;
+	}
+
+	/**
+	 * Get the {@code smartcn} variant value.
+	 *
+	 * @throws IllegalStateException
+	 *             if the current variant is not of the {@code smartcn} kind.
+	 */
+	public SmartcnAnalyzer smartcn() {
+		return TaggedUnionUtils.get(this, Kind.Smartcn);
 	}
 
 	/**
@@ -1474,6 +1512,16 @@ public class Analyzer implements OpenTaggedUnion<Analyzer.Kind, Object>, JsonpSe
 			return this.persian(fn.apply(new PersianAnalyzer.Builder()).build());
 		}
 
+		public ObjectBuilder<Analyzer> polish(PolishAnalyzer v) {
+			this._kind = Kind.Polish;
+			this._value = v;
+			return this;
+		}
+
+		public ObjectBuilder<Analyzer> polish(Function<PolishAnalyzer.Builder, ObjectBuilder<PolishAnalyzer>> fn) {
+			return this.polish(fn.apply(new PolishAnalyzer.Builder()).build());
+		}
+
 		public ObjectBuilder<Analyzer> portuguese(PortugueseAnalyzer v) {
 			this._kind = Kind.Portuguese;
 			this._value = v;
@@ -1524,6 +1572,16 @@ public class Analyzer implements OpenTaggedUnion<Analyzer.Kind, Object>, JsonpSe
 
 		public ObjectBuilder<Analyzer> simple(Function<SimpleAnalyzer.Builder, ObjectBuilder<SimpleAnalyzer>> fn) {
 			return this.simple(fn.apply(new SimpleAnalyzer.Builder()).build());
+		}
+
+		public ObjectBuilder<Analyzer> smartcn(SmartcnAnalyzer v) {
+			this._kind = Kind.Smartcn;
+			this._value = v;
+			return this;
+		}
+
+		public ObjectBuilder<Analyzer> smartcn(Function<SmartcnAnalyzer.Builder, ObjectBuilder<SmartcnAnalyzer>> fn) {
+			return this.smartcn(fn.apply(new SmartcnAnalyzer.Builder()).build());
 		}
 
 		public ObjectBuilder<Analyzer> snowball(SnowballAnalyzer v) {
@@ -1679,11 +1737,13 @@ public class Analyzer implements OpenTaggedUnion<Analyzer.Kind, Object>, JsonpSe
 		op.add(Builder::norwegian, NorwegianAnalyzer._DESERIALIZER, "norwegian");
 		op.add(Builder::pattern, PatternAnalyzer._DESERIALIZER, "pattern");
 		op.add(Builder::persian, PersianAnalyzer._DESERIALIZER, "persian");
+		op.add(Builder::polish, PolishAnalyzer._DESERIALIZER, "polish");
 		op.add(Builder::portuguese, PortugueseAnalyzer._DESERIALIZER, "portuguese");
 		op.add(Builder::romanian, RomanianAnalyzer._DESERIALIZER, "romanian");
 		op.add(Builder::russian, RussianAnalyzer._DESERIALIZER, "russian");
 		op.add(Builder::serbian, SerbianAnalyzer._DESERIALIZER, "serbian");
 		op.add(Builder::simple, SimpleAnalyzer._DESERIALIZER, "simple");
+		op.add(Builder::smartcn, SmartcnAnalyzer._DESERIALIZER, "smartcn");
 		op.add(Builder::snowball, SnowballAnalyzer._DESERIALIZER, "snowball");
 		op.add(Builder::sorani, SoraniAnalyzer._DESERIALIZER, "sorani");
 		op.add(Builder::spanish, SpanishAnalyzer._DESERIALIZER, "spanish");
