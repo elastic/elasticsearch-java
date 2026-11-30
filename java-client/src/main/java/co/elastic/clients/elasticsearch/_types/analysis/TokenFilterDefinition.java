@@ -178,6 +178,10 @@ public class TokenFilterDefinition implements OpenTaggedUnion<TokenFilterDefinit
 
 		Phonetic("phonetic"),
 
+		PolishStem("polish_stem"),
+
+		PolishStop("polish_stop"),
+
 		PorterStem("porter_stem"),
 
 		PredicateTokenFilter("predicate_token_filter"),
@@ -195,6 +199,10 @@ public class TokenFilterDefinition implements OpenTaggedUnion<TokenFilterDefinit
 		SerbianNormalization("serbian_normalization"),
 
 		Shingle("shingle"),
+
+		SmartcnStop("smartcn_stop"),
+
+		SmartcnWord("smartcn_word"),
 
 		Snowball("snowball"),
 
@@ -1182,6 +1190,40 @@ public class TokenFilterDefinition implements OpenTaggedUnion<TokenFilterDefinit
 	}
 
 	/**
+	 * Is this variant instance of kind {@code polish_stem}?
+	 */
+	public boolean isPolishStem() {
+		return _kind == Kind.PolishStem;
+	}
+
+	/**
+	 * Get the {@code polish_stem} variant value.
+	 *
+	 * @throws IllegalStateException
+	 *             if the current variant is not of the {@code polish_stem} kind.
+	 */
+	public PolishStemTokenFilter polishStem() {
+		return TaggedUnionUtils.get(this, Kind.PolishStem);
+	}
+
+	/**
+	 * Is this variant instance of kind {@code polish_stop}?
+	 */
+	public boolean isPolishStop() {
+		return _kind == Kind.PolishStop;
+	}
+
+	/**
+	 * Get the {@code polish_stop} variant value.
+	 *
+	 * @throws IllegalStateException
+	 *             if the current variant is not of the {@code polish_stop} kind.
+	 */
+	public PolishStopTokenFilter polishStop() {
+		return TaggedUnionUtils.get(this, Kind.PolishStop);
+	}
+
+	/**
 	 * Is this variant instance of kind {@code porter_stem}?
 	 */
 	public boolean isPorterStem() {
@@ -1337,6 +1379,40 @@ public class TokenFilterDefinition implements OpenTaggedUnion<TokenFilterDefinit
 	 */
 	public ShingleTokenFilter shingle() {
 		return TaggedUnionUtils.get(this, Kind.Shingle);
+	}
+
+	/**
+	 * Is this variant instance of kind {@code smartcn_stop}?
+	 */
+	public boolean isSmartcnStop() {
+		return _kind == Kind.SmartcnStop;
+	}
+
+	/**
+	 * Get the {@code smartcn_stop} variant value.
+	 *
+	 * @throws IllegalStateException
+	 *             if the current variant is not of the {@code smartcn_stop} kind.
+	 */
+	public SmartcnStopTokenFilter smartcnStop() {
+		return TaggedUnionUtils.get(this, Kind.SmartcnStop);
+	}
+
+	/**
+	 * Is this variant instance of kind {@code smartcn_word}?
+	 */
+	public boolean isSmartcnWord() {
+		return _kind == Kind.SmartcnWord;
+	}
+
+	/**
+	 * Get the {@code smartcn_word} variant value.
+	 *
+	 * @throws IllegalStateException
+	 *             if the current variant is not of the {@code smartcn_word} kind.
+	 */
+	public SmartcnWordTokenFilter smartcnWord() {
+		return TaggedUnionUtils.get(this, Kind.SmartcnWord);
 	}
 
 	/**
@@ -2187,6 +2263,28 @@ public class TokenFilterDefinition implements OpenTaggedUnion<TokenFilterDefinit
 			return this.phonetic(fn.apply(new PhoneticTokenFilter.Builder()).build());
 		}
 
+		public ObjectBuilder<TokenFilterDefinition> polishStem(PolishStemTokenFilter v) {
+			this._kind = Kind.PolishStem;
+			this._value = v;
+			return this;
+		}
+
+		public ObjectBuilder<TokenFilterDefinition> polishStem(
+				Function<PolishStemTokenFilter.Builder, ObjectBuilder<PolishStemTokenFilter>> fn) {
+			return this.polishStem(fn.apply(new PolishStemTokenFilter.Builder()).build());
+		}
+
+		public ObjectBuilder<TokenFilterDefinition> polishStop(PolishStopTokenFilter v) {
+			this._kind = Kind.PolishStop;
+			this._value = v;
+			return this;
+		}
+
+		public ObjectBuilder<TokenFilterDefinition> polishStop(
+				Function<PolishStopTokenFilter.Builder, ObjectBuilder<PolishStopTokenFilter>> fn) {
+			return this.polishStop(fn.apply(new PolishStopTokenFilter.Builder()).build());
+		}
+
 		public ObjectBuilder<TokenFilterDefinition> porterStem(PorterStemTokenFilter v) {
 			this._kind = Kind.PorterStem;
 			this._value = v;
@@ -2284,6 +2382,28 @@ public class TokenFilterDefinition implements OpenTaggedUnion<TokenFilterDefinit
 		public ObjectBuilder<TokenFilterDefinition> shingle(
 				Function<ShingleTokenFilter.Builder, ObjectBuilder<ShingleTokenFilter>> fn) {
 			return this.shingle(fn.apply(new ShingleTokenFilter.Builder()).build());
+		}
+
+		public ObjectBuilder<TokenFilterDefinition> smartcnStop(SmartcnStopTokenFilter v) {
+			this._kind = Kind.SmartcnStop;
+			this._value = v;
+			return this;
+		}
+
+		public ObjectBuilder<TokenFilterDefinition> smartcnStop(
+				Function<SmartcnStopTokenFilter.Builder, ObjectBuilder<SmartcnStopTokenFilter>> fn) {
+			return this.smartcnStop(fn.apply(new SmartcnStopTokenFilter.Builder()).build());
+		}
+
+		public ObjectBuilder<TokenFilterDefinition> smartcnWord(SmartcnWordTokenFilter v) {
+			this._kind = Kind.SmartcnWord;
+			this._value = v;
+			return this;
+		}
+
+		public ObjectBuilder<TokenFilterDefinition> smartcnWord(
+				Function<SmartcnWordTokenFilter.Builder, ObjectBuilder<SmartcnWordTokenFilter>> fn) {
+			return this.smartcnWord(fn.apply(new SmartcnWordTokenFilter.Builder()).build());
 		}
 
 		public ObjectBuilder<TokenFilterDefinition> snowball(SnowballTokenFilter v) {
@@ -2508,6 +2628,8 @@ public class TokenFilterDefinition implements OpenTaggedUnion<TokenFilterDefinit
 		op.add(Builder::persianNormalization, PersianNormalizationTokenFilter._DESERIALIZER, "persian_normalization");
 		op.add(Builder::persianStem, PersianStemTokenFilter._DESERIALIZER, "persian_stem");
 		op.add(Builder::phonetic, PhoneticTokenFilter._DESERIALIZER, "phonetic");
+		op.add(Builder::polishStem, PolishStemTokenFilter._DESERIALIZER, "polish_stem");
+		op.add(Builder::polishStop, PolishStopTokenFilter._DESERIALIZER, "polish_stop");
 		op.add(Builder::porterStem, PorterStemTokenFilter._DESERIALIZER, "porter_stem");
 		op.add(Builder::predicateTokenFilter, PredicateTokenFilter._DESERIALIZER, "predicate_token_filter");
 		op.add(Builder::removeDuplicates, RemoveDuplicatesTokenFilter._DESERIALIZER, "remove_duplicates");
@@ -2518,6 +2640,8 @@ public class TokenFilterDefinition implements OpenTaggedUnion<TokenFilterDefinit
 				"scandinavian_normalization");
 		op.add(Builder::serbianNormalization, SerbianNormalizationTokenFilter._DESERIALIZER, "serbian_normalization");
 		op.add(Builder::shingle, ShingleTokenFilter._DESERIALIZER, "shingle");
+		op.add(Builder::smartcnStop, SmartcnStopTokenFilter._DESERIALIZER, "smartcn_stop");
+		op.add(Builder::smartcnWord, SmartcnWordTokenFilter._DESERIALIZER, "smartcn_word");
 		op.add(Builder::snowball, SnowballTokenFilter._DESERIALIZER, "snowball");
 		op.add(Builder::soraniNormalization, SoraniNormalizationTokenFilter._DESERIALIZER, "sorani_normalization");
 		op.add(Builder::stemmerOverride, StemmerOverrideTokenFilter._DESERIALIZER, "stemmer_override");

@@ -102,6 +102,9 @@ public class DataStreamLifecycleExplain implements JsonpSerializable {
 	@Nullable
 	private final String unmanagedReason;
 
+	@Nullable
+	private final Boolean minimumLifecycleEnabled;
+
 	// ---------------------------------------------------------------------------------------------
 
 	private DataStreamLifecycleExplain(Builder builder) {
@@ -120,6 +123,7 @@ public class DataStreamLifecycleExplain implements JsonpSerializable {
 		this.tailMergeDateMillis = builder.tailMergeDateMillis;
 		this.tailMergeDate = builder.tailMergeDate;
 		this.unmanagedReason = builder.unmanagedReason;
+		this.minimumLifecycleEnabled = builder.minimumLifecycleEnabled;
 
 	}
 
@@ -235,6 +239,14 @@ public class DataStreamLifecycleExplain implements JsonpSerializable {
 	}
 
 	/**
+	 * API name: {@code minimum_lifecycle_enabled}
+	 */
+	@Nullable
+	public final Boolean minimumLifecycleEnabled() {
+		return this.minimumLifecycleEnabled;
+	}
+
+	/**
 	 * Serialize this object to JSON.
 	 */
 	public void serialize(JsonGenerator generator, JsonpMapper mapper) {
@@ -305,6 +317,11 @@ public class DataStreamLifecycleExplain implements JsonpSerializable {
 			generator.write(this.unmanagedReason);
 
 		}
+		if (this.minimumLifecycleEnabled != null) {
+			generator.writeKey("minimum_lifecycle_enabled");
+			generator.write(this.minimumLifecycleEnabled);
+
+		}
 
 	}
 
@@ -359,6 +376,9 @@ public class DataStreamLifecycleExplain implements JsonpSerializable {
 		@Nullable
 		private String unmanagedReason;
 
+		@Nullable
+		private Boolean minimumLifecycleEnabled;
+
 		public Builder() {
 		}
 		private Builder(DataStreamLifecycleExplain instance) {
@@ -375,6 +395,7 @@ public class DataStreamLifecycleExplain implements JsonpSerializable {
 			this.tailMergeDateMillis = instance.tailMergeDateMillis;
 			this.tailMergeDate = instance.tailMergeDate;
 			this.unmanagedReason = instance.unmanagedReason;
+			this.minimumLifecycleEnabled = instance.minimumLifecycleEnabled;
 
 		}
 		/**
@@ -515,6 +536,14 @@ public class DataStreamLifecycleExplain implements JsonpSerializable {
 			return this;
 		}
 
+		/**
+		 * API name: {@code minimum_lifecycle_enabled}
+		 */
+		public final Builder minimumLifecycleEnabled(@Nullable Boolean value) {
+			this.minimumLifecycleEnabled = value;
+			return this;
+		}
+
 		@Override
 		protected Builder self() {
 			return this;
@@ -563,6 +592,7 @@ public class DataStreamLifecycleExplain implements JsonpSerializable {
 		op.add(Builder::tailMergeDateMillis, JsonpDeserializer.longDeserializer(), "tail_merge_date_millis");
 		op.add(Builder::tailMergeDate, DateTime._DESERIALIZER, "tail_merge_date");
 		op.add(Builder::unmanagedReason, JsonpDeserializer.stringDeserializer(), "unmanaged_reason");
+		op.add(Builder::minimumLifecycleEnabled, JsonpDeserializer.booleanDeserializer(), "minimum_lifecycle_enabled");
 
 	}
 

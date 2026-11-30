@@ -30,6 +30,7 @@ import jakarta.json.stream.JsonGenerator;
 import java.lang.Long;
 import java.util.Objects;
 import java.util.function.Function;
+import javax.annotation.Nullable;
 
 //----------------------------------------------------------------
 //       THIS CODE IS GENERATED. MANUAL EDITS WILL BE LOST.
@@ -66,9 +67,13 @@ public class IndexModeUsage extends Base {
 
 	private final long dataStreamsCount;
 
-	private final long dataStreamsManagedByIlm;
+	@Nullable
+	private final Long dataStreamsManagedByIlm;
 
 	private final long dataStreamsManagedByDlm;
+
+	@Nullable
+	private final Long dataStreamsManagedByMinimumLifecycle;
 
 	// ---------------------------------------------------------------------------------------------
 
@@ -81,10 +86,10 @@ public class IndexModeUsage extends Base {
 		this.numDocs = ApiTypeHelper.requireNonNull(builder.numDocs, this, "numDocs", 0);
 		this.sizeInBytes = ApiTypeHelper.requireNonNull(builder.sizeInBytes, this, "sizeInBytes", 0);
 		this.dataStreamsCount = ApiTypeHelper.requireNonNull(builder.dataStreamsCount, this, "dataStreamsCount", 0);
-		this.dataStreamsManagedByIlm = ApiTypeHelper.requireNonNull(builder.dataStreamsManagedByIlm, this,
-				"dataStreamsManagedByIlm", 0);
+		this.dataStreamsManagedByIlm = builder.dataStreamsManagedByIlm;
 		this.dataStreamsManagedByDlm = ApiTypeHelper.requireNonNull(builder.dataStreamsManagedByDlm, this,
 				"dataStreamsManagedByDlm", 0);
+		this.dataStreamsManagedByMinimumLifecycle = builder.dataStreamsManagedByMinimumLifecycle;
 
 	}
 
@@ -139,12 +144,13 @@ public class IndexModeUsage extends Base {
 	}
 
 	/**
-	 * Required - The number of data streams in this index mode that are managed by
-	 * index lifecycle management.
+	 * The number of data streams in this index mode that are managed by index
+	 * lifecycle management.
 	 * <p>
 	 * API name: {@code data_streams_managed_by_ilm}
 	 */
-	public final long dataStreamsManagedByIlm() {
+	@Nullable
+	public final Long dataStreamsManagedByIlm() {
 		return this.dataStreamsManagedByIlm;
 	}
 
@@ -156,6 +162,19 @@ public class IndexModeUsage extends Base {
 	 */
 	public final long dataStreamsManagedByDlm() {
 		return this.dataStreamsManagedByDlm;
+	}
+
+	/**
+	 * The number of data streams in this index mode that are managed by the minimum
+	 * lifecycle. These are also included in
+	 * <code>data_streams_managed_by_dlm</code>. Not reported when index lifecycle
+	 * management is unavailable.
+	 * <p>
+	 * API name: {@code data_streams_managed_by_minimum_lifecycle}
+	 */
+	@Nullable
+	public final Long dataStreamsManagedByMinimumLifecycle() {
+		return this.dataStreamsManagedByMinimumLifecycle;
 	}
 
 	protected void serializeInternal(JsonGenerator generator, JsonpMapper mapper) {
@@ -176,11 +195,19 @@ public class IndexModeUsage extends Base {
 		generator.writeKey("data_streams_count");
 		generator.write(this.dataStreamsCount);
 
-		generator.writeKey("data_streams_managed_by_ilm");
-		generator.write(this.dataStreamsManagedByIlm);
+		if (this.dataStreamsManagedByIlm != null) {
+			generator.writeKey("data_streams_managed_by_ilm");
+			generator.write(this.dataStreamsManagedByIlm);
 
+		}
 		generator.writeKey("data_streams_managed_by_dlm");
 		generator.write(this.dataStreamsManagedByDlm);
+
+		if (this.dataStreamsManagedByMinimumLifecycle != null) {
+			generator.writeKey("data_streams_managed_by_minimum_lifecycle");
+			generator.write(this.dataStreamsManagedByMinimumLifecycle);
+
+		}
 
 	}
 
@@ -201,9 +228,13 @@ public class IndexModeUsage extends Base {
 
 		private Long dataStreamsCount;
 
+		@Nullable
 		private Long dataStreamsManagedByIlm;
 
 		private Long dataStreamsManagedByDlm;
+
+		@Nullable
+		private Long dataStreamsManagedByMinimumLifecycle;
 
 		public Builder() {
 		}
@@ -216,6 +247,7 @@ public class IndexModeUsage extends Base {
 			this.dataStreamsCount = instance.dataStreamsCount;
 			this.dataStreamsManagedByIlm = instance.dataStreamsManagedByIlm;
 			this.dataStreamsManagedByDlm = instance.dataStreamsManagedByDlm;
+			this.dataStreamsManagedByMinimumLifecycle = instance.dataStreamsManagedByMinimumLifecycle;
 
 		}
 		/**
@@ -270,12 +302,12 @@ public class IndexModeUsage extends Base {
 		}
 
 		/**
-		 * Required - The number of data streams in this index mode that are managed by
-		 * index lifecycle management.
+		 * The number of data streams in this index mode that are managed by index
+		 * lifecycle management.
 		 * <p>
 		 * API name: {@code data_streams_managed_by_ilm}
 		 */
-		public final Builder dataStreamsManagedByIlm(long value) {
+		public final Builder dataStreamsManagedByIlm(@Nullable Long value) {
 			this.dataStreamsManagedByIlm = value;
 			return this;
 		}
@@ -288,6 +320,19 @@ public class IndexModeUsage extends Base {
 		 */
 		public final Builder dataStreamsManagedByDlm(long value) {
 			this.dataStreamsManagedByDlm = value;
+			return this;
+		}
+
+		/**
+		 * The number of data streams in this index mode that are managed by the minimum
+		 * lifecycle. These are also included in
+		 * <code>data_streams_managed_by_dlm</code>. Not reported when index lifecycle
+		 * management is unavailable.
+		 * <p>
+		 * API name: {@code data_streams_managed_by_minimum_lifecycle}
+		 */
+		public final Builder dataStreamsManagedByMinimumLifecycle(@Nullable Long value) {
+			this.dataStreamsManagedByMinimumLifecycle = value;
 			return this;
 		}
 
@@ -333,6 +378,8 @@ public class IndexModeUsage extends Base {
 		op.add(Builder::dataStreamsCount, JsonpDeserializer.longDeserializer(), "data_streams_count");
 		op.add(Builder::dataStreamsManagedByIlm, JsonpDeserializer.longDeserializer(), "data_streams_managed_by_ilm");
 		op.add(Builder::dataStreamsManagedByDlm, JsonpDeserializer.longDeserializer(), "data_streams_managed_by_dlm");
+		op.add(Builder::dataStreamsManagedByMinimumLifecycle, JsonpDeserializer.longDeserializer(),
+				"data_streams_managed_by_minimum_lifecycle");
 
 	}
 
