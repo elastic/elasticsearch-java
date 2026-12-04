@@ -297,7 +297,7 @@ public abstract class ElasticsearchTransportBase implements ElasticsearchTranspo
         }
 
         String token = provider.get();
-        if (token == null || token.isEmpty()) {
+        if (token == null || token.isBlank()) {
             throw new IllegalStateException("Token provider returned no token");
         }
 

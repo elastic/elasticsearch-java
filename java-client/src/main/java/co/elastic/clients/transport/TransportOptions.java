@@ -41,22 +41,15 @@ public interface TransportOptions {
     Function<List<String>, Boolean> onWarnings();
 
     /**
-     * Replaces the bearer token in these options. This mutates options that may be shared by several clients and
-     * cannot be used to set a token per request.
-     * <p>
-     * The {@code Authorization} header set by this method takes precedence over {@link #tokenProvider()}: once it
-     * is called, the token provider is no longer used by these options.
+     * Replaces the bearer token in these options. Once called, {@link #tokenProvider()} is no longer used.
      *
-     * @deprecated use {@link Builder#tokenProvider(Supplier)} to rotate tokens, or {@link Builder#bearerToken(String)}
-     * with {@code withTransportOptions} to set a token on a subset of requests.
+     * @deprecated use {@link Builder#tokenProvider(Supplier)} or {@link Builder#bearerToken(String)}.
      */
     @Deprecated
     void updateToken(String token);
 
     /**
-     * A function called before each request to obtain the bearer token to send in the {@code Authorization} header,
-     * or {@code null} if none is configured. Not called if these options already contain an {@code Authorization}
-     * header.
+     * Function called before each request to obtain the bearer token, unless an {@code Authorization} header is set.
      */
     @Nullable
     default Supplier<String> tokenProvider() {
@@ -122,12 +115,7 @@ public interface TransportOptions {
         }
 
         /**
-         * Set a function that is called before each request to obtain the bearer token to send. The client does not
-         * cache the result: the function is expected to return a cached token and refresh it when needed, as OAuth2
-         * client libraries do. An {@code Authorization} header set in the options, for example with
-         * {@link #bearerToken(String)}, takes precedence over the provider.
-         * <p>
-         * If the function throws an exception, the request fails with that exception and is not sent.
+         * Set a function called before each request to obtain the bearer token. The result is not cached.
          */
         default Builder tokenProvider(@Nullable Supplier<String> provider) {
             throw new UnsupportedOperationException("This implementation does not support setting a token provider");

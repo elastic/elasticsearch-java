@@ -166,8 +166,14 @@ public class TokenProviderTest extends Assertions {
     @Test
     public void emptyTokenFailsRequest() throws Exception {
         for (boolean legacy : new boolean[]{false, true}) {
-            try (ElasticsearchClient client = client(legacy, () -> null)) {
-                assertThrows(IllegalStateException.class, client::ping);
+            for (String token : new String[]{null, "", "  "}) {
+                authHeaders.clear();
+
+                try (ElasticsearchClient client = client(legacy, () -> token)) {
+                    assertThrows(IllegalStateException.class, client::ping);
+                }
+
+                assertTrue(authHeaders.isEmpty());
             }
         }
     }
@@ -223,6 +229,9 @@ public class TokenProviderTest extends Assertions {
         TransportOptions rest5 = Rest5ClientOptions.of(options);
         assertSame(provider, DefaultTransportOptions.of(rest5).tokenProvider());
         assertSame(provider, rest5.toBuilder().build().tokenProvider());
+
+        TransportOptions legacy = RestClientOptions.of(options);
+        assertSame(provider, legacy.toBuilder().build().tokenProvider());
     }
 
     private static boolean asyncPing(ElasticsearchClient client) {

@@ -129,6 +129,7 @@ public class RestClientOptions implements TransportOptions {
     }
 
     @Override
+    @Nullable
     public Supplier<String> tokenProvider() {
         return tokenProvider;
     }

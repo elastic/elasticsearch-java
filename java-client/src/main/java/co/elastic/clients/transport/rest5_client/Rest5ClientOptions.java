@@ -130,6 +130,7 @@ public class Rest5ClientOptions implements TransportOptions {
     }
 
     @Override
+    @Nullable
     public Supplier<String> tokenProvider() {
         return tokenProvider;
     }

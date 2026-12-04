@@ -127,10 +127,10 @@ public class DefaultTransportOptions implements TransportOptions {
     }
 
     @Override
+    @Nullable
     public Supplier<String> tokenProvider() {
         return tokenProvider;
     }
-
 
     @Override
     public boolean keepResponseBodyOnException() {
