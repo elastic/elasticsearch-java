@@ -85,10 +85,15 @@ public final class RequestOptions {
 
     /**
      * Replaces an existing bearer token header
+     * <p>
+     * Once called, a token provider configured in {@code TransportOptions} is no longer used for these options.
+     *
+     * @deprecated use {@code TransportOptions.Builder.tokenProvider} to rotate tokens.
      */
+    @Deprecated
     public void updateToken(String token) {
         headers.stream()
-            .filter(h -> "Bearer ".equalsIgnoreCase(h.getName()))
+            .filter(h -> "Authorization".equalsIgnoreCase(h.getName()))
             .findAny().ifPresent(headers::remove);
         headers.add(new ReqHeader("Authorization", "Bearer " +token));
     }

@@ -37,6 +37,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.function.Function;
+import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
 public class RestClientOptions implements TransportOptions {
@@ -46,6 +47,8 @@ public class RestClientOptions implements TransportOptions {
     boolean keepResponseBodyOnException;
 
     private final RetryConfig retryConfig;
+
+    private final Supplier<String> tokenProvider;
 
     @VisibleForTesting
     static final String CLIENT_META_VALUE = getClientMeta();
@@ -67,6 +70,7 @@ public class RestClientOptions implements TransportOptions {
         builder.onWarnings(options.onWarnings());
         builder.keepResponseBodyOnException(options.keepResponseBodyOnException());
         builder.retryConfig(options.retryConfig());
+        builder.tokenProvider(options.tokenProvider());
         return builder.build();
     }
 
@@ -75,8 +79,14 @@ public class RestClientOptions implements TransportOptions {
     }
 
     public RestClientOptions(RequestOptions options, boolean keepResponseBodyOnException, RetryConfig retryConfig) {
+        this(options, keepResponseBodyOnException, retryConfig, null);
+    }
+
+    public RestClientOptions(RequestOptions options, boolean keepResponseBodyOnException, RetryConfig retryConfig,
+                             @Nullable Supplier<String> tokenProvider) {
         this.keepResponseBodyOnException = keepResponseBodyOnException;
         this.retryConfig = retryConfig == null ? RetryConfig.disabled() : retryConfig;
+        this.tokenProvider = tokenProvider;
         this.options = addBuiltinHeaders(options.toBuilder()).build();
     }
 
@@ -113,8 +123,14 @@ public class RestClientOptions implements TransportOptions {
     }
 
     @Override
+    @Deprecated
     public void updateToken(String token) {
         throw new UnsupportedOperationException("Operation unsupported in the legacy client, use rest5 client");
+    }
+
+    @Override
+    public Supplier<String> tokenProvider() {
+        return tokenProvider;
     }
 
     @Override
@@ -132,6 +148,7 @@ public class RestClientOptions implements TransportOptions {
         Builder b = new Builder(options.toBuilder());
         b.keepResponseBodyOnException(keepResponseBodyOnException);
         b.retryConfig(retryConfig);
+        b.tokenProvider(tokenProvider);
         return b;
     }
 
@@ -142,6 +159,8 @@ public class RestClientOptions implements TransportOptions {
         private boolean keepResponseBodyOnException;
 
         private RetryConfig retryConfig = RetryConfig.disabled();
+
+        private Supplier<String> tokenProvider;
 
         public Builder(RequestOptions.Builder builder) {
             this.builder = builder;
@@ -229,8 +248,15 @@ public class RestClientOptions implements TransportOptions {
         }
 
         @Override
+        public TransportOptions.Builder tokenProvider(@Nullable Supplier<String> provider) {
+            this.tokenProvider = provider;
+            return this;
+        }
+
+        @Override
         public RestClientOptions build() {
-            return new RestClientOptions(addBuiltinHeaders(builder).build(), keepResponseBodyOnException, retryConfig);
+            return new RestClientOptions(addBuiltinHeaders(builder).build(), keepResponseBodyOnException, retryConfig,
+                tokenProvider);
         }
     }
 
