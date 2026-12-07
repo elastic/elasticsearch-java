@@ -70,9 +70,11 @@ class MultiBufferEntity extends AbstractHttpEntity implements AsyncEntityProduce
     }
 
     private void init() {
-        this.iterator = buffers.iterator();
-        this.currentBuffer = null;
-        advance();
+        // Use a local iterator: the request can be cancelled while the I/O reactor closes its connection,
+        // and both threads release the entity. An exception here would terminate the I/O reactor.
+        Iterator<ByteBuffer> localIterator = this.buffers.iterator();
+        this.currentBuffer = nextNonEmpty(localIterator);
+        this.iterator = localIterator;
         ByteBuffer staging = this.staging;
         if (staging != null) {
             staging.position(0).limit(0);
@@ -81,14 +83,17 @@ class MultiBufferEntity extends AbstractHttpEntity implements AsyncEntityProduce
 
     /** Moves {@link #currentBuffer} to the next non-empty input buffer, or {@code null} if there is none. */
     private void advance() {
+        currentBuffer = nextNonEmpty(iterator);
+    }
+
+    private static ByteBuffer nextNonEmpty(Iterator<ByteBuffer> iterator) {
         while (iterator.hasNext()) {
             ByteBuffer next = iterator.next();
             if (next.hasRemaining()) {
-                currentBuffer = next.duplicate();
-                return;
+                return next.duplicate();
             }
         }
-        currentBuffer = null;
+        return null;
     }
 
     @Override
