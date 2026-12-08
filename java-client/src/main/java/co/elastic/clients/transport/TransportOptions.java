@@ -21,11 +21,13 @@ package co.elastic.clients.transport;
 
 import co.elastic.clients.util.ObjectBuilder;
 
+import javax.annotation.Nullable;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
 import java.util.function.Function;
+import java.util.function.Supplier;
 
 /**
  * Container for all application-specific or request-specific options, including headers, query parameters and warning handlers.
@@ -38,7 +40,21 @@ public interface TransportOptions {
 
     Function<List<String>, Boolean> onWarnings();
 
+    /**
+     * Replaces the bearer token in these options. Once called, {@link #tokenProvider()} is no longer used.
+     *
+     * @deprecated use {@link Builder#tokenProvider(Supplier)} or {@link Builder#bearerToken(String)}.
+     */
+    @Deprecated
     void updateToken(String token);
+
+    /**
+     * Function called before each request to obtain the bearer token, unless an {@code Authorization} header is set.
+     */
+    @Nullable
+    default Supplier<String> tokenProvider() {
+        return null;
+    }
 
     /**
      * If {@code true}, the response body in {@code TransportException.response().body()} is guaranteed to be
@@ -96,6 +112,21 @@ public interface TransportOptions {
          */
         default Builder retryConfig(Consumer<RetryConfig.Builder> fn) {
             return retryConfig(RetryConfig.of(fn));
+        }
+
+        /**
+         * Set a function called before each request to obtain the bearer token. The result is not cached.
+         */
+        default Builder tokenProvider(@Nullable Supplier<String> provider) {
+            throw new UnsupportedOperationException("This implementation does not support setting a token provider");
+        }
+
+        /**
+         * Set the bearer token to send in the {@code Authorization} header. Typically used with
+         * {@code withTransportOptions} to send a different token on a subset of requests.
+         */
+        default Builder bearerToken(String token) {
+            return setHeader("Authorization", "Bearer " + token);
         }
     }
 }
