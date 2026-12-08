@@ -87,9 +87,7 @@ public final class RequestOptions {
      * Replaces an existing bearer token header
      */
     public void updateToken(String token) {
-        headers.stream()
-            .filter(h -> "Bearer ".equalsIgnoreCase(h.getName()))
-            .findAny().ifPresent(headers::remove);
+        headers.removeIf(h -> "Authorization".equalsIgnoreCase(h.getName()));
         headers.add(new ReqHeader("Authorization", "Bearer " +token));
     }
 

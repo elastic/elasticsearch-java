@@ -63,11 +63,13 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.Supplier;
 
 public abstract class ElasticsearchTransportBase implements ElasticsearchTransport {
 
     private static final String USER_AGENT_VALUE = getUserAgent();
     private static final String CLIENT_META_VALUE = getClientMeta();
+    private static final String AUTHORIZATION = "Authorization";
     public static final String JSON_CONTENT_TYPE;
 
     static {
@@ -195,7 +197,7 @@ public abstract class ElasticsearchTransportBase implements ElasticsearchTranspo
             try (Instrumentation.ThreadScope ts = ctx.makeCurrent()) {
 
                 TransportOptions opts = options == null ? transportOptions : options;
-                TransportHttpClient.Request req = prepareTransportRequest(request, endpoint);
+                TransportHttpClient.Request req = withProvidedToken(prepareTransportRequest(request, endpoint), opts);
                 ctx.beforeSendingHttpRequest(req, options);
 
                 TransportHttpClient.Response resp = httpClientFor(opts).performRequest(endpoint.id(), null, req, opts);
@@ -227,7 +229,7 @@ public abstract class ElasticsearchTransportBase implements ElasticsearchTranspo
         CompletableFuture<TransportHttpClient.Response> clientFuture;
         // HTTP client span is parented to the logical Elasticsearch request span
         try (Instrumentation.ThreadScope ts = ctx.makeCurrent()) {
-            TransportHttpClient.Request clientReq = prepareTransportRequest(request, endpoint);
+            TransportHttpClient.Request clientReq = withProvidedToken(prepareTransportRequest(request, endpoint), opts);
             ctx.beforeSendingHttpRequest(clientReq, options);
 
             clientFuture = httpClientFor(opts).performRequestAsync(endpoint.id(), null, clientReq, opts);
@@ -281,6 +283,28 @@ public abstract class ElasticsearchTransportBase implements ElasticsearchTranspo
         });
 
         return future;
+    }
+
+    private static TransportHttpClient.Request withProvidedToken(TransportHttpClient.Request req, TransportOptions options) {
+        Supplier<String> provider = options.tokenProvider();
+        if (provider == null) {
+            return req;
+        }
+        for (Map.Entry<String, String> header : options.headers()) {
+            if (AUTHORIZATION.equalsIgnoreCase(header.getKey())) {
+                return req;
+            }
+        }
+
+        String token = provider.get();
+        if (token == null || token.isBlank()) {
+            throw new IllegalStateException("Token provider returned no token");
+        }
+
+        // prepareTransportRequest may return a static HeaderMap shared by all requests: never mutate it
+        HeaderMap headers = new HeaderMap(req.headers());
+        headers.put(AUTHORIZATION, "Bearer " + token);
+        return new TransportHttpClient.Request(req.method(), req.path(), req.queryParams(), headers, req.body());
     }
 
     private <RequestT, ResponseT, ErrorT> TransportHttpClient.Request prepareTransportRequest(
