@@ -270,9 +270,14 @@ public class OpenAIServiceSettings implements JsonpSerializable {
 	}
 
 	/**
-	 * The URL endpoint to use for the requests. It can be changed for testing
-	 * purposes. Default value is <code>https://api.openai.com/v1/embeddings</code>
-	 * for a <code>text_embedding</code> or <code>embedding</code> task,
+	 * The URL endpoint to use for the requests. You can use this setting to point
+	 * the endpoint at another server that follows the OpenAI API shape, such as a
+	 * locally hosted LLM or an OpenAI-compatible gateway. Specify the full endpoint
+	 * URL, including the path. For an example, refer to <a href=
+	 * "https://www.elastic.co/docs/solutions/search/semantic-search/using-openai-compatible-models">Using
+	 * OpenAI compatible models with the Inference API</a>. Default value is
+	 * <code>https://api.openai.com/v1/embeddings</code> for a
+	 * <code>text_embedding</code> or <code>embedding</code> task,
 	 * <code>https://api.openai.com/v1/chat/completions</code> for a
 	 * <code>completion</code> or <code>chat_completion</code> task.
 	 * <p>
@@ -615,9 +620,14 @@ public class OpenAIServiceSettings implements JsonpSerializable {
 		}
 
 		/**
-		 * The URL endpoint to use for the requests. It can be changed for testing
-		 * purposes. Default value is <code>https://api.openai.com/v1/embeddings</code>
-		 * for a <code>text_embedding</code> or <code>embedding</code> task,
+		 * The URL endpoint to use for the requests. You can use this setting to point
+		 * the endpoint at another server that follows the OpenAI API shape, such as a
+		 * locally hosted LLM or an OpenAI-compatible gateway. Specify the full endpoint
+		 * URL, including the path. For an example, refer to <a href=
+		 * "https://www.elastic.co/docs/solutions/search/semantic-search/using-openai-compatible-models">Using
+		 * OpenAI compatible models with the Inference API</a>. Default value is
+		 * <code>https://api.openai.com/v1/embeddings</code> for a
+		 * <code>text_embedding</code> or <code>embedding</code> task,
 		 * <code>https://api.openai.com/v1/chat/completions</code> for a
 		 * <code>completion</code> or <code>chat_completion</code> task.
 		 * <p>

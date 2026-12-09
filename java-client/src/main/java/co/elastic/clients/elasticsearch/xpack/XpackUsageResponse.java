@@ -27,6 +27,7 @@ import co.elastic.clients.elasticsearch.xpack.usage.DataStreamLifecycleUsage;
 import co.elastic.clients.elasticsearch.xpack.usage.DataStreams;
 import co.elastic.clients.elasticsearch.xpack.usage.DataTiers;
 import co.elastic.clients.elasticsearch.xpack.usage.Eql;
+import co.elastic.clients.elasticsearch.xpack.usage.Esql;
 import co.elastic.clients.elasticsearch.xpack.usage.Flattened;
 import co.elastic.clients.elasticsearch.xpack.usage.GpuVectorIndexing;
 import co.elastic.clients.elasticsearch.xpack.usage.HealthStatistics;
@@ -115,6 +116,8 @@ public class XpackUsageResponse implements JsonpSerializable {
 
 	private final Eql eql;
 
+	private final Esql esql;
+
 	@Nullable
 	private final Flattened flattened;
 
@@ -185,6 +188,7 @@ public class XpackUsageResponse implements JsonpSerializable {
 		this.dataTiers = ApiTypeHelper.requireNonNull(builder.dataTiers, this, "dataTiers");
 		this.enrich = builder.enrich;
 		this.eql = ApiTypeHelper.requireNonNull(builder.eql, this, "eql");
+		this.esql = ApiTypeHelper.requireNonNull(builder.esql, this, "esql");
 		this.flattened = builder.flattened;
 		this.graph = ApiTypeHelper.requireNonNull(builder.graph, this, "graph");
 		this.gpuVectorIndexing = builder.gpuVectorIndexing;
@@ -313,6 +317,13 @@ public class XpackUsageResponse implements JsonpSerializable {
 	 */
 	public final Eql eql() {
 		return this.eql;
+	}
+
+	/**
+	 * Required - API name: {@code esql}
+	 */
+	public final Esql esql() {
+		return this.esql;
 	}
 
 	/**
@@ -547,6 +558,9 @@ public class XpackUsageResponse implements JsonpSerializable {
 		generator.writeKey("eql");
 		this.eql.serialize(generator, mapper);
 
+		generator.writeKey("esql");
+		this.esql.serialize(generator, mapper);
+
 		if (this.flattened != null) {
 			generator.writeKey("flattened");
 			this.flattened.serialize(generator, mapper);
@@ -678,6 +692,8 @@ public class XpackUsageResponse implements JsonpSerializable {
 		private Base enrich;
 
 		private Eql eql;
+
+		private Esql esql;
 
 		@Nullable
 		private Flattened flattened;
@@ -932,6 +948,21 @@ public class XpackUsageResponse implements JsonpSerializable {
 		 */
 		public final Builder eql(Function<Eql.Builder, ObjectBuilder<Eql>> fn) {
 			return this.eql(fn.apply(new Eql.Builder()).build());
+		}
+
+		/**
+		 * Required - API name: {@code esql}
+		 */
+		public final Builder esql(Esql value) {
+			this.esql = value;
+			return this;
+		}
+
+		/**
+		 * Required - API name: {@code esql}
+		 */
+		public final Builder esql(Function<Esql.Builder, ObjectBuilder<Esql>> fn) {
+			return this.esql(fn.apply(new Esql.Builder()).build());
 		}
 
 		/**
@@ -1321,6 +1352,7 @@ public class XpackUsageResponse implements JsonpSerializable {
 		op.add(Builder::dataTiers, DataTiers._DESERIALIZER, "data_tiers");
 		op.add(Builder::enrich, Base._DESERIALIZER, "enrich");
 		op.add(Builder::eql, Eql._DESERIALIZER, "eql");
+		op.add(Builder::esql, Esql._DESERIALIZER, "esql");
 		op.add(Builder::flattened, Flattened._DESERIALIZER, "flattened");
 		op.add(Builder::graph, Base._DESERIALIZER, "graph");
 		op.add(Builder::gpuVectorIndexing, GpuVectorIndexing._DESERIALIZER, "gpu_vector_indexing");

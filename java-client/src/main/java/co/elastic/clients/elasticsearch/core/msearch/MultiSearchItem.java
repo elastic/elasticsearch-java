@@ -26,13 +26,13 @@ import co.elastic.clients.json.JsonpMapper;
 import co.elastic.clients.json.NamedDeserializer;
 import co.elastic.clients.json.ObjectBuilderDeserializer;
 import co.elastic.clients.json.ObjectDeserializer;
+import co.elastic.clients.util.ApiTypeHelper;
 import co.elastic.clients.util.ObjectBuilder;
 import jakarta.json.stream.JsonGenerator;
 import java.lang.Integer;
 import java.util.Objects;
 import java.util.function.Function;
 import java.util.function.Supplier;
-import javax.annotation.Nullable;
 
 //----------------------------------------------------------------
 //       THIS CODE IS GENERATED. MANUAL EDITS WILL BE LOST.
@@ -59,15 +59,14 @@ import javax.annotation.Nullable;
  */
 @JsonpDeserializable
 public class MultiSearchItem<TDocument> extends ResponseBody<TDocument> {
-	@Nullable
-	private final Integer status;
+	private final int status;
 
 	// ---------------------------------------------------------------------------------------------
 
 	private MultiSearchItem(Builder<TDocument> builder) {
 		super(builder);
 
-		this.status = builder.status;
+		this.status = ApiTypeHelper.requireNonNull(builder.status, this, "status", 0);
 
 	}
 
@@ -77,21 +76,17 @@ public class MultiSearchItem<TDocument> extends ResponseBody<TDocument> {
 	}
 
 	/**
-	 * API name: {@code status}
+	 * Required - API name: {@code status}
 	 */
-	@Nullable
-	public final Integer status() {
+	public final int status() {
 		return this.status;
 	}
 
 	protected void serializeInternal(JsonGenerator generator, JsonpMapper mapper) {
 
 		super.serializeInternal(generator, mapper);
-		if (this.status != null) {
-			generator.writeKey("status");
-			generator.write(this.status);
-
-		}
+		generator.writeKey("status");
+		generator.write(this.status);
 
 	}
 
@@ -104,7 +99,6 @@ public class MultiSearchItem<TDocument> extends ResponseBody<TDocument> {
 	public static class Builder<TDocument> extends ResponseBody.AbstractBuilder<TDocument, Builder<TDocument>>
 			implements
 				ObjectBuilder<MultiSearchItem<TDocument>> {
-		@Nullable
 		private Integer status;
 
 		public Builder() {
@@ -115,9 +109,9 @@ public class MultiSearchItem<TDocument> extends ResponseBody<TDocument> {
 
 		}
 		/**
-		 * API name: {@code status}
+		 * Required - API name: {@code status}
 		 */
-		public final Builder<TDocument> status(@Nullable Integer value) {
+		public final Builder<TDocument> status(int value) {
 			this.status = value;
 			return this;
 		}
