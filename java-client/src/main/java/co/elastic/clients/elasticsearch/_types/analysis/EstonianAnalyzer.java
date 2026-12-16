@@ -30,6 +30,7 @@ import co.elastic.clients.util.ApiTypeHelper;
 import co.elastic.clients.util.ObjectBuilder;
 import co.elastic.clients.util.WithJsonObjectBuilderBase;
 import jakarta.json.stream.JsonGenerator;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -66,12 +67,16 @@ public class EstonianAnalyzer implements AnalyzerVariant, JsonpSerializable {
 	@Nullable
 	private final String stopwordsPath;
 
+	@Nullable
+	private final Boolean stopwordsCase;
+
 	// ---------------------------------------------------------------------------------------------
 
 	private EstonianAnalyzer(Builder builder) {
 
 		this.stopwords = ApiTypeHelper.unmodifiable(builder.stopwords);
 		this.stopwordsPath = builder.stopwordsPath;
+		this.stopwordsCase = builder.stopwordsCase;
 
 	}
 
@@ -103,6 +108,16 @@ public class EstonianAnalyzer implements AnalyzerVariant, JsonpSerializable {
 	}
 
 	/**
+	 * If <code>true</code>, stop word matching is case insensitive.
+	 * <p>
+	 * API name: {@code stopwords_case}
+	 */
+	@Nullable
+	public final Boolean stopwordsCase() {
+		return this.stopwordsCase;
+	}
+
+	/**
 	 * Serialize this object to JSON.
 	 */
 	public void serialize(JsonGenerator generator, JsonpMapper mapper) {
@@ -130,6 +145,11 @@ public class EstonianAnalyzer implements AnalyzerVariant, JsonpSerializable {
 			generator.write(this.stopwordsPath);
 
 		}
+		if (this.stopwordsCase != null) {
+			generator.writeKey("stopwords_case");
+			generator.write(this.stopwordsCase);
+
+		}
 
 	}
 
@@ -151,11 +171,15 @@ public class EstonianAnalyzer implements AnalyzerVariant, JsonpSerializable {
 		@Nullable
 		private String stopwordsPath;
 
+		@Nullable
+		private Boolean stopwordsCase;
+
 		public Builder() {
 		}
 		private Builder(EstonianAnalyzer instance) {
 			this.stopwords = instance.stopwords;
 			this.stopwordsPath = instance.stopwordsPath;
+			this.stopwordsCase = instance.stopwordsCase;
 
 		}
 		/**
@@ -183,6 +207,16 @@ public class EstonianAnalyzer implements AnalyzerVariant, JsonpSerializable {
 		 */
 		public final Builder stopwordsPath(@Nullable String value) {
 			this.stopwordsPath = value;
+			return this;
+		}
+
+		/**
+		 * If <code>true</code>, stop word matching is case insensitive.
+		 * <p>
+		 * API name: {@code stopwords_case}
+		 */
+		public final Builder stopwordsCase(@Nullable Boolean value) {
+			this.stopwordsCase = value;
 			return this;
 		}
 
@@ -223,6 +257,7 @@ public class EstonianAnalyzer implements AnalyzerVariant, JsonpSerializable {
 		op.add(Builder::stopwords, JsonpDeserializer.arrayDeserializer(JsonpDeserializer.stringDeserializer()),
 				"stopwords");
 		op.add(Builder::stopwordsPath, JsonpDeserializer.stringDeserializer(), "stopwords_path");
+		op.add(Builder::stopwordsCase, JsonpDeserializer.booleanDeserializer(), "stopwords_case");
 
 		op.ignore("type");
 	}

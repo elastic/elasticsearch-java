@@ -30,6 +30,7 @@ import co.elastic.clients.util.ApiTypeHelper;
 import co.elastic.clients.util.ObjectBuilder;
 import co.elastic.clients.util.WithJsonObjectBuilderBase;
 import jakarta.json.stream.JsonGenerator;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -68,6 +69,9 @@ public class SnowballAnalyzer implements AnalyzerVariant, JsonpSerializable {
 
 	private final List<String> stopwords;
 
+	@Nullable
+	private final Boolean stopwordsCase;
+
 	// ---------------------------------------------------------------------------------------------
 
 	private SnowballAnalyzer(Builder builder) {
@@ -75,6 +79,7 @@ public class SnowballAnalyzer implements AnalyzerVariant, JsonpSerializable {
 		this.version = builder.version;
 		this.language = ApiTypeHelper.requireNonNull(builder.language, this, "language");
 		this.stopwords = ApiTypeHelper.unmodifiable(builder.stopwords);
+		this.stopwordsCase = builder.stopwordsCase;
 
 	}
 
@@ -116,6 +121,16 @@ public class SnowballAnalyzer implements AnalyzerVariant, JsonpSerializable {
 	}
 
 	/**
+	 * If <code>true</code>, stop word matching is case insensitive.
+	 * <p>
+	 * API name: {@code stopwords_case}
+	 */
+	@Nullable
+	public final Boolean stopwordsCase() {
+		return this.stopwordsCase;
+	}
+
+	/**
 	 * Serialize this object to JSON.
 	 */
 	public void serialize(JsonGenerator generator, JsonpMapper mapper) {
@@ -145,6 +160,11 @@ public class SnowballAnalyzer implements AnalyzerVariant, JsonpSerializable {
 			generator.writeEnd();
 
 		}
+		if (this.stopwordsCase != null) {
+			generator.writeKey("stopwords_case");
+			generator.write(this.stopwordsCase);
+
+		}
 
 	}
 
@@ -168,12 +188,16 @@ public class SnowballAnalyzer implements AnalyzerVariant, JsonpSerializable {
 		@Nullable
 		private List<String> stopwords;
 
+		@Nullable
+		private Boolean stopwordsCase;
+
 		public Builder() {
 		}
 		private Builder(SnowballAnalyzer instance) {
 			this.version = instance.version;
 			this.language = instance.language;
 			this.stopwords = instance.stopwords;
+			this.stopwordsCase = instance.stopwordsCase;
 
 		}
 		/**
@@ -215,6 +239,16 @@ public class SnowballAnalyzer implements AnalyzerVariant, JsonpSerializable {
 			return this;
 		}
 
+		/**
+		 * If <code>true</code>, stop word matching is case insensitive.
+		 * <p>
+		 * API name: {@code stopwords_case}
+		 */
+		public final Builder stopwordsCase(@Nullable Boolean value) {
+			this.stopwordsCase = value;
+			return this;
+		}
+
 		@Override
 		protected Builder self() {
 			return this;
@@ -253,6 +287,7 @@ public class SnowballAnalyzer implements AnalyzerVariant, JsonpSerializable {
 		op.add(Builder::language, SnowballLanguage._DESERIALIZER, "language");
 		op.add(Builder::stopwords, JsonpDeserializer.arrayDeserializer(JsonpDeserializer.stringDeserializer()),
 				"stopwords");
+		op.add(Builder::stopwordsCase, JsonpDeserializer.booleanDeserializer(), "stopwords_case");
 
 		op.ignore("type");
 	}

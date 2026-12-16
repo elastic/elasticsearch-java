@@ -95,8 +95,9 @@ public class CommonGramsTokenFilter extends TokenFilterBase implements TokenFilt
 	}
 
 	/**
-	 * A list of tokens. The filter generates bigrams for these tokens. Either this
-	 * or the <code>common_words_path</code> parameter is required.
+	 * A list of tokens. The filter generates bigrams for these tokens. Also accepts
+	 * a single token, or a predefined stop words list like <code>_english_</code>.
+	 * Either this or the <code>common_words_path</code> parameter is required.
 	 * <p>
 	 * API name: {@code common_words}
 	 */
@@ -210,8 +211,9 @@ public class CommonGramsTokenFilter extends TokenFilterBase implements TokenFilt
 
 		}
 		/**
-		 * A list of tokens. The filter generates bigrams for these tokens. Either this
-		 * or the <code>common_words_path</code> parameter is required.
+		 * A list of tokens. The filter generates bigrams for these tokens. Also accepts
+		 * a single token, or a predefined stop words list like <code>_english_</code>.
+		 * Either this or the <code>common_words_path</code> parameter is required.
 		 * <p>
 		 * API name: {@code common_words}
 		 * <p>
@@ -223,8 +225,9 @@ public class CommonGramsTokenFilter extends TokenFilterBase implements TokenFilt
 		}
 
 		/**
-		 * A list of tokens. The filter generates bigrams for these tokens. Either this
-		 * or the <code>common_words_path</code> parameter is required.
+		 * A list of tokens. The filter generates bigrams for these tokens. Also accepts
+		 * a single token, or a predefined stop words list like <code>_english_</code>.
+		 * Either this or the <code>common_words_path</code> parameter is required.
 		 * <p>
 		 * API name: {@code common_words}
 		 * <p>

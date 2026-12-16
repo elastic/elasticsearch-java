@@ -62,7 +62,8 @@ import javax.annotation.Nullable;
  */
 @JsonpDeserializable
 public class ChunkRescorerChunkingSettings implements JsonpSerializable {
-	private final int maxChunkSize;
+	@Nullable
+	private final Integer maxChunkSize;
 
 	@Nullable
 	private final Integer overlap;
@@ -82,7 +83,7 @@ public class ChunkRescorerChunkingSettings implements JsonpSerializable {
 
 	private ChunkRescorerChunkingSettings(Builder builder) {
 
-		this.maxChunkSize = ApiTypeHelper.requireNonNull(builder.maxChunkSize, this, "maxChunkSize", 0);
+		this.maxChunkSize = builder.maxChunkSize;
 		this.overlap = builder.overlap;
 		this.sentenceOverlap = builder.sentenceOverlap;
 		this.separatorGroup = builder.separatorGroup;
@@ -96,14 +97,18 @@ public class ChunkRescorerChunkingSettings implements JsonpSerializable {
 	}
 
 	/**
-	 * Required - The maximum size of a chunk in words. This value cannot be lower
-	 * than <code>20</code> (for <code>sentence</code> strategy) or <code>10</code>
-	 * (for <code>word</code> strategy). This value should not exceed the window
-	 * size for the associated model.
+	 * The maximum size of a chunk in words. It is required for the
+	 * <code>sentence</code>, <code>word</code> and <code>recursive</code>
+	 * strategies, and not allowed for the <code>none</code> strategy. If it is the
+	 * only setting, the documents are chunked by sentence, without overlap. If no
+	 * chunking settings are given, the documents are chunked by sentence, without
+	 * overlap, and the maximum size of a chunk is the window size of the reranking
+	 * model.
 	 * <p>
 	 * API name: {@code max_chunk_size}
 	 */
-	public final int maxChunkSize() {
+	@Nullable
+	public final Integer maxChunkSize() {
 		return this.maxChunkSize;
 	}
 
@@ -201,9 +206,11 @@ public class ChunkRescorerChunkingSettings implements JsonpSerializable {
 
 	protected void serializeInternal(JsonGenerator generator, JsonpMapper mapper) {
 
-		generator.writeKey("max_chunk_size");
-		generator.write(this.maxChunkSize);
+		if (this.maxChunkSize != null) {
+			generator.writeKey("max_chunk_size");
+			generator.write(this.maxChunkSize);
 
+		}
 		if (this.overlap != null) {
 			generator.writeKey("overlap");
 			generator.write(this.overlap);
@@ -251,6 +258,7 @@ public class ChunkRescorerChunkingSettings implements JsonpSerializable {
 	public static class Builder extends WithJsonObjectBuilderBase<Builder>
 			implements
 				ObjectBuilder<ChunkRescorerChunkingSettings> {
+		@Nullable
 		private Integer maxChunkSize;
 
 		@Nullable
@@ -280,14 +288,17 @@ public class ChunkRescorerChunkingSettings implements JsonpSerializable {
 
 		}
 		/**
-		 * Required - The maximum size of a chunk in words. This value cannot be lower
-		 * than <code>20</code> (for <code>sentence</code> strategy) or <code>10</code>
-		 * (for <code>word</code> strategy). This value should not exceed the window
-		 * size for the associated model.
+		 * The maximum size of a chunk in words. It is required for the
+		 * <code>sentence</code>, <code>word</code> and <code>recursive</code>
+		 * strategies, and not allowed for the <code>none</code> strategy. If it is the
+		 * only setting, the documents are chunked by sentence, without overlap. If no
+		 * chunking settings are given, the documents are chunked by sentence, without
+		 * overlap, and the maximum size of a chunk is the window size of the reranking
+		 * model.
 		 * <p>
 		 * API name: {@code max_chunk_size}
 		 */
-		public final Builder maxChunkSize(int value) {
+		public final Builder maxChunkSize(@Nullable Integer value) {
 			this.maxChunkSize = value;
 			return this;
 		}
