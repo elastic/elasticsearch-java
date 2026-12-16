@@ -54,7 +54,10 @@ import javax.annotation.Nullable;
 // typedef: _types.analysis.ChineseAnalyzer
 
 /**
- *
+ * A legacy analyzer that Elasticsearch keeps for backward compatibility. It
+ * behaves like the <code>standard</code> analyzer with English stop words and
+ * ignores its settings.
+ * 
  * @see <a href=
  *      "../../doc-files/api-spec.html#_types.analysis.ChineseAnalyzer">API
  *      specification</a>
@@ -88,6 +91,8 @@ public class ChineseAnalyzer implements AnalyzerVariant, JsonpSerializable {
 	}
 
 	/**
+	 * Ignored by Elasticsearch. The analyzer always uses the English stop words.
+	 * <p>
 	 * API name: {@code stopwords}
 	 */
 	public final List<String> stopwords() {
@@ -95,6 +100,8 @@ public class ChineseAnalyzer implements AnalyzerVariant, JsonpSerializable {
 	}
 
 	/**
+	 * Ignored by Elasticsearch. The analyzer always uses the English stop words.
+	 * <p>
 	 * API name: {@code stopwords_path}
 	 */
 	@Nullable
@@ -159,6 +166,8 @@ public class ChineseAnalyzer implements AnalyzerVariant, JsonpSerializable {
 
 		}
 		/**
+		 * Ignored by Elasticsearch. The analyzer always uses the English stop words.
+		 * <p>
 		 * API name: {@code stopwords}
 		 * <p>
 		 * Adds all elements of <code>list</code> to <code>stopwords</code>.
@@ -169,6 +178,8 @@ public class ChineseAnalyzer implements AnalyzerVariant, JsonpSerializable {
 		}
 
 		/**
+		 * Ignored by Elasticsearch. The analyzer always uses the English stop words.
+		 * <p>
 		 * API name: {@code stopwords}
 		 * <p>
 		 * Adds one or more values to <code>stopwords</code>.
@@ -179,6 +190,8 @@ public class ChineseAnalyzer implements AnalyzerVariant, JsonpSerializable {
 		}
 
 		/**
+		 * Ignored by Elasticsearch. The analyzer always uses the English stop words.
+		 * <p>
 		 * API name: {@code stopwords_path}
 		 */
 		public final Builder stopwordsPath(@Nullable String value) {

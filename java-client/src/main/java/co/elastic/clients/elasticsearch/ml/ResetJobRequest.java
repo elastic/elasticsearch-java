@@ -59,8 +59,10 @@ import javax.annotation.Nullable;
  * Reset an anomaly detection job.
  * <p>
  * All model state and results are deleted. The job is ready to start over as if
- * it had just been created. It is not currently possible to reset multiple jobs
- * using wildcards or a comma separated list.
+ * it had just been created. The job must be closed. If it is open, the request
+ * returns a <code>409</code> conflict error. To close it, use the close anomaly
+ * detection jobs API. It is not currently possible to reset multiple jobs using
+ * wildcards or a comma separated list.
  * 
  * @see <a href="../doc-files/api-spec.html#ml.reset_job.Request">API
  *      specification</a>

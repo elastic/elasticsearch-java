@@ -27,6 +27,7 @@ import co.elastic.clients.json.ObjectDeserializer;
 import co.elastic.clients.util.ApiTypeHelper;
 import co.elastic.clients.util.ObjectBuilder;
 import jakarta.json.stream.JsonGenerator;
+import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
@@ -70,6 +71,9 @@ public class TextSimilarityReranker extends RetrieverBase implements RetrieverVa
 	private final String field;
 
 	@Nullable
+	private final Boolean allowRerankFailures;
+
+	@Nullable
 	private final ChunkRescorer chunkRescorer;
 
 	// ---------------------------------------------------------------------------------------------
@@ -82,6 +86,7 @@ public class TextSimilarityReranker extends RetrieverBase implements RetrieverVa
 		this.inferenceId = builder.inferenceId;
 		this.inferenceText = ApiTypeHelper.requireNonNull(builder.inferenceText, this, "inferenceText");
 		this.field = ApiTypeHelper.requireNonNull(builder.field, this, "field");
+		this.allowRerankFailures = builder.allowRerankFailures;
 		this.chunkRescorer = builder.chunkRescorer;
 
 	}
@@ -150,6 +155,18 @@ public class TextSimilarityReranker extends RetrieverBase implements RetrieverVa
 	}
 
 	/**
+	 * Whether to return the documents from the nested retriever as they are,
+	 * without reranking them, if the reranking fails. If <code>false</code>, a
+	 * reranking failure fails the request.
+	 * <p>
+	 * API name: {@code allow_rerank_failures}
+	 */
+	@Nullable
+	public final Boolean allowRerankFailures() {
+		return this.allowRerankFailures;
+	}
+
+	/**
 	 * Whether to rescore on only the best matching chunks.
 	 * <p>
 	 * API name: {@code chunk_rescorer}
@@ -181,6 +198,11 @@ public class TextSimilarityReranker extends RetrieverBase implements RetrieverVa
 		generator.writeKey("field");
 		generator.write(this.field);
 
+		if (this.allowRerankFailures != null) {
+			generator.writeKey("allow_rerank_failures");
+			generator.write(this.allowRerankFailures);
+
+		}
 		if (this.chunkRescorer != null) {
 			generator.writeKey("chunk_rescorer");
 			this.chunkRescorer.serialize(generator, mapper);
@@ -211,6 +233,9 @@ public class TextSimilarityReranker extends RetrieverBase implements RetrieverVa
 		private String field;
 
 		@Nullable
+		private Boolean allowRerankFailures;
+
+		@Nullable
 		private ChunkRescorer chunkRescorer;
 
 		public Builder() {
@@ -222,6 +247,7 @@ public class TextSimilarityReranker extends RetrieverBase implements RetrieverVa
 			this.inferenceId = instance.inferenceId;
 			this.inferenceText = instance.inferenceText;
 			this.field = instance.field;
+			this.allowRerankFailures = instance.allowRerankFailures;
 			this.chunkRescorer = instance.chunkRescorer;
 
 		}
@@ -301,6 +327,18 @@ public class TextSimilarityReranker extends RetrieverBase implements RetrieverVa
 		}
 
 		/**
+		 * Whether to return the documents from the nested retriever as they are,
+		 * without reranking them, if the reranking fails. If <code>false</code>, a
+		 * reranking failure fails the request.
+		 * <p>
+		 * API name: {@code allow_rerank_failures}
+		 */
+		public final Builder allowRerankFailures(@Nullable Boolean value) {
+			this.allowRerankFailures = value;
+			return this;
+		}
+
+		/**
 		 * Whether to rescore on only the best matching chunks.
 		 * <p>
 		 * API name: {@code chunk_rescorer}
@@ -359,6 +397,7 @@ public class TextSimilarityReranker extends RetrieverBase implements RetrieverVa
 		op.add(Builder::inferenceId, JsonpDeserializer.stringDeserializer(), "inference_id");
 		op.add(Builder::inferenceText, JsonpDeserializer.stringDeserializer(), "inference_text");
 		op.add(Builder::field, JsonpDeserializer.stringDeserializer(), "field");
+		op.add(Builder::allowRerankFailures, JsonpDeserializer.booleanDeserializer(), "allow_rerank_failures");
 		op.add(Builder::chunkRescorer, ChunkRescorer._DESERIALIZER, "chunk_rescorer");
 
 	}

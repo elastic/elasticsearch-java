@@ -93,8 +93,9 @@ public class ElisionTokenFilter extends TokenFilterBase implements TokenFilterDe
 	/**
 	 * List of elisions to remove. To be removed, the elision must be at the
 	 * beginning of a token and be immediately followed by an apostrophe. Both the
-	 * elision and apostrophe are removed. For custom <code>elision</code> filters,
-	 * either this parameter or <code>articles_path</code> must be specified.
+	 * elision and apostrophe are removed. Also accepts a single elision. For custom
+	 * <code>elision</code> filters, either this parameter or
+	 * <code>articles_path</code> must be specified.
 	 * <p>
 	 * API name: {@code articles}
 	 */
@@ -187,8 +188,9 @@ public class ElisionTokenFilter extends TokenFilterBase implements TokenFilterDe
 		/**
 		 * List of elisions to remove. To be removed, the elision must be at the
 		 * beginning of a token and be immediately followed by an apostrophe. Both the
-		 * elision and apostrophe are removed. For custom <code>elision</code> filters,
-		 * either this parameter or <code>articles_path</code> must be specified.
+		 * elision and apostrophe are removed. Also accepts a single elision. For custom
+		 * <code>elision</code> filters, either this parameter or
+		 * <code>articles_path</code> must be specified.
 		 * <p>
 		 * API name: {@code articles}
 		 * <p>
@@ -202,8 +204,9 @@ public class ElisionTokenFilter extends TokenFilterBase implements TokenFilterDe
 		/**
 		 * List of elisions to remove. To be removed, the elision must be at the
 		 * beginning of a token and be immediately followed by an apostrophe. Both the
-		 * elision and apostrophe are removed. For custom <code>elision</code> filters,
-		 * either this parameter or <code>articles_path</code> must be specified.
+		 * elision and apostrophe are removed. Also accepts a single elision. For custom
+		 * <code>elision</code> filters, either this parameter or
+		 * <code>articles_path</code> must be specified.
 		 * <p>
 		 * API name: {@code articles}
 		 * <p>
