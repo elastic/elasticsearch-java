@@ -46,6 +46,8 @@ public class TokenProviderTest extends Assertions {
     private String url;
     // Authorization header values received by the server, one entry per request
     private final List<List<String>> authHeaders = new CopyOnWriteArrayList<>();
+    // Number of upcoming requests to "/" that get a retryable 503 response
+    private final AtomicInteger failuresLeft = new AtomicInteger();
 
     @BeforeEach
     public void startServer() throws Exception {
@@ -54,7 +56,7 @@ public class TokenProviderTest extends Assertions {
         server.createContext("/", exchange -> {
             authHeaders.add(exchange.getRequestHeaders().getOrDefault("Authorization", List.of()));
             exchange.getResponseHeaders().set("X-Elastic-Product", "Elasticsearch");
-            exchange.sendResponseHeaders(200, -1);
+            exchange.sendResponseHeaders(failuresLeft.getAndDecrement() > 0 ? 503 : 200, -1);
             exchange.close();
         });
 
@@ -86,6 +88,15 @@ public class TokenProviderTest extends Assertions {
         );
     }
 
+    private ElasticsearchClient retryingClient(boolean legacy, Supplier<String> provider) {
+        return ElasticsearchClient.of(b -> b
+            .host(url)
+            .useLegacyTransport(legacy)
+            .tokenProvider(provider)
+            .retryConfig(r -> r.backoffPolicy(BackoffPolicy.constantBackoff(1L, 1)))
+        );
+    }
+
     @Test
     public void providerIsCalledOnEveryRequest() throws Exception {
         for (boolean legacy : new boolean[]{false, true}) {
@@ -99,6 +110,63 @@ public class TokenProviderTest extends Assertions {
 
             assertEquals(2, calls.get());
             assertEquals(List.of(List.of("Bearer token-1"), List.of("Bearer token-2")), authHeaders);
+        }
+    }
+
+    @Test
+    public void providerIsCalledOnEveryRetry() throws Exception {
+        for (boolean legacy : new boolean[]{false, true}) {
+            for (boolean async : new boolean[]{false, true}) {
+                authHeaders.clear();
+                failuresLeft.set(1);
+                AtomicInteger calls = new AtomicInteger();
+
+                try (ElasticsearchClient client = retryingClient(legacy, () -> "token-" + calls.incrementAndGet())) {
+                    assertTrue(async ? asyncPing(client) : client.ping().value());
+                }
+
+                assertEquals(List.of(List.of("Bearer token-1"), List.of("Bearer token-2")), authHeaders);
+            }
+        }
+    }
+
+    @Test
+    public void providerExceptionOnRetryFailsRequest() throws Exception {
+        for (boolean legacy : new boolean[]{false, true}) {
+            authHeaders.clear();
+            RuntimeException failure = new RuntimeException("IdP unavailable");
+            AtomicInteger calls = new AtomicInteger();
+            Supplier<String> provider = () -> {
+                if (calls.incrementAndGet() % 2 == 0) {
+                    throw failure;
+                }
+                return "token";
+            };
+
+            try (ElasticsearchClient client = retryingClient(legacy, provider)) {
+                failuresLeft.set(1);
+                assertSame(failure, assertThrows(RuntimeException.class, client::ping));
+
+                failuresLeft.set(1);
+                CompletionException async = assertThrows(CompletionException.class, () -> asyncPing(client));
+                assertSame(failure, async.getCause());
+            }
+
+            assertEquals(2, authHeaders.size());
+        }
+    }
+
+    @Test
+    public void bearerTokenRejectsEmptyToken() {
+        List<TransportOptions.Builder> builders = List.of(
+            new DefaultTransportOptions.Builder(),
+            Rest5ClientOptions.of(DefaultTransportOptions.EMPTY).toBuilder(),
+            RestClientOptions.of(DefaultTransportOptions.EMPTY).toBuilder()
+        );
+        for (TransportOptions.Builder builder : builders) {
+            for (String token : new String[]{null, "", "  "}) {
+                assertThrows(IllegalArgumentException.class, () -> builder.bearerToken(token));
+            }
         }
     }
 

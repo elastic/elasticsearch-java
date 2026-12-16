@@ -115,7 +115,9 @@ public interface TransportOptions {
         }
 
         /**
-         * Set a function called before each request to obtain the bearer token. The result is not cached.
+         * Set a function called before each request to obtain the bearer token. It is called again for every retry,
+         * possibly from the retry scheduler thread, and its result is not cached: the provider should return quickly,
+         * caching tokens until they expire.
          */
         default Builder tokenProvider(@Nullable Supplier<String> provider) {
             throw new UnsupportedOperationException("This implementation does not support setting a token provider");
@@ -126,6 +128,9 @@ public interface TransportOptions {
          * {@code withTransportOptions} to send a different token on a subset of requests.
          */
         default Builder bearerToken(String token) {
+            if (token == null || token.isBlank()) {
+                throw new IllegalArgumentException("Bearer token must not be null or blank");
+            }
             return setHeader("Authorization", "Bearer " + token);
         }
     }

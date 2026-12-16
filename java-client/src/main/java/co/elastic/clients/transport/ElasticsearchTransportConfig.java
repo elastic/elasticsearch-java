@@ -277,6 +277,7 @@ public abstract class ElasticsearchTransportConfig {
 
         /**
          * Set a function called before each request to obtain the bearer token to use to authenticate to Elasticsearch.
+         * See {@link TransportOptions.Builder#tokenProvider(Supplier)}.
          */
         public BuilderT tokenProvider(Supplier<String> provider) {
             return transportOptions(o -> o.tokenProvider(provider));
