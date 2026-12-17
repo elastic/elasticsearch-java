@@ -100,25 +100,13 @@ Per default, the built-in OpenTelemetry instrumentation does not capture request
 
 
 
-### Database semantic conventions stability opt-in [_database_semconv_opt_in]
+### Request path parameter attributes [_database_semconv_opt_in]
 
-The [OpenTelemetry Semantic Conventions for {{es}}](https://opentelemetry.io/docs/specs/semconv/database/elasticsearch/) renamed the request path parameter attributes from `db.elasticsearch.path_parts.<key>` to `db.operation.parameter.<key>`. To avoid breaking existing dashboards and alerts, the client keeps emitting the deprecated `db.elasticsearch.path_parts.<key>` attributes by default. Following the OpenTelemetry `otel.semconv-stability.opt-in` mechanism, you can opt in to the new attributes:
+Following the [OpenTelemetry Semantic Conventions for {{es}}](https://opentelemetry.io/docs/specs/semconv/database/elasticsearch/), the client emits request path parameters as `db.operation.parameter.<key>` attributes.
 
-* `database`: emit the new `db.operation.parameter.<key>` attributes.
-* `database/dup`: emit both the new `db.operation.parameter.<key>` and the deprecated `db.elasticsearch.path_parts.<key>` attributes.
-
-**Default:** neither (only the deprecated `db.elasticsearch.path_parts.<key>` attributes are emitted)
-
-Note that in this client the `otel.semconv-stability.opt-in` flag only affects the path parameter attributes. The other database attributes emitted by the client (`db.system.name`, `db.operation.name`, and `db.query.text`) already follow the stable Semantic Conventions since version 9.2 and are emitted regardless of this setting.
-
-::::{warning}
-The `db.elasticsearch.path_parts.<key>` attribute name is deprecated. It remains the default in the 9.4 and 9.5 releases for backwards compatibility, and will be dropped in 9.6, after which the client will always emit `db.operation.parameter.<key>`.
+::::{note}
+Versions 9.4 and 9.5 of the client emit the deprecated `db.elasticsearch.path_parts.<key>` attributes by default, and use the `otel.semconv-stability.opt-in` setting to switch to the new ones. Since 9.6, the deprecated attributes and the setting are no longer supported, and `db.operation.parameter.<key>` is always emitted.
 ::::
-
-|     |     |
-| --- | --- |
-| Java System Property | `otel.semconv-stability.opt-in` |
-| Environment Variable | `OTEL_SEMCONV_STABILITY_OPT_IN` |
 
 ## Overhead [_overhead]
 
