@@ -67,10 +67,10 @@ ElasticsearchClient esClient = ElasticsearchClient.of(b -> b
 
 The token provider follows these rules:
 
-* It's called for every request, on the thread that sends the request. The client doesn't store the token, so the provider must be fast: return a cached token, and get a new one from the identity provider only when the cached one is about to expire. Most OAuth2 client libraries provide this caching.
+* It's called before every request and again before every retry, on the thread that sends the request or, for retries, on the client's retry thread. Many threads can call it at the same time, so it must be thread-safe. The client doesn't store the token, so the provider must be fast: return a cached token, and get a new one from the identity provider only when the cached one is about to expire. Most OAuth2 client libraries provide this caching.
 * If the provider throws an exception, the request fails with that exception and isn't sent. If it returns `null` or a blank string, the request fails with an `IllegalStateException`.
-* Setting it together with `token`, `apiKey`, or `usernameAndPassword` fails with an `IllegalArgumentException` when the client is built.
-* It must not use the {{es}} client: it's called while the client prepares a request.
+* Setting it together with `token`, `apiKey`, `usernameAndPassword`, or an `Authorization` header in the client's transport options fails with an `IllegalArgumentException` when the client is built.
+* It must not use the {{es}} client, and must not block for long: it's called while the client sends a request, and all retries share a single thread.
 * It applies to requests sent through `ElasticsearchClient`, `ElasticsearchAsyncClient`, and helpers such as `BulkIngester`. Requests sent directly with the low-level `Rest5Client` don't use it.
 
 ### Using Spring Security
@@ -173,6 +173,8 @@ An `Authorization` header set in the transport options takes precedence over the
 esClient.withTransportOptions(o -> o.bearerToken(userToken))
     .search(s -> s.index("orders"), Order.class);
 ```
+
+`bearerToken` fails with an `IllegalArgumentException` if the token is `null` or blank.
 
 A different token provider can also be used on a subset of requests, for example one per tenant:
 
