@@ -27,6 +27,7 @@ import org.apache.commons.logging.LogFactory;
 import javax.annotation.Nullable;
 import java.io.IOException;
 import java.util.Iterator;
+import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
@@ -38,6 +39,7 @@ import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Supplier;
 
 /**
  * A {@link TransportHttpClient} wrapper that retries failed requests according to the {@link RetryConfig}
@@ -59,6 +61,8 @@ import java.util.concurrent.atomic.AtomicInteger;
  * <ul>
  *   <li>Retries assume the underlying request is safe to repeat. Most Elasticsearch APIs are idempotent at the user
  *       level, but users issuing custom non-idempotent operations should think twice before enabling retries.</li>
+ *   <li>If the options have a {@link TransportOptions#tokenProvider() token provider}, the token is obtained before
+ *       each attempt, including when retries are disabled, so that retries don't resend an expired token.</li>
  *   <li>Retries reissue the same logical request to the {@code delegate}. Node selection (and any node-rotation /
  *       dead-node tracking) is the delegate's responsibility: this wrapper does not influence which node a retried
  *       request is sent to.</li>
@@ -78,6 +82,8 @@ public final class RetryingHttpClient implements TransportHttpClient {
 
     // Default scheduler keep alive timer
     private static final long RETRY_SCHEDULER_KEEP_ALIVE_MS = 10_000L;
+
+    private static final String AUTHORIZATION = "Authorization";
 
     private final TransportHttpClient delegate;
 
@@ -118,7 +124,7 @@ public final class RetryingHttpClient implements TransportHttpClient {
                                    TransportOptions options) throws IOException {
         // No retries configured for this request: forward to the delegate unchanged (no async indirection).
         if (!configOf(options).isEnabled()) {
-            return delegate.performRequest(endpointId, node, request, options);
+            return delegate.performRequest(endpointId, node, withProvidedToken(request, options), options);
         }
         CompletableFuture<Response> future = performRequestAsync(endpointId, node, request, options);
         try {
@@ -150,7 +156,13 @@ public final class RetryingHttpClient implements TransportHttpClient {
                                                            TransportOptions options) {
         RetryConfig config = configOf(options);
         if (!config.isEnabled()) {
-            return delegate.performRequestAsync(endpointId, node, request, options);
+            Request req;
+            try {
+                req = withProvidedToken(request, options);
+            } catch (RuntimeException e) {
+                return CompletableFuture.failedFuture(e);
+            }
+            return delegate.performRequestAsync(endpointId, node, req, options);
         }
         RetryFuture result = new RetryFuture();
         attemptAsync(endpointId, node, request, options, config, config.backoffPolicy().iterator(), result);
@@ -163,7 +175,16 @@ public final class RetryingHttpClient implements TransportHttpClient {
             return;
         }
 
-        CompletableFuture<Response> attempt = delegate.performRequestAsync(endpointId, node, request, options);
+        Request attemptRequest;
+        try {
+            attemptRequest = withProvidedToken(request, options);
+        } catch (RuntimeException e) {
+            // Retries run on the retry scheduler, where a thrown exception would never reach the caller
+            result.completeExceptionally(e);
+            return;
+        }
+
+        CompletableFuture<Response> attempt = delegate.performRequestAsync(endpointId, node, attemptRequest, options);
         result.setInFlight(attempt);
 
         attempt.whenComplete((resp, err) -> {
@@ -264,6 +285,28 @@ public final class RetryingHttpClient implements TransportHttpClient {
 
     boolean isRetryableStatus(RetryConfig config, Response resp) {
         return config.retryableStatuses().contains(resp.statusCode());
+    }
+
+    private static Request withProvidedToken(Request req, @Nullable TransportOptions options) {
+        Supplier<String> provider = options == null ? null : options.tokenProvider();
+        if (provider == null) {
+            return req;
+        }
+        for (Map.Entry<String, String> header : options.headers()) {
+            if (AUTHORIZATION.equalsIgnoreCase(header.getKey())) {
+                return req;
+            }
+        }
+
+        String token = provider.get();
+        if (token == null || token.isBlank()) {
+            throw new IllegalStateException("Token provider returned no token");
+        }
+
+        // The request headers may be a static HeaderMap shared by all requests: never mutate it
+        HeaderMap headers = new HeaderMap(req.headers());
+        headers.put(AUTHORIZATION, "Bearer " + token);
+        return new Request(req.method(), req.path(), req.queryParams(), headers, req.body());
     }
 
     private static RetryConfig configOf(@Nullable TransportOptions options) {

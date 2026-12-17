@@ -153,15 +153,16 @@ public abstract class ElasticsearchTransportBase implements ElasticsearchTranspo
         return httpClient;
     }
 
-    // Returns the shared retry wrapper when a request uses retries, the bare http client otherwise.
-    // Clients that never retry will never walk the retry path.
+    // Returns the shared retry wrapper when a request uses retries or a token provider (the wrapper adds the token
+    // on each attempt), the bare http client otherwise. Clients that use neither will never walk the retry path.
     private TransportHttpClient httpClientFor(TransportOptions options) {
-        RetryConfig retryConfig = options.retryConfig();
-        if (retryConfig == null || !retryConfig.isEnabled()) {
-            return httpClient;
-        }
         // If the user supplied a client that already retries, don't wrap it a second time.
         if (httpClient instanceof RetryingHttpClient) {
+            return httpClient;
+        }
+        RetryConfig retryConfig = options.retryConfig();
+        boolean retries = retryConfig != null && retryConfig.isEnabled();
+        if (!retries && options.tokenProvider() == null) {
             return httpClient;
         }
         return retryingHttpClient();

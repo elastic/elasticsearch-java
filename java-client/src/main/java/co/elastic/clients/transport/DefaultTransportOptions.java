@@ -29,6 +29,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
+import java.util.function.Supplier;
 
 /**
  * Default implementation of {@link TransportOptions}. Extensions can use it as a base class to provide additional features.
@@ -39,6 +40,7 @@ public class DefaultTransportOptions implements TransportOptions {
     private final Function<List<String>, Boolean> onWarnings;
     private boolean keepResponseBodyOnException;
     private RetryConfig retryConfig;
+    private Supplier<String> tokenProvider;
 
     public static final DefaultTransportOptions EMPTY = new DefaultTransportOptions();
 
@@ -82,6 +84,7 @@ public class DefaultTransportOptions implements TransportOptions {
 
     protected DefaultTransportOptions(AbstractBuilder<?> builder) {
         this(builder.headers, builder.parameters, builder.onWarnings, builder.keepResponseBodyOnException, builder.retryConfig);
+        this.tokenProvider = builder.tokenProvider;
     }
 
     public static DefaultTransportOptions of(@Nullable TransportOptions options) {
@@ -91,11 +94,15 @@ public class DefaultTransportOptions implements TransportOptions {
         if (options instanceof DefaultTransportOptions) {
             return (DefaultTransportOptions) options;
         }
-        return new DefaultTransportOptions(
+        DefaultTransportOptions result = new DefaultTransportOptions(
             new HeaderMap(entriesToMap(options.headers())),
             options.queryParameters(),
-            options.onWarnings()
+            options.onWarnings(),
+            options.keepResponseBodyOnException(),
+            options.retryConfig()
         );
+        result.tokenProvider = options.tokenProvider();
+        return result;
     }
 
     @Override
@@ -114,10 +121,16 @@ public class DefaultTransportOptions implements TransportOptions {
     }
 
     @Override
+    @Deprecated
     public void updateToken(String token) {
         this.headers.put("Authorization", "Bearer " + token);
     }
 
+    @Override
+    @Nullable
+    public Supplier<String> tokenProvider() {
+        return tokenProvider;
+    }
 
     @Override
     public boolean keepResponseBodyOnException() {
@@ -154,6 +167,7 @@ public class DefaultTransportOptions implements TransportOptions {
         private Function<List<String>, Boolean> onWarnings;
         private boolean keepResponseBodyOnException;
         private RetryConfig retryConfig = RetryConfig.disabled();
+        private Supplier<String> tokenProvider;
 
         public AbstractBuilder() {
         }
@@ -164,6 +178,7 @@ public class DefaultTransportOptions implements TransportOptions {
             this.onWarnings = options.onWarnings;
             this.keepResponseBodyOnException = options.keepResponseBodyOnException;
             this.retryConfig = options.retryConfig == null ? RetryConfig.disabled() : options.retryConfig;
+            this.tokenProvider = options.tokenProvider;
         }
 
         protected abstract BuilderT self();
@@ -177,6 +192,12 @@ public class DefaultTransportOptions implements TransportOptions {
         @Override
         public BuilderT retryConfig(RetryConfig config) {
             this.retryConfig = config == null ? RetryConfig.disabled() : config;
+            return self();
+        }
+
+        @Override
+        public BuilderT tokenProvider(@Nullable Supplier<String> provider) {
+            this.tokenProvider = provider;
             return self();
         }
 

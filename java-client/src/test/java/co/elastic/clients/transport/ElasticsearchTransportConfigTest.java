@@ -35,6 +35,9 @@ import java.io.IOException;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 public class ElasticsearchTransportConfigTest extends Assertions {
 
@@ -86,6 +89,14 @@ public class ElasticsearchTransportConfigTest extends Assertions {
         assertEquals(4, client._transportOptions().headers().size());
         assertTrue(client._transportOptions().headers().stream().anyMatch(h -> h.getKey().equals(
             "Authorization")));
+
+        // updating again replaces the header
+        client._transportOptions().updateToken("token2");
+        assertEquals(4, client._transportOptions().headers().size());
+        assertEquals(List.of("Bearer token2"), client._transportOptions().headers().stream()
+            .filter(h -> h.getKey().equals("Authorization"))
+            .map(Map.Entry::getValue)
+            .collect(Collectors.toList()));
     }
 
     @Test
