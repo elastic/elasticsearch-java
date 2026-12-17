@@ -118,6 +118,11 @@ public interface TransportOptions {
          * Set a function called before each request to obtain the bearer token. It is called again for every retry,
          * possibly from the retry scheduler thread, and its result is not cached: the provider should return quickly,
          * caching tokens until they expire.
+         * <p>
+         * The provider is called concurrently by all threads sending requests and must therefore be thread-safe.
+         * <p>
+         * An {@code Authorization} header in the options, such as one set with {@link #bearerToken(String)}, takes
+         * precedence: the provider is then not called.
          */
         default Builder tokenProvider(@Nullable Supplier<String> provider) {
             throw new UnsupportedOperationException("This implementation does not support setting a token provider");

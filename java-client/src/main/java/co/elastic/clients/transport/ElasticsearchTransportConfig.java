@@ -30,6 +30,7 @@ import javax.net.ssl.SSLContext;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -194,6 +195,12 @@ public abstract class ElasticsearchTransportConfig {
                 checkNull(config.token, "token", "token provider");
                 checkNull(config.apiKey, "API key", "token provider");
                 checkNull(config.username, "username", "token provider");
+                for (Map.Entry<String, String> header : config.transportOptions.headers()) {
+                    if ("Authorization".equalsIgnoreCase(header.getKey())) {
+                        throw new IllegalArgumentException(
+                            "Cannot set both a token provider and an Authorization header in transport options");
+                    }
+                }
             }
 
             if (config.username != null) {
@@ -278,6 +285,8 @@ public abstract class ElasticsearchTransportConfig {
         /**
          * Set a function called before each request to obtain the bearer token to use to authenticate to Elasticsearch.
          * See {@link TransportOptions.Builder#tokenProvider(Supplier)}.
+         * <p>
+         * Cannot be combined with other credentials, nor with an {@code Authorization} header in the transport options.
          */
         public BuilderT tokenProvider(Supplier<String> provider) {
             return transportOptions(o -> o.tokenProvider(provider));

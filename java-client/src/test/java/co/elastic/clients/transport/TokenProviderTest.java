@@ -283,6 +283,20 @@ public class TokenProviderTest extends Assertions {
             .usernameAndPassword("elastic", "changeme")
             .build()
         );
+
+        assertThrows(IllegalArgumentException.class, () -> new ElasticsearchTransportConfig.Builder()
+            .host("http://example.com")
+            .tokenProvider(() -> "token")
+            .transportOptions(o -> o.bearerToken("token"))
+            .build()
+        );
+
+        assertThrows(IllegalArgumentException.class, () -> new ElasticsearchTransportConfig.Builder()
+            .host("http://example.com")
+            .transportOptions(o -> o.addHeader("authorization", "ApiKey key"))
+            .tokenProvider(() -> "token")
+            .build()
+        );
     }
 
     @Test
