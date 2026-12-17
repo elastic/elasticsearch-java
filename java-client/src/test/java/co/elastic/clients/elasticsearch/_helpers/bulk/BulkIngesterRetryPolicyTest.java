@@ -162,8 +162,9 @@ public class BulkIngesterRetryPolicyTest {
 
             assertTrue(listener.successOperations.get() == 0);
             assertTrue(listener.errorOperations.get() == 3);
-            // between 8 and 24, depending on scheduler
-            assertTrue(listener.sentRequestsTotal.get() >= 8 && listener.sentRequestsTotal.get() <= 24);
+            // 1 initial + 8 retries for each indexFail: between 9 (retries sent together) and 25 (retries sent
+            // separately), depending on scheduler
+            assertTrue(listener.sentRequestsTotal.get() >= 9 && listener.sentRequestsTotal.get() <= 25);
         }
 
         // Fifth test, one exception that will make everything else fail, no retries triggered
@@ -207,14 +208,16 @@ public class BulkIngesterRetryPolicyTest {
 
             ingester.close();
 
-            // from 2 to 4 depending on scheduling
-            assertTrue(listener.requests.get() >= 1 && listener.successOperations.get() <= 4);
+            // 1 for the creates and deletes, then 1 or 2 for the indexes and 1 or 2 for the indexFails,
+            // depending on scheduling
+            assertTrue(listener.requests.get() >= 3 && listener.requests.get() <= 5);
 
             assertTrue(listener.successOperations.get() == 4);
             assertTrue(listener.errorOperations.get() == 4);
 
-            // between 8 and 18, depending on scheduler
-            assertTrue(listener.sentRequestsTotal.get() >= 8 && listener.sentRequestsTotal.get() <= 18);
+            // 1 initial + 2 retries for each index + 8 retries for each indexFail: between 9 (retries sent
+            // together) and 21 (retries sent separately), depending on scheduler
+            assertTrue(listener.sentRequestsTotal.get() >= 9 && listener.sentRequestsTotal.get() <= 21);
         }
 
         transport.close();
@@ -238,9 +241,9 @@ public class BulkIngesterRetryPolicyTest {
             // 2 will succeed, one will fail
             assertTrue(listener.successOperations.get() == 2);
             assertTrue(listener.errorOperations.get() == 1);
-            // between 8 and 10, depending on scheduler (first one + 2 retries for index + 8 retries for
+            // between 9 and 11, depending on scheduler (first one + 2 retries for index + 8 retries for
             // indexfail)
-            assertTrue(listener.sentRequestsTotal.get() >= 8 && listener.sentRequestsTotal.get() <= 11);
+            assertTrue(listener.sentRequestsTotal.get() >= 9 && listener.sentRequestsTotal.get() <= 11);
             // checking order of contexts after send confirmed
             Iterator iter = listener.sentContexts.iterator();
             // first one being completed is create
@@ -272,9 +275,9 @@ public class BulkIngesterRetryPolicyTest {
             // 2 will succeed, one will fail
             assertTrue(listener.successOperations.get() == 2);
             assertTrue(listener.errorOperations.get() == 1);
-            // between 8 and 10, depending on scheduler (first one + 2 retries for index + 8 retries for
+            // between 9 and 11, depending on scheduler (first one + 2 retries for index + 8 retries for
             // indexfail)
-            assertTrue(listener.sentRequestsTotal.get() >= 8 && listener.sentRequestsTotal.get() <= 11);
+            assertTrue(listener.sentRequestsTotal.get() >= 9 && listener.sentRequestsTotal.get() <= 11);
             // checking order of contexts after send confirmed
             Iterator iter = listener.sentContexts.iterator();
             // first one being completed is create

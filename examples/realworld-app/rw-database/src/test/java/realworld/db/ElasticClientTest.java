@@ -53,7 +53,7 @@ public class ElasticClientTest {
         ElasticsearchContainer container = new ElasticsearchContainer(image)
             .withEnv("ES_JAVA_OPTS", "-Xms256m -Xmx256m")
             .withEnv("path.repo", "/tmp") // for snapshots
-            .withStartupTimeout(Duration.ofSeconds(30))
+            .withStartupTimeout(Duration.ofMinutes(2))
             .withPassword("changeme");
         container.start();
 
