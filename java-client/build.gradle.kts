@@ -180,8 +180,8 @@ signing {
 
 dependencies {
     val elasticsearchVersion = "9.5.0"
-    val jacksonVersion = "2.22.4"
-    val jackson3Version = "3.1.8"
+    val jacksonVersion = "2.23.1"
+    val jackson3Version = "3.1.10"
     val openTelemetryVersion = "1.67.0"
 
     api(project(":rest5-client"))
@@ -244,7 +244,7 @@ dependencies {
 
     // MIT
     // https://github.com/classgraph/classgraph
-    testImplementation("io.github.classgraph:classgraph:4.8.147")
+    testImplementation("io.github.classgraph:classgraph:4.8.201")
 
     // MIT
     // https://www.testcontainers.org/
