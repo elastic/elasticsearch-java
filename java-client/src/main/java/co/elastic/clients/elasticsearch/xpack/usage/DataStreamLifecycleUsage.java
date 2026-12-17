@@ -79,6 +79,9 @@ public class DataStreamLifecycleUsage extends Base {
 	@Nullable
 	private final DataStreamLifecycleGlobalRetention globalRetention;
 
+	@Nullable
+	private final Long minimumLifecycleCount;
+
 	// ---------------------------------------------------------------------------------------------
 
 	private DataStreamLifecycleUsage(Builder builder) {
@@ -90,6 +93,7 @@ public class DataStreamLifecycleUsage extends Base {
 		this.effectiveRetention = builder.effectiveRetention;
 		this.frozenAfter = builder.frozenAfter;
 		this.globalRetention = builder.globalRetention;
+		this.minimumLifecycleCount = builder.minimumLifecycleCount;
 
 	}
 
@@ -161,6 +165,17 @@ public class DataStreamLifecycleUsage extends Base {
 		return this.globalRetention;
 	}
 
+	/**
+	 * The number of time series data streams without a configured lifecycle that
+	 * are managed by the minimum lifecycle. Not reported in serverless.
+	 * <p>
+	 * API name: {@code minimum_lifecycle_count}
+	 */
+	@Nullable
+	public final Long minimumLifecycleCount() {
+		return this.minimumLifecycleCount;
+	}
+
 	protected void serializeInternal(JsonGenerator generator, JsonpMapper mapper) {
 
 		super.serializeInternal(generator, mapper);
@@ -194,6 +209,11 @@ public class DataStreamLifecycleUsage extends Base {
 			this.globalRetention.serialize(generator, mapper);
 
 		}
+		if (this.minimumLifecycleCount != null) {
+			generator.writeKey("minimum_lifecycle_count");
+			generator.write(this.minimumLifecycleCount);
+
+		}
 
 	}
 
@@ -224,6 +244,9 @@ public class DataStreamLifecycleUsage extends Base {
 		@Nullable
 		private DataStreamLifecycleGlobalRetention globalRetention;
 
+		@Nullable
+		private Long minimumLifecycleCount;
+
 		public Builder() {
 		}
 		private Builder(DataStreamLifecycleUsage instance) {
@@ -234,6 +257,7 @@ public class DataStreamLifecycleUsage extends Base {
 			this.effectiveRetention = instance.effectiveRetention;
 			this.frozenAfter = instance.frozenAfter;
 			this.globalRetention = instance.globalRetention;
+			this.minimumLifecycleCount = instance.minimumLifecycleCount;
 
 		}
 		/**
@@ -343,6 +367,17 @@ public class DataStreamLifecycleUsage extends Base {
 			return this.globalRetention(fn.apply(new DataStreamLifecycleGlobalRetention.Builder()).build());
 		}
 
+		/**
+		 * The number of time series data streams without a configured lifecycle that
+		 * are managed by the minimum lifecycle. Not reported in serverless.
+		 * <p>
+		 * API name: {@code minimum_lifecycle_count}
+		 */
+		public final Builder minimumLifecycleCount(@Nullable Long value) {
+			this.minimumLifecycleCount = value;
+			return this;
+		}
+
 		@Override
 		protected Builder self() {
 			return this;
@@ -385,6 +420,7 @@ public class DataStreamLifecycleUsage extends Base {
 				"effective_retention");
 		op.add(Builder::frozenAfter, DataStreamLifecycleRetentionStats._DESERIALIZER, "frozen_after");
 		op.add(Builder::globalRetention, DataStreamLifecycleGlobalRetention._DESERIALIZER, "global_retention");
+		op.add(Builder::minimumLifecycleCount, JsonpDeserializer.longDeserializer(), "minimum_lifecycle_count");
 
 	}
 

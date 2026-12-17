@@ -90,6 +90,9 @@ public class DataStream implements JsonpSerializable {
 	@Nullable
 	private final DataStreamLifecycleWithRollover lifecycle;
 
+	@Nullable
+	private final Boolean minimumLifecycleEnabled;
+
 	private final String name;
 
 	@Nullable
@@ -130,6 +133,7 @@ public class DataStream implements JsonpSerializable {
 		this.preferIlm = ApiTypeHelper.requireNonNull(builder.preferIlm, this, "preferIlm", false);
 		this.indices = ApiTypeHelper.unmodifiableRequired(builder.indices, this, "indices");
 		this.lifecycle = builder.lifecycle;
+		this.minimumLifecycleEnabled = builder.minimumLifecycleEnabled;
 		this.name = ApiTypeHelper.requireNonNull(builder.name, this, "name");
 		this.replicated = builder.replicated;
 		this.rolloverOnWrite = ApiTypeHelper.requireNonNull(builder.rolloverOnWrite, this, "rolloverOnWrite", false);
@@ -252,6 +256,19 @@ public class DataStream implements JsonpSerializable {
 	@Nullable
 	public final DataStreamLifecycleWithRollover lifecycle() {
 		return this.lifecycle;
+	}
+
+	/**
+	 * If <code>true</code>, the data stream is managed by the minimum data stream
+	 * lifecycle, because it is a time series data stream without a configured
+	 * lifecycle and the minimum lifecycle is enabled. Only present when
+	 * <code>true</code>.
+	 * <p>
+	 * API name: {@code minimum_lifecycle_enabled}
+	 */
+	@Nullable
+	public final Boolean minimumLifecycleEnabled() {
+		return this.minimumLifecycleEnabled;
 	}
 
 	/**
@@ -429,6 +446,11 @@ public class DataStream implements JsonpSerializable {
 			this.lifecycle.serialize(generator, mapper);
 
 		}
+		if (this.minimumLifecycleEnabled != null) {
+			generator.writeKey("minimum_lifecycle_enabled");
+			generator.write(this.minimumLifecycleEnabled);
+
+		}
 		generator.writeKey("name");
 		generator.write(this.name);
 
@@ -507,6 +529,9 @@ public class DataStream implements JsonpSerializable {
 		@Nullable
 		private DataStreamLifecycleWithRollover lifecycle;
 
+		@Nullable
+		private Boolean minimumLifecycleEnabled;
+
 		private String name;
 
 		@Nullable
@@ -545,6 +570,7 @@ public class DataStream implements JsonpSerializable {
 			this.preferIlm = instance.preferIlm;
 			this.indices = instance.indices;
 			this.lifecycle = instance.lifecycle;
+			this.minimumLifecycleEnabled = instance.minimumLifecycleEnabled;
 			this.name = instance.name;
 			this.replicated = instance.replicated;
 			this.rolloverOnWrite = instance.rolloverOnWrite;
@@ -732,6 +758,19 @@ public class DataStream implements JsonpSerializable {
 		public final Builder lifecycle(
 				Function<DataStreamLifecycleWithRollover.Builder, ObjectBuilder<DataStreamLifecycleWithRollover>> fn) {
 			return this.lifecycle(fn.apply(new DataStreamLifecycleWithRollover.Builder()).build());
+		}
+
+		/**
+		 * If <code>true</code>, the data stream is managed by the minimum data stream
+		 * lifecycle, because it is a time series data stream without a configured
+		 * lifecycle and the minimum lifecycle is enabled. Only present when
+		 * <code>true</code>.
+		 * <p>
+		 * API name: {@code minimum_lifecycle_enabled}
+		 */
+		public final Builder minimumLifecycleEnabled(@Nullable Boolean value) {
+			this.minimumLifecycleEnabled = value;
+			return this;
 		}
 
 		/**
@@ -926,6 +965,7 @@ public class DataStream implements JsonpSerializable {
 		op.add(Builder::preferIlm, JsonpDeserializer.booleanDeserializer(), "prefer_ilm");
 		op.add(Builder::indices, JsonpDeserializer.arrayDeserializer(DataStreamIndex._DESERIALIZER), "indices");
 		op.add(Builder::lifecycle, DataStreamLifecycleWithRollover._DESERIALIZER, "lifecycle");
+		op.add(Builder::minimumLifecycleEnabled, JsonpDeserializer.booleanDeserializer(), "minimum_lifecycle_enabled");
 		op.add(Builder::name, JsonpDeserializer.stringDeserializer(), "name");
 		op.add(Builder::replicated, JsonpDeserializer.booleanDeserializer(), "replicated");
 		op.add(Builder::rolloverOnWrite, JsonpDeserializer.booleanDeserializer(), "rollover_on_write");
