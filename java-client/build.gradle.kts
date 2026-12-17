@@ -176,9 +176,9 @@ signing {
 
 dependencies {
     val elasticsearchVersion = "8.19.18"
-    val jacksonVersion = "2.18.12"
-    val openTelemetryVersion = "1.29.0"
-    val jackson3Version = "3.1.8"
+    val jacksonVersion = "2.18.13"
+    val openTelemetryVersion = "1.67.0"
+    val jackson3Version = "3.1.10"
 
     // Apache 2.0
     // https://www.elastic.co/guide/en/elasticsearch/client/java-rest/current/java-rest-low.html
@@ -202,7 +202,7 @@ dependencies {
     // https://github.com/open-telemetry/opentelemetry-java
     implementation("io.opentelemetry", "opentelemetry-api", openTelemetryVersion)
     // Use it once it's stable (see Instrumentation.java). Limited to tests for now.
-    testImplementation("io.opentelemetry", "opentelemetry-semconv", "$openTelemetryVersion-alpha")
+    testImplementation("io.opentelemetry", "opentelemetry-semconv", "1.30.1-alpha")
 
     // EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
     // https://github.com/eclipse-ee4j/jsonb-api
@@ -238,7 +238,7 @@ dependencies {
 
     // MIT
     // https://github.com/classgraph/classgraph
-    testImplementation("io.github.classgraph:classgraph:4.8.147")
+    testImplementation("io.github.classgraph:classgraph:4.8.201")
 
     // MIT
     // https://www.testcontainers.org/
