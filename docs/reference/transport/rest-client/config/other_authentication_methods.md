@@ -37,7 +37,7 @@ String apiKeyAuth =
 RestClientBuilder builder = RestClient.builder(
     new HttpHost("localhost", 9200, "http"));
 Header[] defaultHeaders =
-    new Header[]{    new BasicHeader("Authorization",
+    new Header[]{new BasicHeader("Authorization",
         "ApiKey " + apiKeyAuth)};
 builder.setDefaultHeaders(defaultHeaders);
 ```
@@ -46,7 +46,7 @@ builder.setDefaultHeaders(defaultHeaders);
 ## OAuth2 access tokens and other rotating tokens [_oauth2_access_tokens]
 
 :::{note}
-Token providers are available starting with version 9.7 of the Java API client.
+Token providers are available starting with version 9.6.1 of the Java API client.
 :::
 
 {{es}} can authenticate requests with JWT access tokens issued by an external identity provider, such as Okta, Microsoft Entra ID, Keycloak, or Auth0, through a [JWT realm](docs-content://deploy-manage/users-roles/cluster-or-deployment-auth/jwt.md) configured with `token_type: access_token`. These tokens expire, typically after a few minutes, so a fixed `Authorization` header stops working.
