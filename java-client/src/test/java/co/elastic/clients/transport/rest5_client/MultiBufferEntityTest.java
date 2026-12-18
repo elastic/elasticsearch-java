@@ -41,7 +41,12 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.Iterator;
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public class MultiBufferEntityTest {
 
@@ -209,6 +214,53 @@ public class MultiBufferEntityTest {
             }
             drain(entity, new FakeChannel(1000, Integer.MAX_VALUE), body);
         }
+        assertUntouched(body);
+    }
+
+    // A request can be cancelled by the application while the I/O reactor closes its connection: both release it.
+    @Test
+    public void testConcurrentRelease() throws Exception {
+        List<ByteBuffer> body = Collections.singletonList(piece(200, 0));
+        AtomicBoolean pauseNextIterator = new AtomicBoolean(false);
+        CountDownLatch firstReleaseStarted = new CountDownLatch(1);
+        CountDownLatch secondReleaseDone = new CountDownLatch(1);
+
+        Iterable<ByteBuffer> buffers = () -> {
+            Iterator<ByteBuffer> iterator = body.iterator();
+            boolean pause = pauseNextIterator.getAndSet(false);
+            return new Iterator<ByteBuffer>() {
+                @Override
+                public boolean hasNext() {
+                    boolean hasNext = iterator.hasNext();
+                    if (pause && hasNext) {
+                        firstReleaseStarted.countDown();
+                        try {
+                            Assertions.assertTrue(secondReleaseDone.await(10, TimeUnit.SECONDS));
+                        } catch (InterruptedException e) {
+                            throw new IllegalStateException(e);
+                        }
+                    }
+                    return hasNext;
+                }
+
+                @Override
+                public ByteBuffer next() {
+                    return iterator.next();
+                }
+            };
+        };
+
+        MultiBufferEntity entity = new MultiBufferEntity(buffers, ContentType.APPLICATION_JSON);
+
+        pauseNextIterator.set(true);
+        CompletableFuture<Void> firstRelease = CompletableFuture.runAsync(entity::releaseResources);
+        Assertions.assertTrue(firstReleaseStarted.await(10, TimeUnit.SECONDS));
+        entity.releaseResources();
+        secondReleaseDone.countDown();
+        firstRelease.get(10, TimeUnit.SECONDS);
+
+        // The request may be retried
+        drain(entity, new FakeChannel(1000, Integer.MAX_VALUE), body);
         assertUntouched(body);
     }
 
