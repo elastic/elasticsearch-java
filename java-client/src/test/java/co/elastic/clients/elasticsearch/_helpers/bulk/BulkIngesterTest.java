@@ -227,6 +227,57 @@ class BulkIngesterTest extends Assertions {
     }
 
     @Test
+    public void concurrentFlushesReturnWithOneRequestSlot() throws Exception {
+        // https://github.com/elastic/elasticsearch-java/issues/1411
+        ManualTransport transport = new ManualTransport();
+        BulkIngester<Void> ingester = BulkIngester.of(b -> b
+            .client(new ElasticsearchAsyncClient(transport))
+            .maxConcurrentRequests(1)
+        );
+
+        // The first request takes the only request slot
+        ingester.add(operation);
+        ingester.flush();
+
+        // Three more flush() calls wait for the slot
+        List<Thread> flushes = new ArrayList<>();
+        for (int i = 0; i < 3; i++) {
+            Thread thread = new Thread(() -> {
+                ingester.add(operation);
+                ingester.flush();
+            });
+            thread.setDaemon(true);
+            thread.start();
+            flushes.add(thread);
+        }
+        waitUntil(() -> ingester.requestContentionsCount() == 3);
+
+        // The first response wakes one flush(), which sends the three buffered operations
+        transport.complete(0);
+        waitUntil(() -> transport.requestCount() == 2);
+
+        // The second response wakes another flush(), which has nothing left to send
+        transport.complete(1);
+
+        for (Thread thread : flushes) {
+            thread.join(5000);
+        }
+        assertTrue(flushes.stream().noneMatch(Thread::isAlive), "a flush() call is still blocked");
+        assertEquals(0, ingester.pendingRequests());
+        assertEquals(0, ingester.pendingOperations());
+
+        ingester.close();
+    }
+
+    private static void waitUntil(java.util.function.BooleanSupplier condition) throws InterruptedException {
+        long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5);
+        while (!condition.getAsBoolean()) {
+            assertTrue(System.nanoTime() < deadline, "condition not met");
+            Thread.sleep(10);
+        }
+    }
+
+    @Test
     public void sizeLimitTest() throws Exception {
         TestTransport transport = new TestTransport();
 
@@ -639,6 +690,61 @@ class BulkIngesterTest extends Assertions {
             failure.printStackTrace();
             operations.addAndGet(request.operations().size());
             requests.incrementAndGet();
+        }
+    }
+
+    /**
+     * A transport whose bulk responses are completed by the test.
+     */
+    private static class ManualTransport implements ElasticsearchTransport {
+        private final List<CompletableFuture<BulkResponse>> responses = new java.util.concurrent.CopyOnWriteArrayList<>();
+        private final List<Integer> sizes = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+        int requestCount() {
+            return responses.size();
+        }
+
+        void complete(int request) {
+            List<BulkResponseItem> items = new ArrayList<>();
+            for (int i = 0; i < sizes.get(request); i++) {
+                items.add(successItem);
+            }
+            responses.get(request).complete(BulkResponse.of(r -> r.errors(false).items(items).took(1)));
+        }
+
+        @Override
+        public <RequestT, ResponseT, ErrorT> ResponseT performRequest(
+            RequestT request,
+            Endpoint<RequestT, ResponseT, ErrorT> endpoint,
+            @Nullable TransportOptions options
+        ) throws IOException {
+            throw new UnsupportedOperationException();
+        }
+
+        @Override
+        public <RequestT, ResponseT, ErrorT> CompletableFuture<ResponseT> performRequestAsync(RequestT request, Endpoint<RequestT,
+            ResponseT, ErrorT> endpoint, @Nullable TransportOptions options) {
+            CompletableFuture<BulkResponse> response = new CompletableFuture<>();
+            sizes.add(((BulkRequest) request).operations().size());
+            responses.add(response);
+
+            @SuppressWarnings("unchecked")
+            CompletableFuture<ResponseT> result = (CompletableFuture<ResponseT>) response;
+            return result;
+        }
+
+        @Override
+        public JsonpMapper jsonpMapper() {
+            return SimpleJsonpMapper.INSTANCE;
+        }
+
+        @Override
+        public TransportOptions options() {
+            return null;
+        }
+
+        @Override
+        public void close() {
         }
     }
 

@@ -83,6 +83,11 @@ class FnCondition {
             }
 
             if (canRun != null && !canRun.getAsBoolean()) {
+                if (!firstLoop) {
+                    // This thread may have been woken by a signal() meant for a single waiter. It doesn't
+                    // use it, and the condition is still ready: pass it on, or another waiter stays blocked.
+                    condition.signal();
+                }
                 return null;
             }
 
