@@ -100,6 +100,7 @@ tasks.withType<Jar> {
         attributes["Implementation-Vendor"] = "Elastic"
         attributes["Implementation-URL"] = "https://github.com/elastic/elasticsearch-java/"
         attributes["Build-Date"] = rootProject.extra["buildTime"]
+        attributes["Automatic-Module-Name"] = "co.elastic.clients"
     }
 
     metaInf {
