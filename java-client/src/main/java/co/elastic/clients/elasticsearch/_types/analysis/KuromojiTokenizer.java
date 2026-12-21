@@ -79,6 +79,9 @@ public class KuromojiTokenizer extends TokenizerBase implements TokenizerDefinit
 	@Nullable
 	private final Boolean discardCompoundToken;
 
+	@Nullable
+	private final Boolean lenient;
+
 	// ---------------------------------------------------------------------------------------------
 
 	private KuromojiTokenizer(Builder builder) {
@@ -91,6 +94,7 @@ public class KuromojiTokenizer extends TokenizerBase implements TokenizerDefinit
 		this.userDictionary = builder.userDictionary;
 		this.userDictionaryRules = ApiTypeHelper.unmodifiable(builder.userDictionaryRules);
 		this.discardCompoundToken = builder.discardCompoundToken;
+		this.lenient = builder.lenient;
 
 	}
 
@@ -160,6 +164,17 @@ public class KuromojiTokenizer extends TokenizerBase implements TokenizerDefinit
 		return this.discardCompoundToken;
 	}
 
+	/**
+	 * If <code>true</code>, duplicate entries in the user dictionary are removed.
+	 * If <code>false</code>, duplicates cause an error.
+	 * <p>
+	 * API name: {@code lenient}
+	 */
+	@Nullable
+	public final Boolean lenient() {
+		return this.lenient;
+	}
+
 	protected void serializeInternal(JsonGenerator generator, JsonpMapper mapper) {
 
 		generator.write("type", "kuromoji_tokenizer");
@@ -201,6 +216,11 @@ public class KuromojiTokenizer extends TokenizerBase implements TokenizerDefinit
 			generator.write(this.discardCompoundToken);
 
 		}
+		if (this.lenient != null) {
+			generator.writeKey("lenient");
+			generator.write(this.lenient);
+
+		}
 
 	}
 
@@ -233,6 +253,9 @@ public class KuromojiTokenizer extends TokenizerBase implements TokenizerDefinit
 		@Nullable
 		private Boolean discardCompoundToken;
 
+		@Nullable
+		private Boolean lenient;
+
 		public Builder() {
 		}
 		private Builder(KuromojiTokenizer instance) {
@@ -244,6 +267,7 @@ public class KuromojiTokenizer extends TokenizerBase implements TokenizerDefinit
 			this.userDictionary = instance.userDictionary;
 			this.userDictionaryRules = instance.userDictionaryRules;
 			this.discardCompoundToken = instance.discardCompoundToken;
+			this.lenient = instance.lenient;
 
 		}
 		/**
@@ -314,6 +338,17 @@ public class KuromojiTokenizer extends TokenizerBase implements TokenizerDefinit
 			return this;
 		}
 
+		/**
+		 * If <code>true</code>, duplicate entries in the user dictionary are removed.
+		 * If <code>false</code>, duplicates cause an error.
+		 * <p>
+		 * API name: {@code lenient}
+		 */
+		public final Builder lenient(@Nullable Boolean value) {
+			this.lenient = value;
+			return this;
+		}
+
 		@Override
 		protected Builder self() {
 			return this;
@@ -356,6 +391,7 @@ public class KuromojiTokenizer extends TokenizerBase implements TokenizerDefinit
 		op.add(Builder::userDictionaryRules,
 				JsonpDeserializer.arrayDeserializer(JsonpDeserializer.stringDeserializer()), "user_dictionary_rules");
 		op.add(Builder::discardCompoundToken, JsonpDeserializer.booleanDeserializer(), "discard_compound_token");
+		op.add(Builder::lenient, JsonpDeserializer.booleanDeserializer(), "lenient");
 
 		op.ignore("type");
 	}

@@ -280,7 +280,8 @@ public class MoreLikeThisQuery extends QueryBase implements QueryVariant {
 	}
 
 	/**
-	 * An array of stop words. Any word in this set is ignored.
+	 * An array of stop words. Any word in this set is ignored. Predefined stop word
+	 * lists such as <code>_english_</code> aren't expanded.
 	 * <p>
 	 * API name: {@code stop_words}
 	 */
@@ -659,7 +660,8 @@ public class MoreLikeThisQuery extends QueryBase implements QueryVariant {
 		}
 
 		/**
-		 * An array of stop words. Any word in this set is ignored.
+		 * An array of stop words. Any word in this set is ignored. Predefined stop word
+		 * lists such as <code>_english_</code> aren't expanded.
 		 * <p>
 		 * API name: {@code stop_words}
 		 * <p>
@@ -671,7 +673,8 @@ public class MoreLikeThisQuery extends QueryBase implements QueryVariant {
 		}
 
 		/**
-		 * An array of stop words. Any word in this set is ignored.
+		 * An array of stop words. Any word in this set is ignored. Predefined stop word
+		 * lists such as <code>_english_</code> aren't expanded.
 		 * <p>
 		 * API name: {@code stop_words}
 		 * <p>

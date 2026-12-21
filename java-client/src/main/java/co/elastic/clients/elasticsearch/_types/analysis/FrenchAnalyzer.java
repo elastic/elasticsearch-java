@@ -30,6 +30,7 @@ import co.elastic.clients.util.ApiTypeHelper;
 import co.elastic.clients.util.ObjectBuilder;
 import co.elastic.clients.util.WithJsonObjectBuilderBase;
 import jakarta.json.stream.JsonGenerator;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -66,6 +67,9 @@ public class FrenchAnalyzer implements AnalyzerVariant, JsonpSerializable {
 	@Nullable
 	private final String stopwordsPath;
 
+	@Nullable
+	private final Boolean stopwordsCase;
+
 	private final List<String> stemExclusion;
 
 	// ---------------------------------------------------------------------------------------------
@@ -74,6 +78,7 @@ public class FrenchAnalyzer implements AnalyzerVariant, JsonpSerializable {
 
 		this.stopwords = ApiTypeHelper.unmodifiable(builder.stopwords);
 		this.stopwordsPath = builder.stopwordsPath;
+		this.stopwordsCase = builder.stopwordsCase;
 		this.stemExclusion = ApiTypeHelper.unmodifiable(builder.stemExclusion);
 
 	}
@@ -103,6 +108,16 @@ public class FrenchAnalyzer implements AnalyzerVariant, JsonpSerializable {
 	@Nullable
 	public final String stopwordsPath() {
 		return this.stopwordsPath;
+	}
+
+	/**
+	 * If <code>true</code>, stop word matching is case insensitive.
+	 * <p>
+	 * API name: {@code stopwords_case}
+	 */
+	@Nullable
+	public final Boolean stopwordsCase() {
+		return this.stopwordsCase;
 	}
 
 	/**
@@ -140,6 +155,11 @@ public class FrenchAnalyzer implements AnalyzerVariant, JsonpSerializable {
 			generator.write(this.stopwordsPath);
 
 		}
+		if (this.stopwordsCase != null) {
+			generator.writeKey("stopwords_case");
+			generator.write(this.stopwordsCase);
+
+		}
 		if (ApiTypeHelper.isDefined(this.stemExclusion)) {
 			generator.writeKey("stem_exclusion");
 			generator.writeStartArray();
@@ -172,6 +192,9 @@ public class FrenchAnalyzer implements AnalyzerVariant, JsonpSerializable {
 		private String stopwordsPath;
 
 		@Nullable
+		private Boolean stopwordsCase;
+
+		@Nullable
 		private List<String> stemExclusion;
 
 		public Builder() {
@@ -179,6 +202,7 @@ public class FrenchAnalyzer implements AnalyzerVariant, JsonpSerializable {
 		private Builder(FrenchAnalyzer instance) {
 			this.stopwords = instance.stopwords;
 			this.stopwordsPath = instance.stopwordsPath;
+			this.stopwordsCase = instance.stopwordsCase;
 			this.stemExclusion = instance.stemExclusion;
 
 		}
@@ -207,6 +231,16 @@ public class FrenchAnalyzer implements AnalyzerVariant, JsonpSerializable {
 		 */
 		public final Builder stopwordsPath(@Nullable String value) {
 			this.stopwordsPath = value;
+			return this;
+		}
+
+		/**
+		 * If <code>true</code>, stop word matching is case insensitive.
+		 * <p>
+		 * API name: {@code stopwords_case}
+		 */
+		public final Builder stopwordsCase(@Nullable Boolean value) {
+			this.stopwordsCase = value;
 			return this;
 		}
 
@@ -267,6 +301,7 @@ public class FrenchAnalyzer implements AnalyzerVariant, JsonpSerializable {
 		op.add(Builder::stopwords, JsonpDeserializer.arrayDeserializer(JsonpDeserializer.stringDeserializer()),
 				"stopwords");
 		op.add(Builder::stopwordsPath, JsonpDeserializer.stringDeserializer(), "stopwords_path");
+		op.add(Builder::stopwordsCase, JsonpDeserializer.booleanDeserializer(), "stopwords_case");
 		op.add(Builder::stemExclusion, JsonpDeserializer.arrayDeserializer(JsonpDeserializer.stringDeserializer()),
 				"stem_exclusion");
 

@@ -671,6 +671,24 @@ public class AnalyzerBuilders {
 	}
 
 	/**
+	 * Creates a builder for the {@link PolishAnalyzer polish} {@code Analyzer}
+	 * variant.
+	 */
+	public static PolishAnalyzer.Builder polish() {
+		return new PolishAnalyzer.Builder();
+	}
+
+	/**
+	 * Creates a Analyzer of the {@link PolishAnalyzer polish} {@code Analyzer}
+	 * variant.
+	 */
+	public static Analyzer polish(Function<PolishAnalyzer.Builder, ObjectBuilder<PolishAnalyzer>> fn) {
+		Analyzer.Builder builder = new Analyzer.Builder();
+		builder.polish(fn.apply(new PolishAnalyzer.Builder()).build());
+		return builder.build();
+	}
+
+	/**
 	 * Creates a builder for the {@link PortugueseAnalyzer portuguese}
 	 * {@code Analyzer} variant.
 	 */
@@ -757,6 +775,24 @@ public class AnalyzerBuilders {
 	public static Analyzer simple(Function<SimpleAnalyzer.Builder, ObjectBuilder<SimpleAnalyzer>> fn) {
 		Analyzer.Builder builder = new Analyzer.Builder();
 		builder.simple(fn.apply(new SimpleAnalyzer.Builder()).build());
+		return builder.build();
+	}
+
+	/**
+	 * Creates a builder for the {@link SmartcnAnalyzer smartcn} {@code Analyzer}
+	 * variant.
+	 */
+	public static SmartcnAnalyzer.Builder smartcn() {
+		return new SmartcnAnalyzer.Builder();
+	}
+
+	/**
+	 * Creates a Analyzer of the {@link SmartcnAnalyzer smartcn} {@code Analyzer}
+	 * variant.
+	 */
+	public static Analyzer smartcn(Function<SmartcnAnalyzer.Builder, ObjectBuilder<SmartcnAnalyzer>> fn) {
+		Analyzer.Builder builder = new Analyzer.Builder();
+		builder.smartcn(fn.apply(new SmartcnAnalyzer.Builder()).build());
 		return builder.build();
 	}
 
@@ -897,6 +933,24 @@ public class AnalyzerBuilders {
 	public static Analyzer turkish(Function<TurkishAnalyzer.Builder, ObjectBuilder<TurkishAnalyzer>> fn) {
 		Analyzer.Builder builder = new Analyzer.Builder();
 		builder.turkish(fn.apply(new TurkishAnalyzer.Builder()).build());
+		return builder.build();
+	}
+
+	/**
+	 * Creates a builder for the {@link UkrainianAnalyzer ukrainian}
+	 * {@code Analyzer} variant.
+	 */
+	public static UkrainianAnalyzer.Builder ukrainian() {
+		return new UkrainianAnalyzer.Builder();
+	}
+
+	/**
+	 * Creates a Analyzer of the {@link UkrainianAnalyzer ukrainian}
+	 * {@code Analyzer} variant.
+	 */
+	public static Analyzer ukrainian(Function<UkrainianAnalyzer.Builder, ObjectBuilder<UkrainianAnalyzer>> fn) {
+		Analyzer.Builder builder = new Analyzer.Builder();
+		builder.ukrainian(fn.apply(new UkrainianAnalyzer.Builder()).build());
 		return builder.build();
 	}
 
