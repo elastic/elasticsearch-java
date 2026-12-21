@@ -78,7 +78,7 @@ tasks.withType<Jar> {
 
 tasks.jar {
     manifest {
-        attributes["Automatic-Module-Name"] = "elasticsearch.rest5.client"
+        attributes["Automatic-Module-Name"] = "co.elastic.clients.rest5_client"
     }
 }
 

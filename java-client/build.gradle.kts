@@ -110,7 +110,7 @@ tasks.withType<Jar> {
 
 tasks.jar {
     manifest {
-        attributes["Automatic-Module-Name"] = "elasticsearch.java"
+        attributes["Automatic-Module-Name"] = "co.elastic.clients"
     }
 }
 
