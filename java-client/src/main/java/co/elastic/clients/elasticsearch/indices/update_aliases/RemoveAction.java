@@ -138,7 +138,8 @@ public class RemoveAction implements ActionVariant, JsonpSerializable {
 	}
 
 	/**
-	 * If <code>true</code>, the alias must exist to perform the action.
+	 * If <code>true</code>, the request fails if the alias doesn't exist on the
+	 * target, and none of the actions in the request are applied.
 	 * <p>
 	 * API name: {@code must_exist}
 	 */
@@ -302,7 +303,8 @@ public class RemoveAction implements ActionVariant, JsonpSerializable {
 		}
 
 		/**
-		 * If <code>true</code>, the alias must exist to perform the action.
+		 * If <code>true</code>, the request fails if the alias doesn't exist on the
+		 * target, and none of the actions in the request are applied.
 		 * <p>
 		 * API name: {@code must_exist}
 		 */
