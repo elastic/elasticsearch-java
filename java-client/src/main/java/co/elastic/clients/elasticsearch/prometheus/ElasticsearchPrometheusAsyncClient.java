@@ -67,6 +67,405 @@ public class ElasticsearchPrometheusAsyncClient
 		return new ElasticsearchPrometheusAsyncClient(this.transport, transportOptions);
 	}
 
+	// ----- Endpoint: prometheus.label_values
+
+	/**
+	 * Get Prometheus label values.
+	 * <p>
+	 * Get the sorted deduplicated values of one label on the matching time series.
+	 * Label names can use the OpenMetrics <code>U__</code> encoding for characters
+	 * that are not valid in Prometheus label names. An unknown label returns an
+	 * empty list. The endpoint mirrors the Prometheus
+	 * <code>/api/v1/label/{name}/values</code> endpoint.
+	 * 
+	 * @see <a href=
+	 *      "https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-prometheus-label-values">Documentation
+	 *      on elastic.co</a>
+	 */
+
+	public CompletableFuture<LabelValuesResponse> labelValues(LabelValuesRequest request) {
+		@SuppressWarnings("unchecked")
+		JsonEndpoint<LabelValuesRequest, LabelValuesResponse, ErrorResponse> endpoint = (JsonEndpoint<LabelValuesRequest, LabelValuesResponse, ErrorResponse>) LabelValuesRequest._ENDPOINT;
+
+		return this.transport.performRequestAsync(request, endpoint, this.transportOptions);
+	}
+
+	/**
+	 * Get Prometheus label values.
+	 * <p>
+	 * Get the sorted deduplicated values of one label on the matching time series.
+	 * Label names can use the OpenMetrics <code>U__</code> encoding for characters
+	 * that are not valid in Prometheus label names. An unknown label returns an
+	 * empty list. The endpoint mirrors the Prometheus
+	 * <code>/api/v1/label/{name}/values</code> endpoint.
+	 * 
+	 * @param fn
+	 *            a function that initializes a builder to create the
+	 *            {@link LabelValuesRequest}
+	 * @see <a href=
+	 *      "https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-prometheus-label-values">Documentation
+	 *      on elastic.co</a>
+	 */
+
+	public final CompletableFuture<LabelValuesResponse> labelValues(
+			Function<LabelValuesRequest.Builder, ObjectBuilder<LabelValuesRequest>> fn) {
+		return labelValues(fn.apply(new LabelValuesRequest.Builder()).build());
+	}
+
+	// ----- Endpoint: prometheus.labels
+
+	/**
+	 * Get Prometheus label names.
+	 * <p>
+	 * Get the sorted names of the labels present on the matching time series. The
+	 * endpoint mirrors the Prometheus <code>/api/v1/labels</code> endpoint.
+	 * <p>
+	 * GET requests send parameters in the query string. On Serverless and on
+	 * Elasticsearch 9.5.0 and later, POST requests send the same parameters as an
+	 * <code>application/x-www-form-urlencoded</code> body. Form-encoded POST
+	 * requests are accepted only on authenticated TLS connections. If you send the
+	 * same parameter in both the query string and the form body, the API returns
+	 * <code>400</code> with the standard Elasticsearch error body.
+	 * 
+	 * @see <a href=
+	 *      "https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-prometheus-labels">Documentation
+	 *      on elastic.co</a>
+	 */
+
+	public CompletableFuture<LabelsResponse> labels(LabelsRequest request) {
+		@SuppressWarnings("unchecked")
+		JsonEndpoint<LabelsRequest, LabelsResponse, ErrorResponse> endpoint = (JsonEndpoint<LabelsRequest, LabelsResponse, ErrorResponse>) LabelsRequest._ENDPOINT;
+
+		return this.transport.performRequestAsync(request, endpoint, this.transportOptions);
+	}
+
+	/**
+	 * Get Prometheus label names.
+	 * <p>
+	 * Get the sorted names of the labels present on the matching time series. The
+	 * endpoint mirrors the Prometheus <code>/api/v1/labels</code> endpoint.
+	 * <p>
+	 * GET requests send parameters in the query string. On Serverless and on
+	 * Elasticsearch 9.5.0 and later, POST requests send the same parameters as an
+	 * <code>application/x-www-form-urlencoded</code> body. Form-encoded POST
+	 * requests are accepted only on authenticated TLS connections. If you send the
+	 * same parameter in both the query string and the form body, the API returns
+	 * <code>400</code> with the standard Elasticsearch error body.
+	 * 
+	 * @param fn
+	 *            a function that initializes a builder to create the
+	 *            {@link LabelsRequest}
+	 * @see <a href=
+	 *      "https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-prometheus-labels">Documentation
+	 *      on elastic.co</a>
+	 */
+
+	public final CompletableFuture<LabelsResponse> labels(
+			Function<LabelsRequest.Builder, ObjectBuilder<LabelsRequest>> fn) {
+		return labels(fn.apply(new LabelsRequest.Builder()).build());
+	}
+
+	/**
+	 * Get Prometheus label names.
+	 * <p>
+	 * Get the sorted names of the labels present on the matching time series. The
+	 * endpoint mirrors the Prometheus <code>/api/v1/labels</code> endpoint.
+	 * <p>
+	 * GET requests send parameters in the query string. On Serverless and on
+	 * Elasticsearch 9.5.0 and later, POST requests send the same parameters as an
+	 * <code>application/x-www-form-urlencoded</code> body. Form-encoded POST
+	 * requests are accepted only on authenticated TLS connections. If you send the
+	 * same parameter in both the query string and the form body, the API returns
+	 * <code>400</code> with the standard Elasticsearch error body.
+	 * 
+	 * @see <a href=
+	 *      "https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-prometheus-labels">Documentation
+	 *      on elastic.co</a>
+	 */
+
+	public CompletableFuture<LabelsResponse> labels() {
+		return this.transport.performRequestAsync(new LabelsRequest.Builder().build(), LabelsRequest._ENDPOINT,
+				this.transportOptions);
+	}
+
+	// ----- Endpoint: prometheus.metadata
+
+	/**
+	 * Get Prometheus metric metadata.
+	 * <p>
+	 * Get the type and unit of the metrics in time series data streams, over a
+	 * fixed 24-hour lookback. The <code>help</code> field is always an empty
+	 * string. The endpoint mirrors the Prometheus <code>/api/v1/metadata</code>
+	 * endpoint, without <code>match[]</code>, <code>start</code> and
+	 * <code>end</code>.
+	 * 
+	 * @see <a href=
+	 *      "https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-prometheus-metadata">Documentation
+	 *      on elastic.co</a>
+	 */
+
+	public CompletableFuture<MetadataResponse> metadata(MetadataRequest request) {
+		@SuppressWarnings("unchecked")
+		JsonEndpoint<MetadataRequest, MetadataResponse, ErrorResponse> endpoint = (JsonEndpoint<MetadataRequest, MetadataResponse, ErrorResponse>) MetadataRequest._ENDPOINT;
+
+		return this.transport.performRequestAsync(request, endpoint, this.transportOptions);
+	}
+
+	/**
+	 * Get Prometheus metric metadata.
+	 * <p>
+	 * Get the type and unit of the metrics in time series data streams, over a
+	 * fixed 24-hour lookback. The <code>help</code> field is always an empty
+	 * string. The endpoint mirrors the Prometheus <code>/api/v1/metadata</code>
+	 * endpoint, without <code>match[]</code>, <code>start</code> and
+	 * <code>end</code>.
+	 * 
+	 * @param fn
+	 *            a function that initializes a builder to create the
+	 *            {@link MetadataRequest}
+	 * @see <a href=
+	 *      "https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-prometheus-metadata">Documentation
+	 *      on elastic.co</a>
+	 */
+
+	public final CompletableFuture<MetadataResponse> metadata(
+			Function<MetadataRequest.Builder, ObjectBuilder<MetadataRequest>> fn) {
+		return metadata(fn.apply(new MetadataRequest.Builder()).build());
+	}
+
+	/**
+	 * Get Prometheus metric metadata.
+	 * <p>
+	 * Get the type and unit of the metrics in time series data streams, over a
+	 * fixed 24-hour lookback. The <code>help</code> field is always an empty
+	 * string. The endpoint mirrors the Prometheus <code>/api/v1/metadata</code>
+	 * endpoint, without <code>match[]</code>, <code>start</code> and
+	 * <code>end</code>.
+	 * 
+	 * @see <a href=
+	 *      "https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-prometheus-metadata">Documentation
+	 *      on elastic.co</a>
+	 */
+
+	public CompletableFuture<MetadataResponse> metadata() {
+		return this.transport.performRequestAsync(new MetadataRequest.Builder().build(), MetadataRequest._ENDPOINT,
+				this.transportOptions);
+	}
+
+	// ----- Endpoint: prometheus.query
+
+	/**
+	 * Run a PromQL instant query.
+	 * <p>
+	 * Evaluate a PromQL expression at a single instant and return vector data. The
+	 * endpoint mirrors the Prometheus <code>/api/v1/query</code> endpoint.
+	 * <p>
+	 * GET requests send parameters in the query string. On Serverless and on
+	 * Elasticsearch 9.5.0 and later, POST requests send the same parameters as an
+	 * <code>application/x-www-form-urlencoded</code> body. Form-encoded POST
+	 * requests are accepted only on authenticated TLS connections. If you send the
+	 * same parameter in both the query string and the form body, the API returns
+	 * <code>400</code> with the standard Elasticsearch error body.
+	 * 
+	 * @see <a href=
+	 *      "https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-prometheus-query">Documentation
+	 *      on elastic.co</a>
+	 */
+
+	public CompletableFuture<QueryResponse> query(QueryRequest request) {
+		@SuppressWarnings("unchecked")
+		JsonEndpoint<QueryRequest, QueryResponse, ErrorResponse> endpoint = (JsonEndpoint<QueryRequest, QueryResponse, ErrorResponse>) QueryRequest._ENDPOINT;
+
+		return this.transport.performRequestAsync(request, endpoint, this.transportOptions);
+	}
+
+	/**
+	 * Run a PromQL instant query.
+	 * <p>
+	 * Evaluate a PromQL expression at a single instant and return vector data. The
+	 * endpoint mirrors the Prometheus <code>/api/v1/query</code> endpoint.
+	 * <p>
+	 * GET requests send parameters in the query string. On Serverless and on
+	 * Elasticsearch 9.5.0 and later, POST requests send the same parameters as an
+	 * <code>application/x-www-form-urlencoded</code> body. Form-encoded POST
+	 * requests are accepted only on authenticated TLS connections. If you send the
+	 * same parameter in both the query string and the form body, the API returns
+	 * <code>400</code> with the standard Elasticsearch error body.
+	 * 
+	 * @param fn
+	 *            a function that initializes a builder to create the
+	 *            {@link QueryRequest}
+	 * @see <a href=
+	 *      "https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-prometheus-query">Documentation
+	 *      on elastic.co</a>
+	 */
+
+	public final CompletableFuture<QueryResponse> query(
+			Function<QueryRequest.Builder, ObjectBuilder<QueryRequest>> fn) {
+		return query(fn.apply(new QueryRequest.Builder()).build());
+	}
+
+	// ----- Endpoint: prometheus.query_exemplars
+
+	/**
+	 * Query Prometheus exemplars.
+	 * <p>
+	 * Get the exemplars of the series selected by a PromQL expression over a time
+	 * range. The endpoint mirrors the Prometheus
+	 * <code>/api/v1/query_exemplars</code> endpoint.
+	 * <p>
+	 * GET requests send parameters in the query string. POST requests send the same
+	 * parameters as an <code>application/x-www-form-urlencoded</code> body.
+	 * Form-encoded POST requests are accepted only on authenticated TLS
+	 * connections. If you send the same parameter in both the query string and the
+	 * form body, the API returns <code>400</code> with the standard Elasticsearch
+	 * error body.
+	 * 
+	 * @see <a href=
+	 *      "https://www.elastic.co/docs/api/doc/elasticsearch#TODO">Documentation
+	 *      on elastic.co</a>
+	 */
+
+	public CompletableFuture<QueryExemplarsResponse> queryExemplars(QueryExemplarsRequest request) {
+		@SuppressWarnings("unchecked")
+		JsonEndpoint<QueryExemplarsRequest, QueryExemplarsResponse, ErrorResponse> endpoint = (JsonEndpoint<QueryExemplarsRequest, QueryExemplarsResponse, ErrorResponse>) QueryExemplarsRequest._ENDPOINT;
+
+		return this.transport.performRequestAsync(request, endpoint, this.transportOptions);
+	}
+
+	/**
+	 * Query Prometheus exemplars.
+	 * <p>
+	 * Get the exemplars of the series selected by a PromQL expression over a time
+	 * range. The endpoint mirrors the Prometheus
+	 * <code>/api/v1/query_exemplars</code> endpoint.
+	 * <p>
+	 * GET requests send parameters in the query string. POST requests send the same
+	 * parameters as an <code>application/x-www-form-urlencoded</code> body.
+	 * Form-encoded POST requests are accepted only on authenticated TLS
+	 * connections. If you send the same parameter in both the query string and the
+	 * form body, the API returns <code>400</code> with the standard Elasticsearch
+	 * error body.
+	 * 
+	 * @param fn
+	 *            a function that initializes a builder to create the
+	 *            {@link QueryExemplarsRequest}
+	 * @see <a href=
+	 *      "https://www.elastic.co/docs/api/doc/elasticsearch#TODO">Documentation
+	 *      on elastic.co</a>
+	 */
+
+	public final CompletableFuture<QueryExemplarsResponse> queryExemplars(
+			Function<QueryExemplarsRequest.Builder, ObjectBuilder<QueryExemplarsRequest>> fn) {
+		return queryExemplars(fn.apply(new QueryExemplarsRequest.Builder()).build());
+	}
+
+	// ----- Endpoint: prometheus.query_range
+
+	/**
+	 * Run a PromQL range query.
+	 * <p>
+	 * Evaluate a PromQL expression over a time range and return matrix data. The
+	 * endpoint mirrors the Prometheus <code>/api/v1/query_range</code> endpoint.
+	 * <p>
+	 * GET requests send parameters in the query string. On Serverless and on
+	 * Elasticsearch 9.5.0 and later, POST requests send the same parameters as an
+	 * <code>application/x-www-form-urlencoded</code> body. Form-encoded POST
+	 * requests are accepted only on authenticated TLS connections. If you send the
+	 * same parameter in both the query string and the form body, the API returns
+	 * <code>400</code> with the standard Elasticsearch error body.
+	 * 
+	 * @see <a href=
+	 *      "https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-prometheus-query-range">Documentation
+	 *      on elastic.co</a>
+	 */
+
+	public CompletableFuture<QueryRangeResponse> queryRange(QueryRangeRequest request) {
+		@SuppressWarnings("unchecked")
+		JsonEndpoint<QueryRangeRequest, QueryRangeResponse, ErrorResponse> endpoint = (JsonEndpoint<QueryRangeRequest, QueryRangeResponse, ErrorResponse>) QueryRangeRequest._ENDPOINT;
+
+		return this.transport.performRequestAsync(request, endpoint, this.transportOptions);
+	}
+
+	/**
+	 * Run a PromQL range query.
+	 * <p>
+	 * Evaluate a PromQL expression over a time range and return matrix data. The
+	 * endpoint mirrors the Prometheus <code>/api/v1/query_range</code> endpoint.
+	 * <p>
+	 * GET requests send parameters in the query string. On Serverless and on
+	 * Elasticsearch 9.5.0 and later, POST requests send the same parameters as an
+	 * <code>application/x-www-form-urlencoded</code> body. Form-encoded POST
+	 * requests are accepted only on authenticated TLS connections. If you send the
+	 * same parameter in both the query string and the form body, the API returns
+	 * <code>400</code> with the standard Elasticsearch error body.
+	 * 
+	 * @param fn
+	 *            a function that initializes a builder to create the
+	 *            {@link QueryRangeRequest}
+	 * @see <a href=
+	 *      "https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-prometheus-query-range">Documentation
+	 *      on elastic.co</a>
+	 */
+
+	public final CompletableFuture<QueryRangeResponse> queryRange(
+			Function<QueryRangeRequest.Builder, ObjectBuilder<QueryRangeRequest>> fn) {
+		return queryRange(fn.apply(new QueryRangeRequest.Builder()).build());
+	}
+
+	// ----- Endpoint: prometheus.series
+
+	/**
+	 * Find Prometheus series.
+	 * <p>
+	 * Get the time series that match the given selectors. The endpoint mirrors the
+	 * Prometheus <code>/api/v1/series</code> endpoint.
+	 * <p>
+	 * GET requests send parameters in the query string. On Serverless and on
+	 * Elasticsearch 9.5.0 and later, POST requests send the same parameters as an
+	 * <code>application/x-www-form-urlencoded</code> body. Form-encoded POST
+	 * requests are accepted only on authenticated TLS connections. If you send the
+	 * same parameter in both the query string and the form body, the API returns
+	 * <code>400</code> with the standard Elasticsearch error body.
+	 * 
+	 * @see <a href=
+	 *      "https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-prometheus-series">Documentation
+	 *      on elastic.co</a>
+	 */
+
+	public CompletableFuture<SeriesResponse> series(SeriesRequest request) {
+		@SuppressWarnings("unchecked")
+		JsonEndpoint<SeriesRequest, SeriesResponse, ErrorResponse> endpoint = (JsonEndpoint<SeriesRequest, SeriesResponse, ErrorResponse>) SeriesRequest._ENDPOINT;
+
+		return this.transport.performRequestAsync(request, endpoint, this.transportOptions);
+	}
+
+	/**
+	 * Find Prometheus series.
+	 * <p>
+	 * Get the time series that match the given selectors. The endpoint mirrors the
+	 * Prometheus <code>/api/v1/series</code> endpoint.
+	 * <p>
+	 * GET requests send parameters in the query string. On Serverless and on
+	 * Elasticsearch 9.5.0 and later, POST requests send the same parameters as an
+	 * <code>application/x-www-form-urlencoded</code> body. Form-encoded POST
+	 * requests are accepted only on authenticated TLS connections. If you send the
+	 * same parameter in both the query string and the form body, the API returns
+	 * <code>400</code> with the standard Elasticsearch error body.
+	 * 
+	 * @param fn
+	 *            a function that initializes a builder to create the
+	 *            {@link SeriesRequest}
+	 * @see <a href=
+	 *      "https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-prometheus-series">Documentation
+	 *      on elastic.co</a>
+	 */
+
+	public final CompletableFuture<SeriesResponse> series(
+			Function<SeriesRequest.Builder, ObjectBuilder<SeriesRequest>> fn) {
+		return series(fn.apply(new SeriesRequest.Builder()).build());
+	}
+
 	// ----- Endpoint: prometheus.status_buildinfo
 
 	/**
@@ -78,7 +477,7 @@ public class ElasticsearchPrometheusAsyncClient
 	 * features it supports.
 	 * 
 	 * @see <a href=
-	 *      "https://www.elastic.co/docs/api/doc/elasticsearch#TODO">Documentation
+	 *      "https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-prometheus-status-buildinfo">Documentation
 	 *      on elastic.co</a>
 	 */
 
@@ -101,7 +500,7 @@ public class ElasticsearchPrometheusAsyncClient
 	 *            a function that initializes a builder to create the
 	 *            {@link StatusBuildinfoRequest}
 	 * @see <a href=
-	 *      "https://www.elastic.co/docs/api/doc/elasticsearch#TODO">Documentation
+	 *      "https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-prometheus-status-buildinfo">Documentation
 	 *      on elastic.co</a>
 	 */
 
@@ -119,7 +518,7 @@ public class ElasticsearchPrometheusAsyncClient
 	 * features it supports.
 	 * 
 	 * @see <a href=
-	 *      "https://www.elastic.co/docs/api/doc/elasticsearch#TODO">Documentation
+	 *      "https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-prometheus-status-buildinfo">Documentation
 	 *      on elastic.co</a>
 	 */
 

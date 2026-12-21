@@ -54,11 +54,20 @@ import javax.annotation.Nullable;
 
 /**
  * Per-query settings supplied through the request body. This is the
- * request-body equivalent of the in-query <code>SET</code> command. Only
- * settings that are exposed as request-body parameters can be set here; other
- * <code>SET</code>-only settings (such as <code>unmapped_fields</code>) must be
- * supplied in the query itself.
+ * request-body equivalent of the in-query <code>SET</code> command, and each
+ * key is the name of the <code>SET</code> setting. A <code>SET</code> in the
+ * query overrides the same setting here, which overrides the cluster-wide
+ * default (<code>esql.query.settings.&lt;setting_name&gt;</code>) for that
+ * setting, if one is configured. A setting with a map value can combine the
+ * values from several places instead of replacing them. Only settings that are
+ * exposed as request-body parameters can be set here; other
+ * <code>SET</code>-only settings (such as
+ * <code>time_series_reduce_per_index</code>) must be supplied in the query
+ * itself.
  * 
+ * @see <a href=
+ *      "https://www.elastic.co/docs/reference/query-languages/esql/directives/set#esql-set-sources">Documentation
+ *      on elastic.co</a>
  * @see <a href="../doc-files/api-spec.html#esql._types.EsqlQuerySettings">API
  *      specification</a>
  */
@@ -76,6 +85,18 @@ public class EsqlQuerySettings implements JsonpSerializable {
 	@Nullable
 	private final String projectRouting;
 
+	@Nullable
+	private final EsqlUnmappedFields unmappedFields;
+
+	@Nullable
+	private final Boolean wildcardsMatchViews;
+
+	@Nullable
+	private final Boolean wildcardsMatchDatasets;
+
+	@Nullable
+	private final EsqlExemplars exemplars;
+
 	// ---------------------------------------------------------------------------------------------
 
 	private EsqlQuerySettings(Builder builder) {
@@ -84,6 +105,10 @@ public class EsqlQuerySettings implements JsonpSerializable {
 		this.approximation = builder.approximation;
 		this.columnMetadata = builder.columnMetadata;
 		this.projectRouting = builder.projectRouting;
+		this.unmappedFields = builder.unmappedFields;
+		this.wildcardsMatchViews = builder.wildcardsMatchViews;
+		this.wildcardsMatchDatasets = builder.wildcardsMatchDatasets;
+		this.exemplars = builder.exemplars;
 
 	}
 
@@ -142,6 +167,57 @@ public class EsqlQuerySettings implements JsonpSerializable {
 	}
 
 	/**
+	 * Determines how fields that are present in documents but not defined in the
+	 * index mapping are treated. This is the request body equivalent of
+	 * <code>SET unmapped_fields</code>, which is available in earlier versions. The
+	 * values are case-insensitive.
+	 * <p>
+	 * API name: {@code unmapped_fields}
+	 */
+	@Nullable
+	public final EsqlUnmappedFields unmappedFields() {
+		return this.unmappedFields;
+	}
+
+	/**
+	 * Whether a wildcard in <code>FROM</code> also matches views. When
+	 * <code>false</code>, a wildcard does not match a view, and a view is reached
+	 * by its exact name. Other abstractions that a wildcard matches are unaffected.
+	 * <p>
+	 * API name: {@code wildcards_match_views}
+	 */
+	@Nullable
+	public final Boolean wildcardsMatchViews() {
+		return this.wildcardsMatchViews;
+	}
+
+	/**
+	 * Whether a wildcard in <code>FROM</code> also matches datasets. When
+	 * <code>false</code>, a wildcard does not match a dataset, and a dataset is
+	 * reached by its exact name. Other abstractions that a wildcard matches are
+	 * unaffected.
+	 * <p>
+	 * API name: {@code wildcards_match_datasets}
+	 */
+	@Nullable
+	public final Boolean wildcardsMatchDatasets() {
+		return this.wildcardsMatchDatasets;
+	}
+
+	/**
+	 * When enabled, a <code>TS ... | STATS</code> or <code>PROMQL</code> query is
+	 * not executed. Instead, exemplars considered relevant to the query are
+	 * returned. It can be a boolean that toggles exemplars with default settings,
+	 * or a map that enables them with custom settings.
+	 * <p>
+	 * API name: {@code exemplars}
+	 */
+	@Nullable
+	public final EsqlExemplars exemplars() {
+		return this.exemplars;
+	}
+
+	/**
 	 * Serialize this object to JSON.
 	 */
 	public void serialize(JsonGenerator generator, JsonpMapper mapper) {
@@ -172,6 +248,25 @@ public class EsqlQuerySettings implements JsonpSerializable {
 			generator.write(this.projectRouting);
 
 		}
+		if (this.unmappedFields != null) {
+			generator.writeKey("unmapped_fields");
+			this.unmappedFields.serialize(generator, mapper);
+		}
+		if (this.wildcardsMatchViews != null) {
+			generator.writeKey("wildcards_match_views");
+			generator.write(this.wildcardsMatchViews);
+
+		}
+		if (this.wildcardsMatchDatasets != null) {
+			generator.writeKey("wildcards_match_datasets");
+			generator.write(this.wildcardsMatchDatasets);
+
+		}
+		if (this.exemplars != null) {
+			generator.writeKey("exemplars");
+			this.exemplars.serialize(generator, mapper);
+
+		}
 
 	}
 
@@ -199,6 +294,18 @@ public class EsqlQuerySettings implements JsonpSerializable {
 		@Nullable
 		private String projectRouting;
 
+		@Nullable
+		private EsqlUnmappedFields unmappedFields;
+
+		@Nullable
+		private Boolean wildcardsMatchViews;
+
+		@Nullable
+		private Boolean wildcardsMatchDatasets;
+
+		@Nullable
+		private EsqlExemplars exemplars;
+
 		public Builder() {
 		}
 		private Builder(EsqlQuerySettings instance) {
@@ -206,6 +313,10 @@ public class EsqlQuerySettings implements JsonpSerializable {
 			this.approximation = instance.approximation;
 			this.columnMetadata = instance.columnMetadata;
 			this.projectRouting = instance.projectRouting;
+			this.unmappedFields = instance.unmappedFields;
+			this.wildcardsMatchViews = instance.wildcardsMatchViews;
+			this.wildcardsMatchDatasets = instance.wildcardsMatchDatasets;
+			this.exemplars = instance.exemplars;
 
 		}
 		/**
@@ -270,6 +381,69 @@ public class EsqlQuerySettings implements JsonpSerializable {
 			return this;
 		}
 
+		/**
+		 * Determines how fields that are present in documents but not defined in the
+		 * index mapping are treated. This is the request body equivalent of
+		 * <code>SET unmapped_fields</code>, which is available in earlier versions. The
+		 * values are case-insensitive.
+		 * <p>
+		 * API name: {@code unmapped_fields}
+		 */
+		public final Builder unmappedFields(@Nullable EsqlUnmappedFields value) {
+			this.unmappedFields = value;
+			return this;
+		}
+
+		/**
+		 * Whether a wildcard in <code>FROM</code> also matches views. When
+		 * <code>false</code>, a wildcard does not match a view, and a view is reached
+		 * by its exact name. Other abstractions that a wildcard matches are unaffected.
+		 * <p>
+		 * API name: {@code wildcards_match_views}
+		 */
+		public final Builder wildcardsMatchViews(@Nullable Boolean value) {
+			this.wildcardsMatchViews = value;
+			return this;
+		}
+
+		/**
+		 * Whether a wildcard in <code>FROM</code> also matches datasets. When
+		 * <code>false</code>, a wildcard does not match a dataset, and a dataset is
+		 * reached by its exact name. Other abstractions that a wildcard matches are
+		 * unaffected.
+		 * <p>
+		 * API name: {@code wildcards_match_datasets}
+		 */
+		public final Builder wildcardsMatchDatasets(@Nullable Boolean value) {
+			this.wildcardsMatchDatasets = value;
+			return this;
+		}
+
+		/**
+		 * When enabled, a <code>TS ... | STATS</code> or <code>PROMQL</code> query is
+		 * not executed. Instead, exemplars considered relevant to the query are
+		 * returned. It can be a boolean that toggles exemplars with default settings,
+		 * or a map that enables them with custom settings.
+		 * <p>
+		 * API name: {@code exemplars}
+		 */
+		public final Builder exemplars(@Nullable EsqlExemplars value) {
+			this.exemplars = value;
+			return this;
+		}
+
+		/**
+		 * When enabled, a <code>TS ... | STATS</code> or <code>PROMQL</code> query is
+		 * not executed. Instead, exemplars considered relevant to the query are
+		 * returned. It can be a boolean that toggles exemplars with default settings,
+		 * or a map that enables them with custom settings.
+		 * <p>
+		 * API name: {@code exemplars}
+		 */
+		public final Builder exemplars(Function<EsqlExemplars.Builder, ObjectBuilder<EsqlExemplars>> fn) {
+			return this.exemplars(fn.apply(new EsqlExemplars.Builder()).build());
+		}
+
 		@Override
 		protected Builder self() {
 			return this;
@@ -308,6 +482,10 @@ public class EsqlQuerySettings implements JsonpSerializable {
 		op.add(Builder::approximation, EsqlApproximation._DESERIALIZER, "approximation");
 		op.add(Builder::columnMetadata, JsonpDeserializer.booleanDeserializer(), "column_metadata");
 		op.add(Builder::projectRouting, JsonpDeserializer.stringDeserializer(), "project_routing");
+		op.add(Builder::unmappedFields, EsqlUnmappedFields._DESERIALIZER, "unmapped_fields");
+		op.add(Builder::wildcardsMatchViews, JsonpDeserializer.booleanDeserializer(), "wildcards_match_views");
+		op.add(Builder::wildcardsMatchDatasets, JsonpDeserializer.booleanDeserializer(), "wildcards_match_datasets");
+		op.add(Builder::exemplars, EsqlExemplars._DESERIALIZER, "exemplars");
 
 	}
 

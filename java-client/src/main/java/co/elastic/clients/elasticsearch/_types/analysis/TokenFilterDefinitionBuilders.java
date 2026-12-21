@@ -1033,6 +1033,44 @@ public class TokenFilterDefinitionBuilders {
 	}
 
 	/**
+	 * Creates a builder for the {@link PolishStemTokenFilter polish_stem}
+	 * {@code TokenFilterDefinition} variant.
+	 */
+	public static PolishStemTokenFilter.Builder polishStem() {
+		return new PolishStemTokenFilter.Builder();
+	}
+
+	/**
+	 * Creates a TokenFilterDefinition of the {@link PolishStemTokenFilter
+	 * polish_stem} {@code TokenFilterDefinition} variant.
+	 */
+	public static TokenFilterDefinition polishStem(
+			Function<PolishStemTokenFilter.Builder, ObjectBuilder<PolishStemTokenFilter>> fn) {
+		TokenFilterDefinition.Builder builder = new TokenFilterDefinition.Builder();
+		builder.polishStem(fn.apply(new PolishStemTokenFilter.Builder()).build());
+		return builder.build();
+	}
+
+	/**
+	 * Creates a builder for the {@link PolishStopTokenFilter polish_stop}
+	 * {@code TokenFilterDefinition} variant.
+	 */
+	public static PolishStopTokenFilter.Builder polishStop() {
+		return new PolishStopTokenFilter.Builder();
+	}
+
+	/**
+	 * Creates a TokenFilterDefinition of the {@link PolishStopTokenFilter
+	 * polish_stop} {@code TokenFilterDefinition} variant.
+	 */
+	public static TokenFilterDefinition polishStop(
+			Function<PolishStopTokenFilter.Builder, ObjectBuilder<PolishStopTokenFilter>> fn) {
+		TokenFilterDefinition.Builder builder = new TokenFilterDefinition.Builder();
+		builder.polishStop(fn.apply(new PolishStopTokenFilter.Builder()).build());
+		return builder.build();
+	}
+
+	/**
 	 * Creates a builder for the {@link PorterStemTokenFilter porter_stem}
 	 * {@code TokenFilterDefinition} variant.
 	 */
@@ -1201,6 +1239,44 @@ public class TokenFilterDefinitionBuilders {
 			Function<ShingleTokenFilter.Builder, ObjectBuilder<ShingleTokenFilter>> fn) {
 		TokenFilterDefinition.Builder builder = new TokenFilterDefinition.Builder();
 		builder.shingle(fn.apply(new ShingleTokenFilter.Builder()).build());
+		return builder.build();
+	}
+
+	/**
+	 * Creates a builder for the {@link SmartcnStopTokenFilter smartcn_stop}
+	 * {@code TokenFilterDefinition} variant.
+	 */
+	public static SmartcnStopTokenFilter.Builder smartcnStop() {
+		return new SmartcnStopTokenFilter.Builder();
+	}
+
+	/**
+	 * Creates a TokenFilterDefinition of the {@link SmartcnStopTokenFilter
+	 * smartcn_stop} {@code TokenFilterDefinition} variant.
+	 */
+	public static TokenFilterDefinition smartcnStop(
+			Function<SmartcnStopTokenFilter.Builder, ObjectBuilder<SmartcnStopTokenFilter>> fn) {
+		TokenFilterDefinition.Builder builder = new TokenFilterDefinition.Builder();
+		builder.smartcnStop(fn.apply(new SmartcnStopTokenFilter.Builder()).build());
+		return builder.build();
+	}
+
+	/**
+	 * Creates a builder for the {@link SmartcnWordTokenFilter smartcn_word}
+	 * {@code TokenFilterDefinition} variant.
+	 */
+	public static SmartcnWordTokenFilter.Builder smartcnWord() {
+		return new SmartcnWordTokenFilter.Builder();
+	}
+
+	/**
+	 * Creates a TokenFilterDefinition of the {@link SmartcnWordTokenFilter
+	 * smartcn_word} {@code TokenFilterDefinition} variant.
+	 */
+	public static TokenFilterDefinition smartcnWord(
+			Function<SmartcnWordTokenFilter.Builder, ObjectBuilder<SmartcnWordTokenFilter>> fn) {
+		TokenFilterDefinition.Builder builder = new TokenFilterDefinition.Builder();
+		builder.smartcnWord(fn.apply(new SmartcnWordTokenFilter.Builder()).build());
 		return builder.build();
 	}
 

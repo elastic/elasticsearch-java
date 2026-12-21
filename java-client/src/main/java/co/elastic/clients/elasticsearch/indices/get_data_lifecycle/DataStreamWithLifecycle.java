@@ -31,6 +31,7 @@ import co.elastic.clients.util.ApiTypeHelper;
 import co.elastic.clients.util.ObjectBuilder;
 import co.elastic.clients.util.WithJsonObjectBuilderBase;
 import jakarta.json.stream.JsonGenerator;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.Objects;
 import java.util.function.Function;
@@ -66,12 +67,16 @@ public class DataStreamWithLifecycle implements JsonpSerializable {
 	@Nullable
 	private final DataStreamLifecycleWithRollover lifecycle;
 
+	@Nullable
+	private final Boolean minimumLifecycleEnabled;
+
 	// ---------------------------------------------------------------------------------------------
 
 	private DataStreamWithLifecycle(Builder builder) {
 
 		this.name = ApiTypeHelper.requireNonNull(builder.name, this, "name");
 		this.lifecycle = builder.lifecycle;
+		this.minimumLifecycleEnabled = builder.minimumLifecycleEnabled;
 
 	}
 
@@ -95,6 +100,17 @@ public class DataStreamWithLifecycle implements JsonpSerializable {
 	}
 
 	/**
+	 * If <code>true</code>, the data stream is managed by the minimum data stream
+	 * lifecycle. Only present when <code>true</code>.
+	 * <p>
+	 * API name: {@code minimum_lifecycle_enabled}
+	 */
+	@Nullable
+	public final Boolean minimumLifecycleEnabled() {
+		return this.minimumLifecycleEnabled;
+	}
+
+	/**
 	 * Serialize this object to JSON.
 	 */
 	public void serialize(JsonGenerator generator, JsonpMapper mapper) {
@@ -111,6 +127,11 @@ public class DataStreamWithLifecycle implements JsonpSerializable {
 		if (this.lifecycle != null) {
 			generator.writeKey("lifecycle");
 			this.lifecycle.serialize(generator, mapper);
+
+		}
+		if (this.minimumLifecycleEnabled != null) {
+			generator.writeKey("minimum_lifecycle_enabled");
+			generator.write(this.minimumLifecycleEnabled);
 
 		}
 
@@ -135,11 +156,15 @@ public class DataStreamWithLifecycle implements JsonpSerializable {
 		@Nullable
 		private DataStreamLifecycleWithRollover lifecycle;
 
+		@Nullable
+		private Boolean minimumLifecycleEnabled;
+
 		public Builder() {
 		}
 		private Builder(DataStreamWithLifecycle instance) {
 			this.name = instance.name;
 			this.lifecycle = instance.lifecycle;
+			this.minimumLifecycleEnabled = instance.minimumLifecycleEnabled;
 
 		}
 		/**
@@ -164,6 +189,17 @@ public class DataStreamWithLifecycle implements JsonpSerializable {
 		public final Builder lifecycle(
 				Function<DataStreamLifecycleWithRollover.Builder, ObjectBuilder<DataStreamLifecycleWithRollover>> fn) {
 			return this.lifecycle(fn.apply(new DataStreamLifecycleWithRollover.Builder()).build());
+		}
+
+		/**
+		 * If <code>true</code>, the data stream is managed by the minimum data stream
+		 * lifecycle. Only present when <code>true</code>.
+		 * <p>
+		 * API name: {@code minimum_lifecycle_enabled}
+		 */
+		public final Builder minimumLifecycleEnabled(@Nullable Boolean value) {
+			this.minimumLifecycleEnabled = value;
+			return this;
 		}
 
 		@Override
@@ -203,6 +239,7 @@ public class DataStreamWithLifecycle implements JsonpSerializable {
 
 		op.add(Builder::name, JsonpDeserializer.stringDeserializer(), "name");
 		op.add(Builder::lifecycle, DataStreamLifecycleWithRollover._DESERIALIZER, "lifecycle");
+		op.add(Builder::minimumLifecycleEnabled, JsonpDeserializer.booleanDeserializer(), "minimum_lifecycle_enabled");
 
 	}
 
