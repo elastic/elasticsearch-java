@@ -34,7 +34,6 @@ import co.elastic.clients.util.ObjectBuilder;
 import co.elastic.clients.util.WithJsonObjectBuilderBase;
 import jakarta.json.stream.JsonGenerator;
 import java.lang.String;
-import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.function.Function;
@@ -70,7 +69,7 @@ public class GrantApiKey implements JsonpSerializable {
 	@Nullable
 	private final Time expiration;
 
-	private final List<Map<String, RoleDescriptor>> roleDescriptors;
+	private final Map<String, RoleDescriptor> roleDescriptors;
 
 	private final Map<String, JsonData> metadata;
 
@@ -108,14 +107,14 @@ public class GrantApiKey implements JsonpSerializable {
 
 	/**
 	 * The role descriptors for this API key. When it is not specified or is an
-	 * empty array, the API key has a point in time snapshot of permissions of the
+	 * empty object, the API key has a point in time snapshot of permissions of the
 	 * specified user or access token. If you supply role descriptors, the resultant
 	 * permissions are an intersection of API keys permissions and the permissions
 	 * of the user or access token.
 	 * <p>
 	 * API name: {@code role_descriptors}
 	 */
-	public final List<Map<String, RoleDescriptor>> roleDescriptors() {
+	public final Map<String, RoleDescriptor> roleDescriptors() {
 		return this.roleDescriptors;
 	}
 
@@ -151,17 +150,10 @@ public class GrantApiKey implements JsonpSerializable {
 		}
 		if (ApiTypeHelper.isDefined(this.roleDescriptors)) {
 			generator.writeKey("role_descriptors");
-			generator.writeStartArray();
-			for (Map<String, RoleDescriptor> item0 : this.roleDescriptors) {
-				generator.writeStartObject();
-				if (item0 != null) {
-					for (Map.Entry<String, RoleDescriptor> item1 : item0.entrySet()) {
-						generator.writeKey(item1.getKey());
-						item1.getValue().serialize(generator, mapper);
-
-					}
-				}
-				generator.writeEnd();
+			generator.writeStartObject();
+			for (Map.Entry<String, RoleDescriptor> item0 : this.roleDescriptors.entrySet()) {
+				generator.writeKey(item0.getKey());
+				item0.getValue().serialize(generator, mapper);
 
 			}
 			generator.writeEnd();
@@ -199,7 +191,7 @@ public class GrantApiKey implements JsonpSerializable {
 		private Time expiration;
 
 		@Nullable
-		private List<Map<String, RoleDescriptor>> roleDescriptors;
+		private Map<String, RoleDescriptor> roleDescriptors;
 
 		@Nullable
 		private Map<String, JsonData> metadata;
@@ -242,34 +234,50 @@ public class GrantApiKey implements JsonpSerializable {
 
 		/**
 		 * The role descriptors for this API key. When it is not specified or is an
-		 * empty array, the API key has a point in time snapshot of permissions of the
+		 * empty object, the API key has a point in time snapshot of permissions of the
 		 * specified user or access token. If you supply role descriptors, the resultant
 		 * permissions are an intersection of API keys permissions and the permissions
 		 * of the user or access token.
 		 * <p>
 		 * API name: {@code role_descriptors}
 		 * <p>
-		 * Adds all elements of <code>list</code> to <code>roleDescriptors</code>.
+		 * Adds all entries of <code>map</code> to <code>roleDescriptors</code>.
 		 */
-		public final Builder roleDescriptors(List<Map<String, RoleDescriptor>> list) {
-			this.roleDescriptors = _listAddAll(this.roleDescriptors, list);
+		public final Builder roleDescriptors(Map<String, RoleDescriptor> map) {
+			this.roleDescriptors = _mapPutAll(this.roleDescriptors, map);
 			return this;
 		}
 
 		/**
 		 * The role descriptors for this API key. When it is not specified or is an
-		 * empty array, the API key has a point in time snapshot of permissions of the
+		 * empty object, the API key has a point in time snapshot of permissions of the
 		 * specified user or access token. If you supply role descriptors, the resultant
 		 * permissions are an intersection of API keys permissions and the permissions
 		 * of the user or access token.
 		 * <p>
 		 * API name: {@code role_descriptors}
 		 * <p>
-		 * Adds one or more values to <code>roleDescriptors</code>.
+		 * Adds an entry to <code>roleDescriptors</code>.
 		 */
-		public final Builder roleDescriptors(Map<String, RoleDescriptor> value, Map<String, RoleDescriptor>... values) {
-			this.roleDescriptors = _listAdd(this.roleDescriptors, value, values);
+		public final Builder roleDescriptors(String key, RoleDescriptor value) {
+			this.roleDescriptors = _mapPut(this.roleDescriptors, key, value);
 			return this;
+		}
+
+		/**
+		 * The role descriptors for this API key. When it is not specified or is an
+		 * empty object, the API key has a point in time snapshot of permissions of the
+		 * specified user or access token. If you supply role descriptors, the resultant
+		 * permissions are an intersection of API keys permissions and the permissions
+		 * of the user or access token.
+		 * <p>
+		 * API name: {@code role_descriptors}
+		 * <p>
+		 * Adds an entry to <code>roleDescriptors</code> using a builder lambda.
+		 */
+		public final Builder roleDescriptors(String key,
+				Function<RoleDescriptor.Builder, ObjectBuilder<RoleDescriptor>> fn) {
+			return roleDescriptors(key, fn.apply(new RoleDescriptor.Builder()).build());
 		}
 
 		/**
@@ -336,8 +344,8 @@ public class GrantApiKey implements JsonpSerializable {
 
 		op.add(Builder::name, JsonpDeserializer.stringDeserializer(), "name");
 		op.add(Builder::expiration, Time._DESERIALIZER, "expiration");
-		op.add(Builder::roleDescriptors, JsonpDeserializer.arrayDeserializer(
-				JsonpDeserializer.stringMapDeserializer(RoleDescriptor._DESERIALIZER)), "role_descriptors");
+		op.add(Builder::roleDescriptors, JsonpDeserializer.stringMapDeserializer(RoleDescriptor._DESERIALIZER),
+				"role_descriptors");
 		op.add(Builder::metadata, JsonpDeserializer.stringMapDeserializer(JsonData._DESERIALIZER), "metadata");
 
 	}

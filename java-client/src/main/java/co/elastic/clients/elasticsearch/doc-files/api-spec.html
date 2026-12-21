@@ -1721,7 +1721,7 @@
 'indices.cancel_migrate_reindex.Response': 'indices/cancel_migrate_reindex/MigrateCancelReindexResponse.ts#L22-L25',
 'indices.clear_cache.Request': 'indices/clear_cache/IndicesClearCacheRequest.ts#L23-L107',
 'indices.clear_cache.Response': 'indices/clear_cache/IndicesClearCacheResponse.ts#L22-L25',
-'indices.clone.Request': 'indices/clone/IndicesCloneRequest.ts#L27-L130',
+'indices.clone.Request': 'indices/clone/IndicesCloneRequest.ts#L27-L135',
 'indices.clone.Response': 'indices/clone/IndicesCloneResponse.ts#L22-L28',
 'indices.close.CloseIndexResult': 'indices/close/CloseIndexResponse.ts#L32-L35',
 'indices.close.CloseShardResult': 'indices/close/CloseIndexResponse.ts#L37-L39',
@@ -1886,7 +1886,7 @@
 'indices.resolve_index.ResolveIndexDataStreamsItem': 'indices/resolve_index/ResolveIndexResponse.ts#L44-L48',
 'indices.resolve_index.ResolveIndexItem': 'indices/resolve_index/ResolveIndexResponse.ts#L31-L37',
 'indices.resolve_index.Response': 'indices/resolve_index/ResolveIndexResponse.ts#L23-L29',
-'indices.rollover.Request': 'indices/rollover/IndicesRolloverRequest.ts#L34-L161',
+'indices.rollover.Request': 'indices/rollover/IndicesRolloverRequest.ts#L34-L168',
 'indices.rollover.Response': 'indices/rollover/IndicesRolloverResponse.ts#L22-L32',
 'indices.rollover.RolloverConditions': 'indices/rollover/types.ts#L24-L43',
 'indices.segments.IndexSegment': 'indices/segments/types.ts#L24-L26',
@@ -1904,7 +1904,7 @@
 'indices.shard_stores.ShardStoreNode': 'indices/shard_stores/types.ts#L41-L48',
 'indices.shard_stores.ShardStoreStatus': 'indices/shard_stores/types.ts#L68-L77',
 'indices.shard_stores.ShardStoreWrapper': 'indices/shard_stores/types.ts#L64-L66',
-'indices.shrink.Request': 'indices/shrink/IndicesShrinkRequest.ts#L27-L118',
+'indices.shrink.Request': 'indices/shrink/IndicesShrinkRequest.ts#L27-L123',
 'indices.shrink.Response': 'indices/shrink/IndicesShrinkResponse.ts#L22-L28',
 'indices.simulate_index_template.Request': 'indices/simulate_index_template/IndicesSimulateIndexTemplateRequest.ts#L25-L74',
 'indices.simulate_index_template.Response': 'indices/simulate_index_template/IndicesSimulateIndexTemplateResponse.ts#L25-L30',
@@ -1912,7 +1912,7 @@
 'indices.simulate_template.Request': 'indices/simulate_template/IndicesSimulateTemplateRequest.ts#L33-L145',
 'indices.simulate_template.Response': 'indices/simulate_template/IndicesSimulateTemplateResponse.ts#L26-L31',
 'indices.simulate_template.Template': 'indices/simulate_template/IndicesSimulateTemplateResponse.ts#L33-L37',
-'indices.split.Request': 'indices/split/IndicesSplitRequest.ts#L27-L117',
+'indices.split.Request': 'indices/split/IndicesSplitRequest.ts#L27-L122',
 'indices.split.Response': 'indices/split/IndicesSplitResponse.ts#L22-L28',
 'indices.stats.IndexMetadataState': 'indices/stats/types.ts#L236-L239',
 'indices.stats.IndexStats': 'indices/stats/types.ts#L53-L98',
@@ -1932,9 +1932,9 @@
 'indices.stats.ShardStats': 'indices/stats/types.ts#L201-L234',
 'indices.stats.ShardsTotalStats': 'indices/stats/types.ts#L188-L190',
 'indices.update_aliases.Action': 'indices/update_aliases/types.ts#L23-L39',
-'indices.update_aliases.AddAction': 'indices/update_aliases/types.ts#L41-L95',
-'indices.update_aliases.RemoveAction': 'indices/update_aliases/types.ts#L97-L122',
-'indices.update_aliases.RemoveIndexAction': 'indices/update_aliases/types.ts#L124-L139',
+'indices.update_aliases.AddAction': 'indices/update_aliases/types.ts#L41-L91',
+'indices.update_aliases.RemoveAction': 'indices/update_aliases/types.ts#L93-L118',
+'indices.update_aliases.RemoveIndexAction': 'indices/update_aliases/types.ts#L120-L131',
 'indices.update_aliases.Request': 'indices/update_aliases/IndicesUpdateAliasesRequest.ts#L25-L63',
 'indices.update_aliases.Response': 'indices/update_aliases/IndicesUpdateAliasesResponse.ts#L22-L25',
 'indices.validate_query.IndicesValidationExplanation': 'indices/validate_query/IndicesValidateQueryResponse.ts#L33-L39',
@@ -3153,8 +3153,8 @@
 'security.get_user_profile.GetUserProfileErrors': 'security/get_user_profile/types.ts#L25-L28',
 'security.get_user_profile.Request': 'security/get_user_profile/Request.ts#L24-L61',
 'security.get_user_profile.Response': 'security/get_user_profile/Response.ts#L23-L33',
-'security.grant_api_key.ApiKeyGrantType': 'security/grant_api_key/types.ts#L47-L50',
-'security.grant_api_key.GrantApiKey': 'security/grant_api_key/types.ts#L25-L45',
+'security.grant_api_key.ApiKeyGrantType': 'security/grant_api_key/types.ts#L45-L48',
+'security.grant_api_key.GrantApiKey': 'security/grant_api_key/types.ts#L25-L43',
 'security.grant_api_key.Request': 'security/grant_api_key/SecurityGrantApiKeyRequest.ts#L24-L104',
 'security.grant_api_key.Response': 'security/grant_api_key/SecurityGrantApiKeyResponse.ts#L23-L31',
 'security.has_privileges.ApplicationPrivilegesCheck': 'security/has_privileges/types.ts#L24-L34',
@@ -3678,10 +3678,10 @@
         if (hash.length > 1) {
             hash = hash.substring(1);
         }
-        window.location = "https://github.com/elastic/elasticsearch-specification/tree/c70b806a9060ef306b870520c068341eaecd9dfe/specification/" + (paths[hash] || "");
+        window.location = "https://github.com/elastic/elasticsearch-specification/tree/4efefe002a52b3845d8569efba00a5d49ce6f3ad/specification/" + (paths[hash] || "");
     </script>
 </head>
 <body>
-    Please see the <a href="https://github.com/elastic/elasticsearch-specification/tree/c70b806a9060ef306b870520c068341eaecd9dfe/specification/">Elasticsearch API specification</a>.
+    Please see the <a href="https://github.com/elastic/elasticsearch-specification/tree/4efefe002a52b3845d8569efba00a5d49ce6f3ad/specification/">Elasticsearch API specification</a>.
 </body>
 </html>

@@ -129,6 +129,13 @@ import javax.annotation.Nullable;
  * Because the clone operation creates a new index to clone the shards to, the
  * wait for active shards setting on index creation applies to the clone index
  * action as well.
+ * <p>
+ * <strong>Security requirements for aliases</strong>
+ * <p>
+ * If the request body defines <code>aliases</code>, you need the
+ * <code>manage</code> index privilege on each of those aliases and on the
+ * target index. Your permissions on each alias must be a subset of your
+ * permissions on the target index.
  * 
  * @see <a href="../doc-files/api-spec.html#indices.clone.Request">API
  *      specification</a>

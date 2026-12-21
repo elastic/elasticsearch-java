@@ -326,7 +326,7 @@ public enum CatAnomalyDetectorColumn implements JsonEnum {
 	/**
 	 * The number of categories that match more than 1% of categorized documents.
 	 */
-	ModelFrequentCategoryCount("model.frequent_category_count", "mfcc", "modelFrequentCategoryCount"),
+	ModelFrequentCategoryCount("model.frequent_category_count", "modelFrequentCategoryCount"),
 
 	/**
 	 * The timestamp when the model stats were gathered, according to server time.
