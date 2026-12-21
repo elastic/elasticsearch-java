@@ -35,6 +35,7 @@ import co.elastic.clients.elasticsearch.indices.IndicesStatsResponse;
 import co.elastic.clients.json.JsonpMapper;
 import co.elastic.clients.json.JsonpUtils;
 import co.elastic.clients.json.SimpleJsonpMapper;
+import co.elastic.clients.transport.BackoffPolicy;
 import co.elastic.clients.transport.ElasticsearchTransport;
 import co.elastic.clients.transport.Endpoint;
 import co.elastic.clients.transport.TransportOptions;
@@ -44,6 +45,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.DisabledIf;
 
 import java.io.IOException;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -70,6 +72,19 @@ class BulkIngesterTest extends Assertions {
     private static final BulkOperation operation = BulkOperation.of(op -> op
         .delete(d -> d.index("foo").id("bar"))
     );
+
+    // The ingester waits uninterruptibly: a hanging test has to be abandoned rather than interrupted
+    private static final Duration HANG_TIMEOUT = Duration.ofSeconds(30);
+
+    private static BulkResponseItem rejectedItem(int position) {
+        return BulkResponseItem.of(i -> i
+            .index("foo")
+            .id(String.valueOf(position))
+            .status(429)
+            .operationType(OperationType.Delete)
+            .error(e -> e.type("rejected_execution_exception").reason("rejected"))
+        );
+    }
 
     private void printStats(BulkIngester<?> ingester) {
         System.out.printf("Ingester - operations: %d (%d), requests: %d (%d)%n",
@@ -593,6 +608,133 @@ class BulkIngesterTest extends Assertions {
     }
 
     @Test
+    public void concurrentFlushesAllReturn() {
+        assertTimeoutPreemptively(HANG_TIMEOUT, this::concurrentFlushesTest);
+    }
+
+    private void concurrentFlushesTest() throws Exception {
+        TestTransport transport = new TestTransport();
+        CountDownLatch releaseFirstResponse = new CountDownLatch(1);
+        transport.holdNextResponse = releaseFirstResponse;
+
+        BulkIngester<Void> ingester = BulkIngester.of(b -> b
+            .client(new ElasticsearchAsyncClient(transport))
+            .maxOperations(10)
+            .maxConcurrentRequests(1)
+        );
+
+        // The first request stays in flight
+        ingester.add(operation);
+        ingester.flush();
+
+        // Each of these flushes waits for the request in flight to complete
+        List<Thread> flushers = new ArrayList<>();
+        for (int i = 0; i < 3; i++) {
+            Thread flusher = new Thread(() -> {
+                ingester.add(operation);
+                ingester.flush();
+            });
+            flushers.add(flusher);
+            flusher.start();
+        }
+        for (Thread flusher : flushers) {
+            while (flusher.getState() != Thread.State.WAITING) {
+                Thread.sleep(5);
+            }
+        }
+
+        // The first flush woken up sends all the buffered operations, the others find nothing to send
+        releaseFirstResponse.countDown();
+        for (Thread flusher : flushers) {
+            flusher.join(10_000);
+            assertFalse(flusher.isAlive(), "flush() still blocked");
+        }
+
+        ingester.close();
+        transport.close();
+
+        assertEquals(4, transport.operations.get());
+        assertEquals(2, transport.requestsStarted.get());
+    }
+
+    @Test
+    public void retriesFillingTheBufferDoNotBlockTheirFlush() {
+        assertTimeoutPreemptively(HANG_TIMEOUT, () -> retriesFillingTheBufferTest(200L, null));
+    }
+
+    @Test
+    public void retriesFillingTheBufferDoNotBlockTheirFlushOnTheFlushIntervalScheduler() {
+        // The retry flushes then run on the periodic flush scheduler, and the period is too long to help them
+        assertTimeoutPreemptively(HANG_TIMEOUT, () -> retriesFillingTheBufferTest(200L, 1L));
+    }
+
+    @Test
+    public void retryAddedAfterItsScheduledFlushesIsSent() {
+        assertTimeoutPreemptively(HANG_TIMEOUT, this::retryAddedAfterItsScheduledFlushesTest);
+    }
+
+    private void retryAddedAfterItsScheduledFlushesTest() throws Exception {
+        TestTransport transport = new TestTransport();
+        transport.itemsToReject.set(1);
+        // The retry is added back to the buffer only after both flushes scheduled for it have run
+        transport.beforeRetryAdd = () -> {
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        };
+
+        BulkIngester<Void> ingester = BulkIngester.of(b -> b
+            .client(new ElasticsearchAsyncClient(transport))
+            .maxOperations(10)
+            .maxConcurrentRequests(1)
+            .backoffPolicy(BackoffPolicy.constantBackoff(50L, 5))
+        );
+
+        ingester.add(operation);
+        ingester.flush();
+
+        // Sent again without waiting for another operation, a periodic flush or close()
+        long deadline = System.currentTimeMillis() + 10_000;
+        while (transport.operations.get() < 2 && System.currentTimeMillis() < deadline) {
+            Thread.sleep(5);
+        }
+        assertEquals(2, transport.operations.get());
+
+        ingester.close();
+        transport.close();
+    }
+
+    private void retriesFillingTheBufferTest(long retryDelayMillis, @Nullable Long flushIntervalHours) throws Exception {
+        int numOperations = 10;
+        TestTransport transport = new TestTransport();
+        transport.itemsToReject.set(6);
+
+        // Nothing but the retry flushes can drain a buffer full of operations waiting for their backoff
+        BulkIngester<Void> ingester = BulkIngester.of(b -> {
+            b.client(new ElasticsearchAsyncClient(transport))
+                .maxOperations(2)
+                .maxConcurrentRequests(1)
+                .backoffPolicy(BackoffPolicy.constantBackoff(retryDelayMillis, 5));
+            if (flushIntervalHours != null) {
+                b.flushInterval(flushIntervalHours, TimeUnit.HOURS);
+            }
+            return b;
+        });
+
+        for (int i = 0; i < numOperations; i++) {
+            ingester.add(operation);
+        }
+
+        ingester.close();
+        transport.close();
+
+        // Each operation is sent once, plus once per rejection
+        assertEquals(numOperations + 6, transport.operations.get());
+    }
+
+    @Test
     public void testConfigValidation() {
 
         BulkIngester.Builder<Void> b = new BulkIngester.Builder<>();
@@ -646,6 +788,12 @@ class BulkIngesterTest extends Assertions {
         public final AtomicInteger requestsStarted = new AtomicInteger();
         public final AtomicInteger requestsCompleted = new AtomicInteger();
         public final AtomicInteger operations = new AtomicInteger();
+        // Number of operations that will still be answered with a 429 status
+        public final AtomicInteger itemsToReject = new AtomicInteger();
+        // Runs on the retry thread before a retried operation is added back to the buffer
+        public volatile Runnable beforeRetryAdd;
+        // The next response is completed only once this latch is released
+        public volatile CountDownLatch holdNextResponse;
 
         private final ExecutorService executor = Executors.newCachedThreadPool();
 
@@ -672,11 +820,25 @@ class BulkIngesterTest extends Assertions {
 
             List<BulkResponseItem> items = new ArrayList<>();
             for (int i = 0; i < bulk.operations().size(); i++) {
-                items.add(successItem);
+                if (itemsToReject.getAndUpdate(remaining -> Math.max(0, remaining - 1)) > 0) {
+                    items.add(rejectedItem(i));
+                } else {
+                    items.add(successItem);
+                }
             }
+
+            CountDownLatch hold = holdNextResponse;
+            holdNextResponse = null;
 
             CompletableFuture<BulkResponse> response = new CompletableFuture<>();
             executor.submit(() -> {
+                if (hold != null) {
+                    try {
+                        hold.await();
+                    } catch (InterruptedException e) {
+                        Thread.currentThread().interrupt();
+                    }
+                }
                 requestsCompleted.incrementAndGet();
                 response.complete(BulkResponse.of(r -> r.errors(false).items(items).took(3)));
             });
@@ -688,6 +850,11 @@ class BulkIngesterTest extends Assertions {
 
         @Override
         public JsonpMapper jsonpMapper() {
+            Runnable beforeRetryAdd = this.beforeRetryAdd;
+            if (beforeRetryAdd != null && Thread.currentThread().getName().startsWith("bulk-ingester-retry#")) {
+                // The ingester gets the mapper to measure an operation just before adding it to the buffer
+                beforeRetryAdd.run();
+            }
             return SimpleJsonpMapper.INSTANCE;
         }
 
