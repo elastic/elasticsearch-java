@@ -8,7 +8,7 @@ mapped_pages:
 Indexed documents are available for search in near real-time.
 
 ::::{note}
-See the {{es}} documentation for a full explanation of search requests: [search your data](docs-content://solutions/search/querying-for-search.md), [the query DSL](docs-content://solutions/search/querying-for-search.md), and [search APIs](https://www.elastic.co/docs/api/doc/elasticsearch/group/endpoint-search).
+See the {{es}} documentation for a full explanation of search requests: [search your data](docs-content://solutions/search/querying-for-search.md), [the query DSL](docs-content://solutions/search/querying-for-search.md), and [search APIs](https://www.elastic.co/docs/api/elasticsearch/group/endpoint-search).
 ::::
 
 
