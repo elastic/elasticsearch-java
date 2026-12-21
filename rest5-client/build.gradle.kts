@@ -76,6 +76,12 @@ tasks.withType<Jar> {
     }
 }
 
+tasks.jar {
+    manifest {
+        attributes["Automatic-Module-Name"] = "co.elastic.clients.rest5_client"
+    }
+}
+
 tasks.withType<Javadoc> {
     val opt = options as StandardJavadocDocletOptions
     // Gradle calls javadoc with a list of file and not a path. This prevents doc-files from being copied.

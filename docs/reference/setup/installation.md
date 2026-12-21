@@ -77,6 +77,38 @@ This is especially relevant when upgrading an application from version 8.x, wher
 :::
 
 
+## Using the Java module system [java-modules]
+
+:::{note}
+Module names are available starting with version 9.7.0 of the Java API client.
+:::
+
+The Java API Client can be used in applications that use the Java Platform Module System. Its jars declare the automatic module names `co.elastic.clients` for `elasticsearch-java` and `co.elastic.clients.rest5_client` for `elasticsearch-rest5-client`.
+
+Automatic modules can't declare their dependencies, so the application's `module-info.java` also has to require the modules that the client needs at runtime:
+
+```java
+module my.app {
+    requires co.elastic.clients;
+    requires jakarta.json; // <1>
+    requires com.fasterxml.jackson.databind; // <2>
+    requires org.apache.commons.logging;
+    requires jdk.net; // <3>
+
+    opens com.example.model to com.fasterxml.jackson.databind; // <4>
+}
+```
+
+1. The JSON-P API, used to read and write JSON.
+2. When using the default Jackson 2 mapper. Use `tools.jackson.databind` with `Jackson3JsonpMapper`. The client only depends on Jackson at runtime, so the application must also declare `com.fasterxml.jackson.core:jackson-databind` (or `tools.jackson.core:jackson-databind`) as a dependency to compile this `requires`.
+3. Needed by Apache HttpClient 5, used by `Rest5Client`. Without it, requests never complete.
+4. The packages of the application classes that are sent to or read from {{es}}, such as documents, so that Jackson can access them. Use `tools.jackson.databind` with `Jackson3JsonpMapper`. With JSON-B and Eclipse Yasson, export these packages instead, with `exports com.example.model;`.
+
+Alternatively, add these modules when starting the application, with `--add-modules ALL-MODULE-PATH,jdk.net`.
+
+The client depends on `com.google.code.findbugs:jsr305` for its `@Nullable` annotations. If the application also depends on a library that contains the `javax.annotation` package, such as `javax.annotation-api`, it fails to start with a `ResolutionException` about the `javax.annotation` package. In that case, put the `jsr305` jar on the class path instead of the module path.
+
+
 ## If you get ClassNotFoundException: jakarta.json.spi.JsonProvider [class-not-found-jsonprovider]
 
 It may happen that after setting up the dependencies, your application fails with `ClassNotFoundException: jakarta.json.spi.JsonProvider`.
