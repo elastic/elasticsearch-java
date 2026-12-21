@@ -83,13 +83,13 @@ This is especially relevant when upgrading an application from version 8.x, wher
 Module names are available starting with versions 9.6.1, 9.5.9, and 8.19.27 of the Java API client.
 :::
 
-The Java API Client can be used in applications that use the Java Platform Module System. Its jars declare the automatic module names `co.elastic.clients` for `elasticsearch-java` and `co.elastic.clients.rest5_client` for `elasticsearch-rest5-client`.
+The Java API Client can be used in applications that use the Java Platform Module System. Its jars declare the automatic module names `elasticsearch.java` for `elasticsearch-java` and `elasticsearch.rest5.client` for `elasticsearch-rest5-client`.
 
 Automatic modules can't declare their dependencies, so the application's `module-info.java` also has to require the modules that the client needs at runtime:
 
 ```java
 module my.app {
-    requires co.elastic.clients;
+    requires elasticsearch.java;
     requires jakarta.json; // <1>
     requires com.fasterxml.jackson.databind; // <2>
     requires org.apache.commons.logging;
