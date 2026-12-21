@@ -102,6 +102,10 @@ public class TokenizerDefinition implements OpenTaggedUnion<TokenizerDefinition.
 
 		SimplePattern("simple_pattern"),
 
+		SmartcnSentence("smartcn_sentence"),
+
+		SmartcnTokenizer("smartcn_tokenizer"),
+
 		Standard("standard"),
 
 		Thai("thai"),
@@ -411,6 +415,42 @@ public class TokenizerDefinition implements OpenTaggedUnion<TokenizerDefinition.
 	}
 
 	/**
+	 * Is this variant instance of kind {@code smartcn_sentence}?
+	 */
+	public boolean isSmartcnSentence() {
+		return _kind == Kind.SmartcnSentence;
+	}
+
+	/**
+	 * Get the {@code smartcn_sentence} variant value.
+	 *
+	 * @throws IllegalStateException
+	 *             if the current variant is not of the {@code smartcn_sentence}
+	 *             kind.
+	 */
+	public SmartcnSentenceTokenizer smartcnSentence() {
+		return TaggedUnionUtils.get(this, Kind.SmartcnSentence);
+	}
+
+	/**
+	 * Is this variant instance of kind {@code smartcn_tokenizer}?
+	 */
+	public boolean isSmartcnTokenizer() {
+		return _kind == Kind.SmartcnTokenizer;
+	}
+
+	/**
+	 * Get the {@code smartcn_tokenizer} variant value.
+	 *
+	 * @throws IllegalStateException
+	 *             if the current variant is not of the {@code smartcn_tokenizer}
+	 *             kind.
+	 */
+	public SmartcnTokenizer smartcnTokenizer() {
+		return TaggedUnionUtils.get(this, Kind.SmartcnTokenizer);
+	}
+
+	/**
 	 * Is this variant instance of kind {@code standard}?
 	 */
 	public boolean isStandard() {
@@ -684,6 +724,28 @@ public class TokenizerDefinition implements OpenTaggedUnion<TokenizerDefinition.
 			return this.simplePattern(fn.apply(new SimplePatternTokenizer.Builder()).build());
 		}
 
+		public ObjectBuilder<TokenizerDefinition> smartcnSentence(SmartcnSentenceTokenizer v) {
+			this._kind = Kind.SmartcnSentence;
+			this._value = v;
+			return this;
+		}
+
+		public ObjectBuilder<TokenizerDefinition> smartcnSentence(
+				Function<SmartcnSentenceTokenizer.Builder, ObjectBuilder<SmartcnSentenceTokenizer>> fn) {
+			return this.smartcnSentence(fn.apply(new SmartcnSentenceTokenizer.Builder()).build());
+		}
+
+		public ObjectBuilder<TokenizerDefinition> smartcnTokenizer(SmartcnTokenizer v) {
+			this._kind = Kind.SmartcnTokenizer;
+			this._value = v;
+			return this;
+		}
+
+		public ObjectBuilder<TokenizerDefinition> smartcnTokenizer(
+				Function<SmartcnTokenizer.Builder, ObjectBuilder<SmartcnTokenizer>> fn) {
+			return this.smartcnTokenizer(fn.apply(new SmartcnTokenizer.Builder()).build());
+		}
+
 		public ObjectBuilder<TokenizerDefinition> standard(StandardTokenizer v) {
 			this._kind = Kind.Standard;
 			this._value = v;
@@ -767,6 +829,8 @@ public class TokenizerDefinition implements OpenTaggedUnion<TokenizerDefinition.
 		op.add(Builder::pattern, PatternTokenizer._DESERIALIZER, "pattern");
 		op.add(Builder::simplePatternSplit, SimplePatternSplitTokenizer._DESERIALIZER, "simple_pattern_split");
 		op.add(Builder::simplePattern, SimplePatternTokenizer._DESERIALIZER, "simple_pattern");
+		op.add(Builder::smartcnSentence, SmartcnSentenceTokenizer._DESERIALIZER, "smartcn_sentence");
+		op.add(Builder::smartcnTokenizer, SmartcnTokenizer._DESERIALIZER, "smartcn_tokenizer");
 		op.add(Builder::standard, StandardTokenizer._DESERIALIZER, "standard");
 		op.add(Builder::thai, ThaiTokenizer._DESERIALIZER, "thai");
 		op.add(Builder::uaxUrlEmail, UaxEmailUrlTokenizer._DESERIALIZER, "uax_url_email");

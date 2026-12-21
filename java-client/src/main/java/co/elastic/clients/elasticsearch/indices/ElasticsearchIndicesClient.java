@@ -345,6 +345,13 @@ public class ElasticsearchIndicesClient extends ApiClient<ElasticsearchTransport
 	 * Because the clone operation creates a new index to clone the shards to, the
 	 * wait for active shards setting on index creation applies to the clone index
 	 * action as well.
+	 * <p>
+	 * <strong>Security requirements for aliases</strong>
+	 * <p>
+	 * If the request body defines <code>aliases</code>, you need the
+	 * <code>manage</code> index privilege on each of those aliases and on the
+	 * target index. Your permissions on each alias must be a subset of your
+	 * permissions on the target index.
 	 * 
 	 * @see <a href=
 	 *      "https://www.elastic.co/guide/en/elasticsearch/reference/8.19/indices-clone-index.html">Documentation
@@ -426,6 +433,13 @@ public class ElasticsearchIndicesClient extends ApiClient<ElasticsearchTransport
 	 * Because the clone operation creates a new index to clone the shards to, the
 	 * wait for active shards setting on index creation applies to the clone index
 	 * action as well.
+	 * <p>
+	 * <strong>Security requirements for aliases</strong>
+	 * <p>
+	 * If the request body defines <code>aliases</code>, you need the
+	 * <code>manage</code> index privilege on each of those aliases and on the
+	 * target index. Your permissions on each alias must be a subset of your
+	 * permissions on the target index.
 	 * 
 	 * @param fn
 	 *            a function that initializes a builder to create the
@@ -4027,6 +4041,18 @@ public class ElasticsearchIndicesClient extends ApiClient<ElasticsearchTransport
 	 * NOTE: A rollover creates a new index and is subject to the
 	 * <code>wait_for_active_shards</code> setting.
 	 * <p>
+	 * <strong>Security requirements for the new index and its aliases</strong>
+	 * <p>
+	 * If the request specifies the name of the new index, you also need the
+	 * <code>create_index</code> index privilege on that name. If the request body
+	 * defines <code>aliases</code>, you need the <code>manage</code> index
+	 * privilege on each of those aliases, on the rollover target, and on the name
+	 * of the new index when the request specifies one. Your permissions on each
+	 * alias must be a subset of your permissions on the rollover target. If the
+	 * request body defines <code>aliases</code>, the request is rejected if the
+	 * rollover target is restricted by document level security or field level
+	 * security.
+	 * <p>
 	 * <strong>Increment index names for an alias</strong>
 	 * <p>
 	 * When you roll over an index alias, you can specify a name for the new index.
@@ -4093,6 +4119,18 @@ public class ElasticsearchIndicesClient extends ApiClient<ElasticsearchTransport
 	 * <p>
 	 * NOTE: A rollover creates a new index and is subject to the
 	 * <code>wait_for_active_shards</code> setting.
+	 * <p>
+	 * <strong>Security requirements for the new index and its aliases</strong>
+	 * <p>
+	 * If the request specifies the name of the new index, you also need the
+	 * <code>create_index</code> index privilege on that name. If the request body
+	 * defines <code>aliases</code>, you need the <code>manage</code> index
+	 * privilege on each of those aliases, on the rollover target, and on the name
+	 * of the new index when the request specifies one. Your permissions on each
+	 * alias must be a subset of your permissions on the rollover target. If the
+	 * request body defines <code>aliases</code>, the request is rejected if the
+	 * rollover target is restricted by document level security or field level
+	 * security.
 	 * <p>
 	 * <strong>Increment index names for an alias</strong>
 	 * <p>
@@ -4324,7 +4362,14 @@ public class ElasticsearchIndicesClient extends ApiClient<ElasticsearchTransport
 	 * <li>The node handling the shrink process must have sufficient free disk space
 	 * to accommodate a second copy of the existing index.</li>
 	 * </ul>
-	 *
+	 * <p>
+	 * <strong>Security requirements for aliases</strong>
+	 * <p>
+	 * If the request body defines <code>aliases</code>, you need the
+	 * <code>manage</code> index privilege on each of those aliases and on the
+	 * target index. Your permissions on each alias must be a subset of your
+	 * permissions on the target index.
+	 * 
 	 * @see <a href=
 	 *      "https://www.elastic.co/guide/en/elasticsearch/reference/8.19/indices-shrink-index.html">Documentation
 	 *      on elastic.co</a>
@@ -4393,7 +4438,14 @@ public class ElasticsearchIndicesClient extends ApiClient<ElasticsearchTransport
 	 * <li>The node handling the shrink process must have sufficient free disk space
 	 * to accommodate a second copy of the existing index.</li>
 	 * </ul>
-	 *
+	 * <p>
+	 * <strong>Security requirements for aliases</strong>
+	 * <p>
+	 * If the request body defines <code>aliases</code>, you need the
+	 * <code>manage</code> index privilege on each of those aliases and on the
+	 * target index. Your permissions on each alias must be a subset of your
+	 * permissions on the target index.
+	 * 
 	 * @param fn
 	 *            a function that initializes a builder to create the
 	 *            {@link ShrinkRequest}
@@ -4561,7 +4613,14 @@ public class ElasticsearchIndicesClient extends ApiClient<ElasticsearchTransport
 	 * <li>The node handling the split process must have sufficient free disk space
 	 * to accommodate a second copy of the existing index.</li>
 	 * </ul>
-	 *
+	 * <p>
+	 * <strong>Security requirements for aliases</strong>
+	 * <p>
+	 * If the request body defines <code>aliases</code>, you need the
+	 * <code>manage</code> index privilege on each of those aliases and on the
+	 * target index. Your permissions on each alias must be a subset of your
+	 * permissions on the target index.
+	 * 
 	 * @see <a href=
 	 *      "https://www.elastic.co/guide/en/elasticsearch/reference/8.19/indices-split-index.html">Documentation
 	 *      on elastic.co</a>
@@ -4638,7 +4697,14 @@ public class ElasticsearchIndicesClient extends ApiClient<ElasticsearchTransport
 	 * <li>The node handling the split process must have sufficient free disk space
 	 * to accommodate a second copy of the existing index.</li>
 	 * </ul>
-	 *
+	 * <p>
+	 * <strong>Security requirements for aliases</strong>
+	 * <p>
+	 * If the request body defines <code>aliases</code>, you need the
+	 * <code>manage</code> index privilege on each of those aliases and on the
+	 * target index. Your permissions on each alias must be a subset of your
+	 * permissions on the target index.
+	 * 
 	 * @param fn
 	 *            a function that initializes a builder to create the
 	 *            {@link SplitRequest}

@@ -304,6 +304,44 @@ public class TokenizerDefinitionBuilders {
 	}
 
 	/**
+	 * Creates a builder for the {@link SmartcnSentenceTokenizer smartcn_sentence}
+	 * {@code TokenizerDefinition} variant.
+	 */
+	public static SmartcnSentenceTokenizer.Builder smartcnSentence() {
+		return new SmartcnSentenceTokenizer.Builder();
+	}
+
+	/**
+	 * Creates a TokenizerDefinition of the {@link SmartcnSentenceTokenizer
+	 * smartcn_sentence} {@code TokenizerDefinition} variant.
+	 */
+	public static TokenizerDefinition smartcnSentence(
+			Function<SmartcnSentenceTokenizer.Builder, ObjectBuilder<SmartcnSentenceTokenizer>> fn) {
+		TokenizerDefinition.Builder builder = new TokenizerDefinition.Builder();
+		builder.smartcnSentence(fn.apply(new SmartcnSentenceTokenizer.Builder()).build());
+		return builder.build();
+	}
+
+	/**
+	 * Creates a builder for the {@link SmartcnTokenizer smartcn_tokenizer}
+	 * {@code TokenizerDefinition} variant.
+	 */
+	public static SmartcnTokenizer.Builder smartcnTokenizer() {
+		return new SmartcnTokenizer.Builder();
+	}
+
+	/**
+	 * Creates a TokenizerDefinition of the {@link SmartcnTokenizer
+	 * smartcn_tokenizer} {@code TokenizerDefinition} variant.
+	 */
+	public static TokenizerDefinition smartcnTokenizer(
+			Function<SmartcnTokenizer.Builder, ObjectBuilder<SmartcnTokenizer>> fn) {
+		TokenizerDefinition.Builder builder = new TokenizerDefinition.Builder();
+		builder.smartcnTokenizer(fn.apply(new SmartcnTokenizer.Builder()).build());
+		return builder.build();
+	}
+
+	/**
 	 * Creates a builder for the {@link StandardTokenizer standard}
 	 * {@code TokenizerDefinition} variant.
 	 */

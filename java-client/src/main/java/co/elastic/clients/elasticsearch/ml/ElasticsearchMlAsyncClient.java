@@ -2629,9 +2629,10 @@ public class ElasticsearchMlAsyncClient extends ApiClient<ElasticsearchTransport
 
 	/**
 	 * Reset an anomaly detection job. All model state and results are deleted. The
-	 * job is ready to start over as if it had just been created. It is not
-	 * currently possible to reset multiple jobs using wildcards or a comma
-	 * separated list.
+	 * job is ready to start over as if it had just been created. The job must be
+	 * closed. If it is open, the request returns a <code>409</code> conflict error.
+	 * To close it, use the close anomaly detection jobs API. It is not currently
+	 * possible to reset multiple jobs using wildcards or a comma separated list.
 	 * 
 	 * @see <a href=
 	 *      "https://www.elastic.co/guide/en/elasticsearch/reference/8.19/ml-reset-job.html">Documentation
@@ -2647,9 +2648,10 @@ public class ElasticsearchMlAsyncClient extends ApiClient<ElasticsearchTransport
 
 	/**
 	 * Reset an anomaly detection job. All model state and results are deleted. The
-	 * job is ready to start over as if it had just been created. It is not
-	 * currently possible to reset multiple jobs using wildcards or a comma
-	 * separated list.
+	 * job is ready to start over as if it had just been created. The job must be
+	 * closed. If it is open, the request returns a <code>409</code> conflict error.
+	 * To close it, use the close anomaly detection jobs API. It is not currently
+	 * possible to reset multiple jobs using wildcards or a comma separated list.
 	 * 
 	 * @param fn
 	 *            a function that initializes a builder to create the

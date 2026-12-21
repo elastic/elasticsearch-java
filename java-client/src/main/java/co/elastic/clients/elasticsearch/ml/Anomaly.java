@@ -102,6 +102,9 @@ public class Anomaly implements JsonpSerializable {
 	private final String jobId;
 
 	@Nullable
+	private final Double multiBucketImpact;
+
+	@Nullable
 	private final String overFieldName;
 
 	@Nullable
@@ -143,6 +146,7 @@ public class Anomaly implements JsonpSerializable {
 				0);
 		this.isInterim = ApiTypeHelper.requireNonNull(builder.isInterim, this, "isInterim", false);
 		this.jobId = ApiTypeHelper.requireNonNull(builder.jobId, this, "jobId");
+		this.multiBucketImpact = builder.multiBucketImpact;
 		this.overFieldName = builder.overFieldName;
 		this.overFieldValue = builder.overFieldValue;
 		this.partitionFieldName = builder.partitionFieldName;
@@ -324,6 +328,21 @@ public class Anomaly implements JsonpSerializable {
 	 */
 	public final String jobId() {
 		return this.jobId;
+	}
+
+	/**
+	 * An indication of how strongly the anomaly is multi bucket or single bucket.
+	 * The value is on a scale of -5.0 to +5.0, where -5.0 means the anomaly is
+	 * purely single bucket and +5.0 means the anomaly is purely multi bucket. It is
+	 * not the same as <code>anomaly_score_explanation.multi_bucket_impact</code>,
+	 * which is an integer. This field is not present for population analysis
+	 * results.
+	 * <p>
+	 * API name: {@code multi_bucket_impact}
+	 */
+	@Nullable
+	public final Double multiBucketImpact() {
+		return this.multiBucketImpact;
 	}
 
 	/**
@@ -512,6 +531,11 @@ public class Anomaly implements JsonpSerializable {
 		generator.writeKey("job_id");
 		generator.write(this.jobId);
 
+		if (this.multiBucketImpact != null) {
+			generator.writeKey("multi_bucket_impact");
+			generator.write(this.multiBucketImpact);
+
+		}
 		if (this.overFieldName != null) {
 			generator.writeKey("over_field_name");
 			generator.write(this.overFieldName);
@@ -610,6 +634,9 @@ public class Anomaly implements JsonpSerializable {
 		private String jobId;
 
 		@Nullable
+		private Double multiBucketImpact;
+
+		@Nullable
 		private String overFieldName;
 
 		@Nullable
@@ -650,6 +677,7 @@ public class Anomaly implements JsonpSerializable {
 			this.initialRecordScore = instance.initialRecordScore;
 			this.isInterim = instance.isInterim;
 			this.jobId = instance.jobId;
+			this.multiBucketImpact = instance.multiBucketImpact;
 			this.overFieldName = instance.overFieldName;
 			this.overFieldValue = instance.overFieldValue;
 			this.partitionFieldName = instance.partitionFieldName;
@@ -948,6 +976,21 @@ public class Anomaly implements JsonpSerializable {
 		}
 
 		/**
+		 * An indication of how strongly the anomaly is multi bucket or single bucket.
+		 * The value is on a scale of -5.0 to +5.0, where -5.0 means the anomaly is
+		 * purely single bucket and +5.0 means the anomaly is purely multi bucket. It is
+		 * not the same as <code>anomaly_score_explanation.multi_bucket_impact</code>,
+		 * which is an integer. This field is not present for population analysis
+		 * results.
+		 * <p>
+		 * API name: {@code multi_bucket_impact}
+		 */
+		public final Builder multiBucketImpact(@Nullable Double value) {
+			this.multiBucketImpact = value;
+			return this;
+		}
+
+		/**
 		 * The field used to split the data. In particular, this property is used for
 		 * analyzing the splits with respect to the history of all splits. It is used
 		 * for finding unusual values in the population of all splits.
@@ -1110,6 +1153,7 @@ public class Anomaly implements JsonpSerializable {
 		op.add(Builder::initialRecordScore, JsonpDeserializer.doubleDeserializer(), "initial_record_score");
 		op.add(Builder::isInterim, JsonpDeserializer.booleanDeserializer(), "is_interim");
 		op.add(Builder::jobId, JsonpDeserializer.stringDeserializer(), "job_id");
+		op.add(Builder::multiBucketImpact, JsonpDeserializer.doubleDeserializer(), "multi_bucket_impact");
 		op.add(Builder::overFieldName, JsonpDeserializer.stringDeserializer(), "over_field_name");
 		op.add(Builder::overFieldValue, JsonpDeserializer.stringDeserializer(), "over_field_value");
 		op.add(Builder::partitionFieldName, JsonpDeserializer.stringDeserializer(), "partition_field_name");

@@ -123,7 +123,14 @@ import javax.annotation.Nullable;
  * <li>The node handling the split process must have sufficient free disk space
  * to accommodate a second copy of the existing index.</li>
  * </ul>
- *
+ * <p>
+ * <strong>Security requirements for aliases</strong>
+ * <p>
+ * If the request body defines <code>aliases</code>, you need the
+ * <code>manage</code> index privilege on each of those aliases and on the
+ * target index. Your permissions on each alias must be a subset of your
+ * permissions on the target index.
+ * 
  * @see <a href="../doc-files/api-spec.html#indices.split.Request">API
  *      specification</a>
  */

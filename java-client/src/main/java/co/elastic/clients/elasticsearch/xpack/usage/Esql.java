@@ -1,0 +1,328 @@
+/*
+ * Licensed to Elasticsearch B.V. under one or more contributor
+ * license agreements. See the NOTICE file distributed with
+ * this work for additional information regarding copyright
+ * ownership. Elasticsearch B.V. licenses this file to you under
+ * the Apache License, Version 2.0 (the "License"); you may
+ * not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
+ */
+
+package co.elastic.clients.elasticsearch.xpack.usage;
+
+import co.elastic.clients.json.JsonpDeserializable;
+import co.elastic.clients.json.JsonpDeserializer;
+import co.elastic.clients.json.JsonpMapper;
+import co.elastic.clients.json.ObjectBuilderDeserializer;
+import co.elastic.clients.json.ObjectDeserializer;
+import co.elastic.clients.util.ApiTypeHelper;
+import co.elastic.clients.util.ObjectBuilder;
+import jakarta.json.stream.JsonGenerator;
+import java.lang.Long;
+import java.lang.String;
+import java.util.Map;
+import java.util.Objects;
+import java.util.function.Function;
+import javax.annotation.Nullable;
+
+//----------------------------------------------------------------
+//       THIS CODE IS GENERATED. MANUAL EDITS WILL BE LOST.
+//----------------------------------------------------------------
+//
+// This code is generated from the Elasticsearch API specification
+// at https://github.com/elastic/elasticsearch-specification
+//
+// Manual updates to this file will be lost when the code is
+// re-generated.
+//
+// If you find a property that is missing or wrongly typed, please
+// open an issue or a PR on the API specification repository.
+//
+//----------------------------------------------------------------
+
+// typedef: xpack.usage.Esql
+
+/**
+ *
+ * @see <a href="../../doc-files/api-spec.html#xpack.usage.Esql">API
+ *      specification</a>
+ */
+@JsonpDeserializable
+public class Esql extends Base {
+	private final Map<String, Long> features;
+
+	private final Map<String, EsqlQueries> queries;
+
+	private final Map<String, Long> functions;
+
+	// ---------------------------------------------------------------------------------------------
+
+	private Esql(Builder builder) {
+		super(builder);
+
+		this.features = ApiTypeHelper.unmodifiableRequired(builder.features, this, "features");
+		this.queries = ApiTypeHelper.unmodifiableRequired(builder.queries, this, "queries");
+		this.functions = ApiTypeHelper.unmodifiableRequired(builder.functions, this, "functions");
+
+	}
+
+	public static Esql of(Function<Builder, ObjectBuilder<Esql>> fn) {
+		return fn.apply(new Builder()).build();
+	}
+
+	/**
+	 * Required - Per-feature usage counters, keyed by ES|QL source command or
+	 * language feature (for example <code>where</code>, <code>sort</code>,
+	 * <code>stats</code>, <code>lookup_join</code>). Each value counts how many
+	 * queries used that feature. Every known feature has an entry; unused features
+	 * report 0.
+	 * <p>
+	 * API name: {@code features}
+	 */
+	public final Map<String, Long> features() {
+		return this.features;
+	}
+
+	/**
+	 * Required - Query counters keyed by client type, plus an <code>_all</code>
+	 * entry that aggregates every client type. Currently all queries are recorded
+	 * under <code>rest</code>, so <code>kibana</code> is always 0;
+	 * <code>_all</code> holds the total.
+	 * <p>
+	 * API name: {@code queries}
+	 */
+	public final Map<String, EsqlQueries> queries() {
+		return this.queries;
+	}
+
+	/**
+	 * Required - Per-function usage counters, keyed by ES|QL function name (for
+	 * example <code>max</code>, <code>coalesce</code>, <code>to_long</code>). Each
+	 * value counts how many queries used that function. Every registered function
+	 * has an entry; unused functions report 0.
+	 * <p>
+	 * API name: {@code functions}
+	 */
+	public final Map<String, Long> functions() {
+		return this.functions;
+	}
+
+	protected void serializeInternal(JsonGenerator generator, JsonpMapper mapper) {
+
+		super.serializeInternal(generator, mapper);
+		if (ApiTypeHelper.isDefined(this.features)) {
+			generator.writeKey("features");
+			generator.writeStartObject();
+			for (Map.Entry<String, Long> item0 : this.features.entrySet()) {
+				generator.writeKey(item0.getKey());
+				generator.write(item0.getValue());
+
+			}
+			generator.writeEnd();
+
+		}
+		if (ApiTypeHelper.isDefined(this.queries)) {
+			generator.writeKey("queries");
+			generator.writeStartObject();
+			for (Map.Entry<String, EsqlQueries> item0 : this.queries.entrySet()) {
+				generator.writeKey(item0.getKey());
+				item0.getValue().serialize(generator, mapper);
+
+			}
+			generator.writeEnd();
+
+		}
+		if (ApiTypeHelper.isDefined(this.functions)) {
+			generator.writeKey("functions");
+			generator.writeStartObject();
+			for (Map.Entry<String, Long> item0 : this.functions.entrySet()) {
+				generator.writeKey(item0.getKey());
+				generator.write(item0.getValue());
+
+			}
+			generator.writeEnd();
+
+		}
+
+	}
+
+	// ---------------------------------------------------------------------------------------------
+
+	/**
+	 * Builder for {@link Esql}.
+	 */
+
+	public static class Builder extends Base.AbstractBuilder<Builder> implements ObjectBuilder<Esql> {
+		private Map<String, Long> features;
+
+		private Map<String, EsqlQueries> queries;
+
+		private Map<String, Long> functions;
+
+		public Builder() {
+		}
+		private Builder(Esql instance) {
+			super(instance);
+			this.features = instance.features;
+			this.queries = instance.queries;
+			this.functions = instance.functions;
+
+		}
+		/**
+		 * Required - Per-feature usage counters, keyed by ES|QL source command or
+		 * language feature (for example <code>where</code>, <code>sort</code>,
+		 * <code>stats</code>, <code>lookup_join</code>). Each value counts how many
+		 * queries used that feature. Every known feature has an entry; unused features
+		 * report 0.
+		 * <p>
+		 * API name: {@code features}
+		 * <p>
+		 * Adds all entries of <code>map</code> to <code>features</code>.
+		 */
+		public final Builder features(Map<String, Long> map) {
+			this.features = _mapPutAll(this.features, map);
+			return this;
+		}
+
+		/**
+		 * Required - Per-feature usage counters, keyed by ES|QL source command or
+		 * language feature (for example <code>where</code>, <code>sort</code>,
+		 * <code>stats</code>, <code>lookup_join</code>). Each value counts how many
+		 * queries used that feature. Every known feature has an entry; unused features
+		 * report 0.
+		 * <p>
+		 * API name: {@code features}
+		 * <p>
+		 * Adds an entry to <code>features</code>.
+		 */
+		public final Builder features(String key, Long value) {
+			this.features = _mapPut(this.features, key, value);
+			return this;
+		}
+
+		/**
+		 * Required - Query counters keyed by client type, plus an <code>_all</code>
+		 * entry that aggregates every client type. Currently all queries are recorded
+		 * under <code>rest</code>, so <code>kibana</code> is always 0;
+		 * <code>_all</code> holds the total.
+		 * <p>
+		 * API name: {@code queries}
+		 * <p>
+		 * Adds all entries of <code>map</code> to <code>queries</code>.
+		 */
+		public final Builder queries(Map<String, EsqlQueries> map) {
+			this.queries = _mapPutAll(this.queries, map);
+			return this;
+		}
+
+		/**
+		 * Required - Query counters keyed by client type, plus an <code>_all</code>
+		 * entry that aggregates every client type. Currently all queries are recorded
+		 * under <code>rest</code>, so <code>kibana</code> is always 0;
+		 * <code>_all</code> holds the total.
+		 * <p>
+		 * API name: {@code queries}
+		 * <p>
+		 * Adds an entry to <code>queries</code>.
+		 */
+		public final Builder queries(String key, EsqlQueries value) {
+			this.queries = _mapPut(this.queries, key, value);
+			return this;
+		}
+
+		/**
+		 * Required - Query counters keyed by client type, plus an <code>_all</code>
+		 * entry that aggregates every client type. Currently all queries are recorded
+		 * under <code>rest</code>, so <code>kibana</code> is always 0;
+		 * <code>_all</code> holds the total.
+		 * <p>
+		 * API name: {@code queries}
+		 * <p>
+		 * Adds an entry to <code>queries</code> using a builder lambda.
+		 */
+		public final Builder queries(String key, Function<EsqlQueries.Builder, ObjectBuilder<EsqlQueries>> fn) {
+			return queries(key, fn.apply(new EsqlQueries.Builder()).build());
+		}
+
+		/**
+		 * Required - Per-function usage counters, keyed by ES|QL function name (for
+		 * example <code>max</code>, <code>coalesce</code>, <code>to_long</code>). Each
+		 * value counts how many queries used that function. Every registered function
+		 * has an entry; unused functions report 0.
+		 * <p>
+		 * API name: {@code functions}
+		 * <p>
+		 * Adds all entries of <code>map</code> to <code>functions</code>.
+		 */
+		public final Builder functions(Map<String, Long> map) {
+			this.functions = _mapPutAll(this.functions, map);
+			return this;
+		}
+
+		/**
+		 * Required - Per-function usage counters, keyed by ES|QL function name (for
+		 * example <code>max</code>, <code>coalesce</code>, <code>to_long</code>). Each
+		 * value counts how many queries used that function. Every registered function
+		 * has an entry; unused functions report 0.
+		 * <p>
+		 * API name: {@code functions}
+		 * <p>
+		 * Adds an entry to <code>functions</code>.
+		 */
+		public final Builder functions(String key, Long value) {
+			this.functions = _mapPut(this.functions, key, value);
+			return this;
+		}
+
+		@Override
+		protected Builder self() {
+			return this;
+		}
+
+		/**
+		 * Builds a {@link Esql}.
+		 *
+		 * @throws NullPointerException
+		 *             if some of the required fields are null.
+		 */
+		public Esql build() {
+			_checkSingleUse();
+
+			return new Esql(this);
+		}
+	}
+
+	/**
+	 * @return New {@link Builder} initialized with field values of this instance
+	 */
+	public Builder rebuild() {
+		return new Builder(this);
+	}
+	// ---------------------------------------------------------------------------------------------
+
+	/**
+	 * Json deserializer for {@link Esql}
+	 */
+	public static final JsonpDeserializer<Esql> _DESERIALIZER = ObjectBuilderDeserializer.lazy(Builder::new,
+			Esql::setupEsqlDeserializer);
+
+	protected static void setupEsqlDeserializer(ObjectDeserializer<Esql.Builder> op) {
+		Base.setupBaseDeserializer(op);
+		op.add(Builder::features, JsonpDeserializer.stringMapDeserializer(JsonpDeserializer.longDeserializer()),
+				"features");
+		op.add(Builder::queries, JsonpDeserializer.stringMapDeserializer(EsqlQueries._DESERIALIZER), "queries");
+		op.add(Builder::functions, JsonpDeserializer.stringMapDeserializer(JsonpDeserializer.longDeserializer()),
+				"functions");
+
+	}
+
+}

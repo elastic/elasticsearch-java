@@ -77,6 +77,9 @@ public class FingerprintAnalyzer implements AnalyzerVariant, JsonpSerializable {
 	@Nullable
 	private final String stopwordsPath;
 
+	@Nullable
+	private final Boolean stopwordsCase;
+
 	// ---------------------------------------------------------------------------------------------
 
 	private FingerprintAnalyzer(Builder builder) {
@@ -87,6 +90,7 @@ public class FingerprintAnalyzer implements AnalyzerVariant, JsonpSerializable {
 		this.separator = ApiTypeHelper.requireNonNull(builder.separator, this, "separator");
 		this.stopwords = ApiTypeHelper.unmodifiable(builder.stopwords);
 		this.stopwordsPath = builder.stopwordsPath;
+		this.stopwordsCase = builder.stopwordsCase;
 
 	}
 
@@ -147,6 +151,16 @@ public class FingerprintAnalyzer implements AnalyzerVariant, JsonpSerializable {
 	}
 
 	/**
+	 * If <code>true</code>, stop word matching is case insensitive.
+	 * <p>
+	 * API name: {@code stopwords_case}
+	 */
+	@Nullable
+	public final Boolean stopwordsCase() {
+		return this.stopwordsCase;
+	}
+
+	/**
 	 * Serialize this object to JSON.
 	 */
 	public void serialize(JsonGenerator generator, JsonpMapper mapper) {
@@ -188,6 +202,11 @@ public class FingerprintAnalyzer implements AnalyzerVariant, JsonpSerializable {
 			generator.write(this.stopwordsPath);
 
 		}
+		if (this.stopwordsCase != null) {
+			generator.writeKey("stopwords_case");
+			generator.write(this.stopwordsCase);
+
+		}
 
 	}
 
@@ -220,6 +239,9 @@ public class FingerprintAnalyzer implements AnalyzerVariant, JsonpSerializable {
 		@Nullable
 		private String stopwordsPath;
 
+		@Nullable
+		private Boolean stopwordsCase;
+
 		public Builder() {
 		}
 		private Builder(FingerprintAnalyzer instance) {
@@ -229,6 +251,7 @@ public class FingerprintAnalyzer implements AnalyzerVariant, JsonpSerializable {
 			this.separator = instance.separator;
 			this.stopwords = instance.stopwords;
 			this.stopwordsPath = instance.stopwordsPath;
+			this.stopwordsCase = instance.stopwordsCase;
 
 		}
 		/**
@@ -291,6 +314,16 @@ public class FingerprintAnalyzer implements AnalyzerVariant, JsonpSerializable {
 			return this;
 		}
 
+		/**
+		 * If <code>true</code>, stop word matching is case insensitive.
+		 * <p>
+		 * API name: {@code stopwords_case}
+		 */
+		public final Builder stopwordsCase(@Nullable Boolean value) {
+			this.stopwordsCase = value;
+			return this;
+		}
+
 		@Override
 		protected Builder self() {
 			return this;
@@ -332,6 +365,7 @@ public class FingerprintAnalyzer implements AnalyzerVariant, JsonpSerializable {
 		op.add(Builder::stopwords, JsonpDeserializer.arrayDeserializer(JsonpDeserializer.stringDeserializer()),
 				"stopwords");
 		op.add(Builder::stopwordsPath, JsonpDeserializer.stringDeserializer(), "stopwords_path");
+		op.add(Builder::stopwordsCase, JsonpDeserializer.booleanDeserializer(), "stopwords_case");
 
 		op.ignore("type");
 	}
