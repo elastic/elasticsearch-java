@@ -15,7 +15,7 @@ A bulk request can contain several kinds of operations:
 * delete a document.
 
 ::::{note}
-See the [{{es}} API documentation](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-bulk) for a full explanation of bulk requests.
+See the [{{es}} API documentation](https://www.elastic.co/docs/api/elasticsearch/operation/operation-bulk) for a full explanation of bulk requests.
 ::::
 
 ## Indexing application objects [_indexing_application_objects]

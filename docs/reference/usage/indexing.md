@@ -10,7 +10,7 @@ The Java API Client offers several ways to index data: you can provide applicati
 In the examples below we use a `Product` domain object that has `sku`, `name` and `price` properties.
 
 ::::{note}
-See the [{{es}} API documentation](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-create) for a full explanation of index requests.
+See the [{{es}} API documentation](https://www.elastic.co/docs/api/elasticsearch/operation/operation-create) for a full explanation of index requests.
 ::::
 
 

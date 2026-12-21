@@ -7,7 +7,7 @@ mapped_pages:
 
 ## Code Examples
 
-The Elasticsearch [API reference](https://www.elastic.co/docs/api/doc/elasticsearch/) provides examples of requests in various languages, including Java, available in the dropdown menu on the right.
+The Elasticsearch [API reference](https://www.elastic.co/docs/api/elasticsearch) provides examples of requests in various languages, including Java, available in the dropdown menu on the right.
 
 ![Create API java example](../images/create-api-java-example.png)
 

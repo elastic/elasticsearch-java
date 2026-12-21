@@ -8,7 +8,7 @@ mapped_pages:
 Elasticsearch is all about search, but you may also want to access documents directly, knowing their identifier. The "get" request is meant for this.
 
 ::::{note}
-See the [{{es}} API documentation](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-get) for a full explanation of get requests.
+See the [{{es}} API documentation](https://www.elastic.co/docs/api/elasticsearch/operation/operation-get) for a full explanation of get requests.
 ::::
 
 
