@@ -80,7 +80,7 @@ This is especially relevant when upgrading an application from version 8.x, wher
 ## Using the Java module system [java-modules]
 
 :::{note}
-Module names are available starting with versions 9.6.1, 9.5.9, and 8.19.27 of the Java API client.
+Module names are available starting with version 9.7.0 of the Java API client.
 :::
 
 The Java API Client can be used in applications that use the Java Platform Module System. Its jars declare the automatic module names `elasticsearch.java` for `elasticsearch-java` and `elasticsearch.rest5.client` for `elasticsearch-rest5-client`.
@@ -105,8 +105,6 @@ module my.app {
 4. The packages of the application classes that are sent to or read from {{es}}, such as documents, so that Jackson can access them. Use `tools.jackson.databind` with `Jackson3JsonpMapper`. With JSON-B and Eclipse Yasson, export these packages instead, with `exports com.example.model;`.
 
 Alternatively, add these modules when starting the application, with `--add-modules ALL-MODULE-PATH,jdk.net`.
-
-Version 8.19, which uses the legacy `RestClient`, only needs `jakarta.json` and the Jackson module, plus `elasticsearch.rest.client` when the application creates the `RestClient`.
 
 The client depends on `com.google.code.findbugs:jsr305` for its `@Nullable` annotations. If the application also depends on a library that contains the `javax.annotation` package, such as `javax.annotation-api`, it fails to start with a `ResolutionException` about the `javax.annotation` package. In that case, put the `jsr305` jar on the class path instead of the module path.
 
