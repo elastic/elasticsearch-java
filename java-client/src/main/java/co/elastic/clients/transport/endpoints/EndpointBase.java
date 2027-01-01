@@ -25,6 +25,7 @@ import co.elastic.clients.json.JsonData;
 import co.elastic.clients.json.JsonpDeserializer;
 import co.elastic.clients.json.JsonpDeserializerBase;
 import co.elastic.clients.json.JsonpMapper;
+import co.elastic.clients.json.JsonpMappingException;
 import co.elastic.clients.json.JsonpUtils;
 import co.elastic.clients.transport.Endpoint;
 import jakarta.json.stream.JsonParser;
@@ -148,11 +149,13 @@ public class EndpointBase<RequestT, ResponseT> implements Endpoint<RequestT, Res
                 ErrorResponse.Builder builder = new ErrorResponse.Builder();
                 ErrorCause.Builder errorCauseBuilder = new ErrorCause.Builder();
                 ErrorCause errorCause = null;
+                boolean hasError = false;
                 builder.status(statusCode);
                 while ((event = parser.next()) != JsonParser.Event.END_OBJECT) {
                     JsonpUtils.expectEvent(parser, JsonParser.Event.KEY_NAME, event);
                     switch (parser.getString()) {
                         case "error":
+                            hasError = true;
                             switch (event = parser.next()) {
                                 case VALUE_STRING:
                                     errorCauseBuilder.reason(parser.getString()).type("http_status_" + statusCode);
@@ -171,11 +174,14 @@ public class EndpointBase<RequestT, ResponseT> implements Endpoint<RequestT, Res
                         // for example 404 on GetAliasRequest
                         default:
                             String key = parser.getString();
-                            event = parser.next();
-                            JsonpUtils.expectEvent(parser, JsonParser.Event.START_OBJECT, event);
                             errorCauseBuilder.metadata(key, JsonData._DESERIALIZER.deserialize(parser, mapper));
                             break;
                     }
+                }
+                if (!hasError) {
+                    // Not an error response (e.g. 404 on GetRequest with "found": false), let the caller
+                    // try the response deserializer instead
+                    throw new JsonpMappingException("Missing property 'error'", parser.getLocation());
                 }
                 if (errorCause != null) {
                     builder.error(errorCause);
